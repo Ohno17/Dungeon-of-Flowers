@@ -6,7 +6,8 @@ public class PuzzleManager : MonoBehaviour
     [SerializeField] private Tilemap tilemap;
 
     [Header("Puzzle Element Tiles")]
-    [SerializeField] private Tile openDoorType;
+    [SerializeField] private Tile blankType;
+    [SerializeField] private Tile chestType;
     [SerializeField] private Tile redDoorType;
     [SerializeField] private Tile redButtonType;
     [SerializeField] private Tile blueDoorType;
@@ -73,6 +74,12 @@ public class PuzzleManager : MonoBehaviour
         }
     }
 
+    void ActivateChest(Vector3Int tilePosition)
+    {
+        tilemap.SetTile(tilePosition, blankType);
+        GameManager.flowers += 1;
+    }
+
     void ActivateButton(Vector3Int tilePosition, Tile doorType, ref bool activatedFlag, ref Vector3Int doorPosition)
     {
         if (activatedFlag) return;
@@ -92,7 +99,7 @@ public class PuzzleManager : MonoBehaviour
 
                 if (tile == doorType)
                 {
-                    tilemap.SetTile(pos, openDoorType);
+                    tilemap.SetTile(pos, blankType);
 
                     activatedFlag = true;
                     doorPosition = pos;
@@ -107,6 +114,9 @@ public class PuzzleManager : MonoBehaviour
     public void TryActivateTile(Vector3Int tilePosition)
     {
         Tile tile = (Tile)tilemap.GetTile(tilePosition);
+
+        if (tile == chestType)
+            ActivateChest(tilePosition);
 
         if (tile == redButtonType)
             ActivateButton(tilePosition, redDoorType, ref redActivated, ref redCurrentPosition);
