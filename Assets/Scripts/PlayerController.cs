@@ -6,6 +6,7 @@ public class PlayerController : MonoBehaviour
     public delegate void AfterMoveEventHandler(object sender, Vector3Int newPosition);
     public static event AfterMoveEventHandler AfterMoveEvent;
 
+    public static int moveDistance = 1;
     public float holdDelay = 0.5f;
     public float repeatRate = 0.13f;
 
@@ -23,15 +24,20 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
-        if (Input.GetKeyDown(KeyCode.D)) StartHold(KeyCode.D);
-        if (Input.GetKeyDown(KeyCode.W)) StartHold(KeyCode.W);
-        if (Input.GetKeyDown(KeyCode.S)) StartHold(KeyCode.S);
+        if (!Input.GetKey(KeyCode.LeftShift) || ToolManager.equipped == null)
+        {
+            if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
+            if (Input.GetKeyDown(KeyCode.D)) StartHold(KeyCode.D);
+            if (Input.GetKeyDown(KeyCode.W)) StartHold(KeyCode.W);
+            if (Input.GetKeyDown(KeyCode.S)) StartHold(KeyCode.S);
+        }
 
         if (Input.GetKeyUp(KeyCode.A)) StopHold(KeyCode.A);
         if (Input.GetKeyUp(KeyCode.D)) StopHold(KeyCode.D);
         if (Input.GetKeyUp(KeyCode.W)) StopHold(KeyCode.W);
         if (Input.GetKeyUp(KeyCode.S)) StopHold(KeyCode.S);
+
+        if (Input.GetKeyDown(KeyCode.LeftShift) && ToolManager.equipped != null) StopHold(currentKey);
 
         if (isHolding && Time.time >= nextMoveTime)
         {
@@ -72,20 +78,33 @@ public class PlayerController : MonoBehaviour
 
     void PerformMove(KeyCode key)
     {
-        if (key == KeyCode.A) TryMove(Vector3Int.left);
-        if (key == KeyCode.D) TryMove(Vector3Int.right);
-        if (key == KeyCode.W) TryMove(Vector3Int.up);
-        if (key == KeyCode.S) TryMove(Vector3Int.down);
+        if (key == KeyCode.A) TryMove(Vector3Int.left * moveDistance);
+        if (key == KeyCode.D) TryMove(Vector3Int.right * moveDistance);
+        if (key == KeyCode.W) TryMove(Vector3Int.up * moveDistance);
+        if (key == KeyCode.S) TryMove(Vector3Int.down * moveDistance);
     }
 
     bool TryMove(Vector3Int direction)
     {
         Vector3Int newPosition = mover.gridPosition + direction;
+        Vector3Int skippedPosition = mover.gridPosition + (direction / SpeedbootsController.SPEEDY_MULTIPLIER);
         if (tilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
+
+        if (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)
+        {
+            Tile tile = (Tile)tilemap.GetTile(skippedPosition);
+            if (!SpeedbootsController.CanSkip(tile)) return false;
+        }
 
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.BOX_TAG))
         {
             BoxController box = gameObject.GetComponent<BoxController>();
+
+            if (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)
+            {
+                if (box.mover.gridPosition == skippedPosition) return false;
+            }
+
             if (box.mover.gridPosition == newPosition)
             {
                 if (box.TryMove(direction)) break;

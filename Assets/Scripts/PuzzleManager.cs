@@ -14,18 +14,23 @@ public class PuzzleManager : MonoBehaviour
     [SerializeField] private Tile blueButtonType;
     [SerializeField] private Tile greenDoorType;
     [SerializeField] private Tile greenButtonType;
+    [SerializeField] private Tile boxDoorType;
+    [SerializeField] private Tile boxButtonType;
 
     private bool redActivated = false;
     private bool blueActivated = false;
     private bool greenActivated = false;
+    private bool boxActivated = false;
     private Vector3Int redCurrentPosition;
     private Vector3Int blueCurrentPosition;
     private Vector3Int greenCurrentPosition;
+    private Vector3Int boxCurrentPosition;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         PlayerController.AfterMoveEvent += AfterMove;
+        BoxController.AfterMoveEvent += AfterBoxMove;
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
     }
@@ -39,6 +44,7 @@ public class PuzzleManager : MonoBehaviour
     void OnDestroy()
     {
         PlayerController.AfterMoveEvent -= AfterMove;
+        BoxController.AfterMoveEvent -= AfterBoxMove;
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
     }
@@ -46,6 +52,11 @@ public class PuzzleManager : MonoBehaviour
     void AfterMove(object sender, Vector3Int newPosition)
     {
         TryActivateTile(newPosition);
+    }
+
+    void AfterBoxMove(object sender, Vector3Int newPosition)
+    {
+        TryActivateBoxTile(newPosition);
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
@@ -71,6 +82,12 @@ public class PuzzleManager : MonoBehaviour
         {
             greenActivated = false;
             tilemap.SetTile(greenCurrentPosition, greenDoorType);
+        }
+
+        if (boxActivated)
+        {
+            boxActivated = false;
+            tilemap.SetTile(boxCurrentPosition, boxDoorType);
         }
     }
 
@@ -124,5 +141,13 @@ public class PuzzleManager : MonoBehaviour
             ActivateButton(tilePosition, blueDoorType, ref blueActivated, ref blueCurrentPosition);
         if (tile == greenButtonType)
             ActivateButton(tilePosition, greenDoorType, ref greenActivated, ref greenCurrentPosition);
+    }
+
+    public void TryActivateBoxTile(Vector3Int tilePosition)
+    {
+        Tile tile = (Tile)tilemap.GetTile(tilePosition);
+
+        if (tile == boxButtonType)
+            ActivateButton(tilePosition, boxDoorType, ref boxActivated, ref boxCurrentPosition);
     }
 }

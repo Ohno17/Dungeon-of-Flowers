@@ -3,8 +3,12 @@ using UnityEngine.Tilemaps;
 
 public class BoxController : MonoBehaviour
 {
+    public delegate void AfterMoveEventHandler(object sender, Vector3Int newPosition);
+    public static event AfterMoveEventHandler AfterMoveEvent;
+
     public GridMover mover;
 
+    [SerializeField] private BoxCollider2D boxCollider;
     private Tilemap tilemap;
 
     void Start()
@@ -12,6 +16,7 @@ public class BoxController : MonoBehaviour
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeRoomEvent += ChangeRoom;
         tilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
+        boxCollider.enabled = GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero;
     }
 
     void Update()
@@ -21,6 +26,7 @@ public class BoxController : MonoBehaviour
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
+        boxCollider.enabled = GameUtils.TileRoomPosition(mover.gridPosition) == newRoomPosition;
         PuzzleReset(sender);
     }
 
@@ -47,6 +53,7 @@ public class BoxController : MonoBehaviour
         if (GameUtils.TileRoomPosition(mover.gridPosition) != GameUtils.TileRoomPosition(newPosition)) return false;
 
         mover.Move(direction);
+        AfterMoveEvent?.Invoke(this, newPosition);
         return true;
     }
 }
