@@ -24,9 +24,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        bool speedy = SpeedbootsController.SPEEDY_MULTIPLIER == moveDistance;
+        bool speedy = moveDistance == 2;
 
-        if (!speedy && (!Input.GetKey(KeyCode.LeftShift) || ToolManager.equipped == null))
+        if (speedy || (!Input.GetKey(KeyCode.LeftShift) || ToolManager.equipped == null))
         {
             if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
             if (Input.GetKeyDown(KeyCode.D)) StartHold(KeyCode.D);
@@ -39,7 +39,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyUp(KeyCode.W)) StopHold(KeyCode.W);
         if (Input.GetKeyUp(KeyCode.S)) StopHold(KeyCode.S);
 
-        if (!speedy && (Input.GetKeyDown(KeyCode.LeftShift) && ToolManager.equipped != null)) StopHold(currentKey);
+        if (speedy || (Input.GetKeyDown(KeyCode.LeftShift) && ToolManager.equipped != null)) StopHold(currentKey);
 
         if (isHolding && Time.time >= nextMoveTime)
         {
@@ -88,7 +88,8 @@ public class PlayerController : MonoBehaviour
 
     bool TryMove(Vector3Int direction)
     {
-        if (!Input.GetKey(KeyCode.LeftShift)) direction /= 2; // Only do speed boots boost when holding shift
+        // Only do speed boots boost when holding shift
+        if (!Input.GetKey(KeyCode.LeftShift) && (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)) direction /= 2;
 
         Vector3Int newPosition = mover.gridPosition + direction;
         Vector3Int skippedPosition = mover.gridPosition + (direction / SpeedbootsController.SPEEDY_MULTIPLIER);

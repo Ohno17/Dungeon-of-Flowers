@@ -10,6 +10,7 @@ public class BoxController : MonoBehaviour
 
     [SerializeField] private BoxCollider2D boxCollider;
     private Tilemap tilemap;
+    private bool burning = false;
 
     void Start()
     {
@@ -32,7 +33,14 @@ public class BoxController : MonoBehaviour
 
     void PuzzleReset(object sender)
     {
+        burning = false;
         mover.ResetPosition();
+    }
+
+    public void StartBurning()
+    {
+        burning = true;
+        Debug.Log(burning);
     }
     
     public bool TryMove(Vector3Int direction)

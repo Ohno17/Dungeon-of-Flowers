@@ -20,7 +20,7 @@ public class FirewandController : MonoBehaviour, ITool
 
     public void Use(Vector3Int direction)
     {
-        RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);
+        RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction, GameUtils.ROOM_WIDTH);
 
         Vector3[] points = new Vector3[]
         {
@@ -32,11 +32,17 @@ public class FirewandController : MonoBehaviour, ITool
 
         Vector3Int tilePosition = Vector3Int.FloorToInt((Vector3)hit.point + ((Vector3)direction / 2));
         Tile tile = (Tile)tilemap.GetTile(tilePosition);
-
-        Debug.Log(tilePosition);
-        Debug.Log(tile);
         
         if (tile == meltableTile)
             tilemap.SetTile(tilePosition, meltedType);
+
+        foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.BOX_TAG))
+        {
+            BoxController box = gameObject.GetComponent<BoxController>();
+            if (box.mover.gridPosition == tilePosition)
+            {
+                box.StartBurning();
+            }
+        }
     }
 }
