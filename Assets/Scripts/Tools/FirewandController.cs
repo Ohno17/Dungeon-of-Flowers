@@ -1,12 +1,21 @@
+using System;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class FirewandController : MonoBehaviour, ITool
 {
     [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private float lineRendererFadeCoefficient = 0.8f;
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
+    private float lastUsedTime = 0;
+
+    void Update()
+    {
+        lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
+    }
 
     public void OnEnable()
     {
@@ -20,12 +29,15 @@ public class FirewandController : MonoBehaviour, ITool
 
     public void Use(Vector3Int direction)
     {
-        RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction, GameUtils.ROOM_WIDTH);
+        RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);
+        if (hit.collider == null) return;
+        
+        lastUsedTime = Time.time;
 
         Vector3[] points = new Vector3[]
         {
             gameObject.transform.position,
-            hit.point
+            new(hit.point.x, hit.point.y, gameObject.transform.position.z)
         };
         lineRenderer.positionCount = points.Length;
         lineRenderer.SetPositions(points);

@@ -40,7 +40,6 @@ public class BoxController : MonoBehaviour
     public void StartBurning()
     {
         burning = true;
-        Debug.Log(burning);
     }
     
     public bool TryMove(Vector3Int direction)
