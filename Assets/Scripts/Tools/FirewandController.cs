@@ -1,10 +1,16 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class FirewandController : MonoBehaviour, ITool
-{   
+{
+    [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private Tilemap tilemap;
+    [SerializeField] private Tile meltedType;
+    [SerializeField] private Tile meltableTile;
+
     public void OnEnable()
     {
-        Debug.Log("firwand enabled");
+        Debug.Log("firewand enabled");
     }
 
     public void OnDisable()
@@ -14,6 +20,23 @@ public class FirewandController : MonoBehaviour, ITool
 
     public void Use(Vector3Int direction)
     {
-        Debug.Log(direction);
+        RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);
+
+        Vector3[] points = new Vector3[]
+        {
+            gameObject.transform.position,
+            hit.point
+        };
+        lineRenderer.positionCount = points.Length;
+        lineRenderer.SetPositions(points);
+
+        Vector3Int tilePosition = Vector3Int.FloorToInt((Vector3)hit.point + ((Vector3)direction / 2));
+        Tile tile = (Tile)tilemap.GetTile(tilePosition);
+
+        Debug.Log(tilePosition);
+        Debug.Log(tile);
+        
+        if (tile == meltableTile)
+            tilemap.SetTile(tilePosition, meltedType);
     }
 }
