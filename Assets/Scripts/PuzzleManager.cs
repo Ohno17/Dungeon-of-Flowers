@@ -25,6 +25,7 @@ public class PuzzleManager : MonoBehaviour
     private Vector3Int blueCurrentPosition;
     private Vector3Int greenCurrentPosition;
     private Vector3Int boxCurrentPosition;
+    private int maxFlowers;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,12 +34,29 @@ public class PuzzleManager : MonoBehaviour
         BoxController.AfterMoveEvent += AfterBoxMove;
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
+
+        tilemap.CompressBounds();
+        foreach (var pos in tilemap.cellBounds.allPositionsWithin)
+        {
+            Tile tile = tilemap.GetTile<Tile>(pos);
+            if (tile == chestType) maxFlowers++;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
         
+    }
+
+    void OnGUI()
+    {
+        GUIStyle myStyle = new(GUI.skin.label)
+        {
+            fontSize = 100
+        };
+
+        GUI.Label(new Rect(10, 10, 1000, 400), "Flowers: " + GameManager.flowers + "/" + maxFlowers, myStyle);
     }
 
     void OnDestroy()
@@ -130,7 +148,7 @@ public class PuzzleManager : MonoBehaviour
 
     public void TryActivateTile(Vector3Int tilePosition)
     {
-        Tile tile = (Tile)tilemap.GetTile(tilePosition);
+        Tile tile = tilemap.GetTile<Tile>(tilePosition);
 
         if (tile == chestType)
             ActivateChest(tilePosition);
@@ -145,7 +163,7 @@ public class PuzzleManager : MonoBehaviour
 
     public void TryActivateBoxTile(Vector3Int tilePosition)
     {
-        Tile tile = (Tile)tilemap.GetTile(tilePosition);
+        Tile tile = tilemap.GetTile<Tile>(tilePosition);
 
         if (tile == boxButtonType)
             ActivateButton(tilePosition, boxDoorType, ref boxActivated, ref boxCurrentPosition);
