@@ -3532,7 +3532,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     separateAxes: 1
-    frequency: 0.03
+    frequency: 1
     damping: 1
     octaves: 1
     octaveMultiplier: 0.5

@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Unlit_FirewandShader
-  m_Shader: {fileID: 4800000, guid: d1328ad0084ddea4aa29b70ae3d485cf, type: 3}
+  m_Name: Custom_BurningShader
+  m_Shader: {fileID: 4800000, guid: 48f3dd8c10b330e4f9a4c7f537c809c2, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -27,16 +27,19 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _NoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Alpha: 1
-    - _LineRadius: 0.35
-    - _LineThickness: 0.1
-    - _WaveAmplitude: 0.1
-    - _WaveAmplitudeScale: 0.9
-    - _WaveBias: 0
-    - _WaveFrequency: 35
-    - _WaveSpeed: 15
-    m_Colors: []
+    - _BurnEdgeThickness: 0.02
+    - _BurnLevel: 0
+    - _NoiseScale: 10
+    m_Colors:
+    - _CharColor: {r: 0.049999982, g: 0.049999982, b: 0.049999982, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _FireColorInner: {r: 1, g: 0.5, b: 0, a: 1}
+    - _FireColorOuter: {r: 1, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

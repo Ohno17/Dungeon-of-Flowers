@@ -53,7 +53,7 @@ Shader "Custom/FirewandShader"
             fixed4 frag (v2f i) : SV_Target
             {
                 float wave_input = (i.uv.x * _WaveFrequency) - (_Time.y * _WaveSpeed);
-                float wave = (sin(wave_input) + 1.0) * 0.5; 
+                float wave = (sin(wave_input * 0.65) + 1.0) * 0.5; 
                 
                 float safe_range = 0.5 - (_LineRadius * 2.0);
                 float bottom_offset = (1.0 - safe_range) * 0.5;
@@ -66,7 +66,7 @@ Shader "Custom/FirewandShader"
                 float green_mod = (0.5 - center_dist) * 1.0;
 
                 float G = green_mod * 0.25;
-                fixed final_alpha = _Alpha * i.uv.x;
+                fixed final_alpha = _Alpha * i.uv.x * 0.2;
                 
                 return fixed4(1, green_mod, 0, final_alpha);
             }
