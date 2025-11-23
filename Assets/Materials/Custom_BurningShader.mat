@@ -28,17 +28,18 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _NoiseTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 3c758ea0465cd9a46a60dae77d979d7c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _BurnEdgeThickness: 0.02
     - _BurnLevel: 0
+    - _Intensity: 0
     - _NoiseScale: 10
     m_Colors:
     - _CharColor: {r: 0.049999982, g: 0.049999982, b: 0.049999982, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 0.10969922, b: 0, a: 1}
     - _FireColorInner: {r: 1, g: 0.5, b: 0, a: 1}
     - _FireColorOuter: {r: 1, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []

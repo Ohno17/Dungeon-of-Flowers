@@ -6,11 +6,14 @@ public class BoxController : MonoBehaviour
     public delegate void AfterMoveEventHandler(object sender, Vector3Int newPosition);
     public static event AfterMoveEventHandler AfterMoveEvent;
 
+    public static float SPREAD_TIME = 1;
     public GridMover mover;
 
     [SerializeField] private BoxCollider2D boxCollider;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     private Tilemap tilemap;
     private bool burning = false;
+    private float burningTimer = 0;
 
     void Start()
     {
@@ -22,7 +25,22 @@ public class BoxController : MonoBehaviour
 
     void Update()
     {
-
+        if (burning)
+        {
+            burningTimer += Time.deltaTime;
+            if (burningTimer >= SPREAD_TIME)
+            {
+                burningTimer = 0;
+                foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.BOX_TAG))
+                {
+                    BoxController box = gameObject.GetComponent<BoxController>();
+                    if ((box.mover.gridPosition - this.mover.gridPosition).magnitude <= 1)
+                    {
+                        box.StartBurning();
+                    }
+                }
+            }
+        }
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
@@ -34,12 +52,14 @@ public class BoxController : MonoBehaviour
     void PuzzleReset(object sender)
     {
         burning = false;
+        spriteRenderer.material.SetFloat("_Intensity", 0);
         mover.ResetPosition();
     }
 
     public void StartBurning()
     {
         burning = true;
+        spriteRenderer.material.SetFloat("_Intensity", 1);
     }
     
     public bool TryMove(Vector3Int direction)

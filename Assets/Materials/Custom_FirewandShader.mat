@@ -35,8 +35,10 @@ Material:
     - _WaveAmplitude: 0.1
     - _WaveAmplitudeScale: 0.9
     - _WaveBias: 0
-    - _WaveFrequency: 35
+    - _WaveFrequency: 7
     - _WaveSpeed: 15
-    m_Colors: []
+    m_Colors:
+    - _CenterColor: {r: 0.83396226, g: 0.40415356, b: 0.26907083, a: 1}
+    - _EdgeColor: {r: 1, g: 0.10386218, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

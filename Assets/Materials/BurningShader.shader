@@ -2,6 +2,7 @@ Shader "Custom/BurningShader"
 {
     Properties
     {
+        _Intensity ("Intensity", Range(0, 1)) = 1
         _Color ("Color Tint", Color) = (1,1,1,1)
         _NoiseTex ("Noise Texture", 2D) = "gray" {}
         [PerRendererData] _MainTex ("Texture", 2D) = "white" {}
@@ -40,6 +41,7 @@ Shader "Custom/BurningShader"
             sampler2D _NoiseTex;
             float4 _NoiseTex_ST;
 
+            float _Intensity;
             fixed4 _Color;
 
             v2f vert (appdata v)
@@ -56,7 +58,7 @@ Shader "Custom/BurningShader"
 
                 float2 noiseUV = TRANSFORM_TEX(i.uv + _Time, _NoiseTex);
 
-                float2 scrollOffset1 = float2(0, fmod(-_Time.y * 1, 1.0));
+                float2 scrollOffset1 = float2(0, fmod(-_Time.y * 1.4, 1.0));
                 float2 scrollOffset2 = float2(0, fmod(-_Time.y * 0.9, 1.0));
 
                 fixed4 noiseValue1 = tex2D(_NoiseTex, noiseUV + scrollOffset1);
@@ -64,6 +66,7 @@ Shader "Custom/BurningShader"
                 fixed4 noiseValue = noiseValue1 + noiseValue2;
 
                 fixed4 fireColor = noiseValue * _Color * i.uv.y * 2;
+                fireColor = lerp(fixed4(1, 1, 1, 1), fireColor, _Intensity);
 
                 return col * fireColor;
             }

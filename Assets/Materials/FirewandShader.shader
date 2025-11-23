@@ -3,7 +3,9 @@ Shader "Custom/FirewandShader"
     Properties
     {
         _Alpha ("Master Alpha", Range(0, 1)) = 1.0
-        _WaveFrequency ("Wave Frequency", Range(1, 100)) = 35
+        _EdgeColor ("Edge Color", Color) = (1, 1, 1)
+        _CenterColor ("Center Color", Color) = (1, 1, 1)
+        _WaveFrequency ("Wave Frequency", Range(1, 100)) = 7
         _WaveSpeed ("Wave Speed", Range(0, 20)) = 15
         _LineRadius ("Line Radius (0-0.5)", Range(0.01, 0.5)) = 0.35
     }
@@ -25,6 +27,9 @@ Shader "Custom/FirewandShader"
             #include "UnityCG.cginc"
 
             fixed _Alpha;
+
+            fixed3 _EdgeColor;
+            fixed3 _CenterColor;
 
             float _WaveFrequency;
             float _WaveSpeed;
@@ -63,12 +68,11 @@ Shader "Custom/FirewandShader"
                 clip(_LineRadius - dist_from_center); 
                 
                 float center_dist = abs(i.uv.y - wave_y_center);
-                float green_mod = (0.5 - center_dist) * 1.0;
+                float lerp_val = (0.5 - center_dist) * 1.0;
 
-                float G = green_mod * 0.25;
+                fixed3 col = lerp(_EdgeColor, _CenterColor, lerp_val);
                 fixed final_alpha = _Alpha * i.uv.x * 0.2;
-                
-                return fixed4(1, green_mod, 0, final_alpha);
+                return fixed4(col, final_alpha);
             }
             ENDCG
         }

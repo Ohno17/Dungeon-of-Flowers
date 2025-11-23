@@ -107,6 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   mover: {fileID: 1732775439810102460}
   boxCollider: {fileID: 2346292890711897266}
+  spriteRenderer: {fileID: 963565304565186342}
 --- !u!114 &1732775439810102460
 MonoBehaviour:
   m_ObjectHideFlags: 0
