@@ -167,8 +167,8 @@ public class PuzzleManager : MonoBehaviour
             ActivatePedestal(tilePosition, ref FirewandController.available);
         if (tile == bootsPedestalType)
             ActivatePedestal(tilePosition, ref SpeedbootsController.available);
-        if (tile == wandPedestalType)
-            ActivatePedestal(tilePosition, ref FirewandController.available);
+        if (tile == lyrePedestalType)
+            ActivatePedestal(tilePosition, ref LyreController.available);
 
         if (tile == redButtonType)
             ActivateButton(tilePosition, redDoorType, ref redActivated, ref redCurrentPosition);

@@ -3,7 +3,8 @@ using UnityEngine;
 public class LyreController : MonoBehaviour, ITool
 {
     public static bool available = false;
-    
+    public bool Available => available;
+
     public void OnEnable()
     {
         PlayerController.moveDistance = 0;

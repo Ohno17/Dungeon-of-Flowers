@@ -44,17 +44,26 @@ public class ToolManager : MonoBehaviour
         if (equipped != null)
         {
             // Swap one to another
-            equipped.SetActive(false);
-            equipped = tools[index];
-            toolComponent = equipped.GetComponent<ITool>();
-            equipped.SetActive(true);
+            toolComponent = tools[index].GetComponent<ITool>();
+            if (toolComponent.Available)
+            {
+                equipped.SetActive(false);
+                equipped = tools[index];
+                equipped.SetActive(true);
+            }
+            else toolComponent = equipped.GetComponent<ITool>();
         }
         else
         {
             // Equip from empty
             equipped = tools[index];
             toolComponent = equipped.GetComponent<ITool>();
-            equipped.SetActive(true);
+            if (!toolComponent.Available)
+            {
+                equipped = null;
+                toolComponent = null;
+            }
+            else equipped.SetActive(true);
         }
     }
 }

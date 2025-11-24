@@ -159,6 +159,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   - {fileID: 11400000, guid: c3c39035940a7df40bb73fd75f5e6b40, type: 2}
   - {fileID: 11400000, guid: 233996f1749be49468d79e3b143619fb, type: 2}
+  - {fileID: 11400000, guid: c4ee6c1abe9a82c44bba3693334064e1, type: 2}
 --- !u!212 &122145672
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -366,6 +367,7 @@ GameObject:
   m_Component:
   - component: {fileID: 742028208}
   - component: {fileID: 742028209}
+  - component: {fileID: 742028210}
   m_Layer: 0
   m_Name: Lyre
   m_TagString: Untagged
@@ -446,6 +448,18 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &742028210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 742028207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f45c7a43408df43479bebc2b575c3d91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LyreController
 --- !u!1 &923464426
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,6 +695,10 @@ MonoBehaviour:
   tilemap: {fileID: 1829663334}
   blankType: {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}
   chestType: {fileID: 11400000, guid: c3c39035940a7df40bb73fd75f5e6b40, type: 2}
+  wandPedestalType: {fileID: 11400000, guid: b70f62276f2828d408bb7258c6d6ba9f, type: 2}
+  bootsPedestalType: {fileID: 11400000, guid: 4b8a5c360d968ff4aa51fc5df707e657, type: 2}
+  lyrePedestalType: {fileID: 11400000, guid: 95097f15f4a2c5040918eccb36213054, type: 2}
+  pedestalType: {fileID: 11400000, guid: d1d50295857c79c42a589b918f9041ad, type: 2}
   redDoorType: {fileID: 11400000, guid: 60fb63f26cc4be34ebe5978c598b4440, type: 2}
   redButtonType: {fileID: 11400000, guid: 3f21c05f6c65b5d4b9c918b91a9dca78, type: 2}
   blueDoorType: {fileID: 11400000, guid: 89c9d11b05f0a8846b9bc3cdf300f9fb, type: 2}
@@ -704,6 +722,7 @@ MonoBehaviour:
   tools:
   - {fileID: 1596632137}
   - {fileID: 122145670}
+  - {fileID: 742028207}
 --- !u!1 &1459675047
 GameObject:
   m_ObjectHideFlags: 0
@@ -5596,6 +5615,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirewandController
   lineRenderer: {fileID: 1596632141}
+  lineRendererFadeCoefficient: 2
   tilemap: {fileID: 1829663334}
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
