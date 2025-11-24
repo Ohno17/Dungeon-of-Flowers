@@ -88,6 +88,7 @@ public class PlayerController : MonoBehaviour
 
     bool TryMove(Vector3Int direction)
     {
+        if (direction.magnitude == 0) return true;
         // Only do speed boots boost when holding shift
         if (!Input.GetKey(KeyCode.LeftShift) && (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)) direction /= 2;
 

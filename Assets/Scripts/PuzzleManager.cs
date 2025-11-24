@@ -8,6 +8,10 @@ public class PuzzleManager : MonoBehaviour
     [Header("Puzzle Element Tiles")]
     [SerializeField] private Tile blankType;
     [SerializeField] private Tile chestType;
+    [SerializeField] private Tile wandPedestalType;
+    [SerializeField] private Tile bootsPedestalType;
+    [SerializeField] private Tile lyrePedestalType;
+    [SerializeField] private Tile pedestalType;
     [SerializeField] private Tile redDoorType;
     [SerializeField] private Tile redButtonType;
     [SerializeField] private Tile blueDoorType;
@@ -115,6 +119,12 @@ public class PuzzleManager : MonoBehaviour
         GameManager.flowers += 1;
     }
 
+    void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
+    {
+        tilemap.SetTile(tilePosition, pedestalType);
+        activatedFlag = true;
+    }
+
     void ActivateButton(Vector3Int tilePosition, Tile doorType, ref bool activatedFlag, ref Vector3Int doorPosition)
     {
         if (activatedFlag) return;
@@ -152,6 +162,13 @@ public class PuzzleManager : MonoBehaviour
 
         if (tile == chestType)
             ActivateChest(tilePosition);
+
+        if (tile == wandPedestalType)
+            ActivatePedestal(tilePosition, ref FirewandController.available);
+        if (tile == bootsPedestalType)
+            ActivatePedestal(tilePosition, ref SpeedbootsController.available);
+        if (tile == wandPedestalType)
+            ActivatePedestal(tilePosition, ref FirewandController.available);
 
         if (tile == redButtonType)
             ActivateButton(tilePosition, redDoorType, ref redActivated, ref redCurrentPosition);

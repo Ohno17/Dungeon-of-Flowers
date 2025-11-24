@@ -5,8 +5,10 @@ using UnityEngine.Tilemaps;
 
 public class FirewandController : MonoBehaviour, ITool
 {
+    public static bool available = false;
+
     [SerializeField] private LineRenderer lineRenderer;
-    [SerializeField] private float lineRendererFadeCoefficient = 0.8f;
+    [SerializeField] private readonly float lineRendererFadeCoefficient = 0.8f;
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;

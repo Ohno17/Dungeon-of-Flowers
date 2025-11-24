@@ -19,6 +19,7 @@ public class ToolManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1)) TryEquipTool(0);
         if (Input.GetKeyDown(KeyCode.Alpha2)) TryEquipTool(1);
+        if (Input.GetKeyDown(KeyCode.Alpha3)) TryEquipTool(2);
 
         if (Input.GetKey(KeyCode.LeftShift) && equipped != null)
         {

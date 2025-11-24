@@ -4,6 +4,7 @@ using UnityEngine.Tilemaps;
 
 public class SpeedbootsController : MonoBehaviour, ITool
 {
+    public static bool available = false;
     public static int SPEEDY_MULTIPLIER = 2;
 
     [SerializeField] private List<Tile> skippableTiles = new(); // Workaround to show in inspector.
