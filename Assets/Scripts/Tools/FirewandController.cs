@@ -18,6 +18,14 @@ public class FirewandController : MonoBehaviour, ITool
     void Update()
     {
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
+
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            if (Input.GetKeyDown(KeyCode.A)) Use(Vector3Int.left);
+            if (Input.GetKeyDown(KeyCode.D)) Use(Vector3Int.right);
+            if (Input.GetKeyDown(KeyCode.W)) Use(Vector3Int.up);
+            if (Input.GetKeyDown(KeyCode.S)) Use(Vector3Int.down);
+        }
     }
 
     public void OnEnable()

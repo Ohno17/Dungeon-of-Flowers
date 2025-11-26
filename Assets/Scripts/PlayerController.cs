@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // TODO: REMOVE UNESSASARY CHECKS because already done in tool setting move dist
         bool speedy = moveDistance == 2;
 
         if (speedy || !Input.GetKey(KeyCode.LeftShift) || ToolManager.equipped == null)
@@ -89,9 +90,7 @@ public class PlayerController : MonoBehaviour
     bool TryMove(Vector3Int direction)
     {
         if (direction.magnitude == 0) return true;
-        // Only do speed boots boost when holding shift
-        if (!Input.GetKey(KeyCode.LeftShift) && (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)) direction /= 2;
-
+        
         Vector3Int newPosition = mover.gridPosition + direction;
         Vector3Int skippedPosition = mover.gridPosition + (direction / SpeedbootsController.SPEEDY_MULTIPLIER);
         if (tilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;

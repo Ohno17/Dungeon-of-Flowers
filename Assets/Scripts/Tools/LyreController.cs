@@ -5,18 +5,18 @@ public class LyreController : MonoBehaviour, ITool
     public static bool available = false;
     public bool Available => available;
 
-    public void OnEnable()
+    void Update()
+    {
+        
+    }
+
+    void OnEnable()
     {
         PlayerController.moveDistance = 0;
     }
 
-    public void OnDisable()
+    void OnDisable()
     {
         PlayerController.moveDistance = 1;
-    }
-
-    public void Use(Vector3Int direction)
-    {
-        
     }
 }

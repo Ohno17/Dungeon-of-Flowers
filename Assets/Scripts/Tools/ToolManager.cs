@@ -20,14 +20,6 @@ public class ToolManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Alpha1)) TryEquipTool(0);
         if (Input.GetKeyDown(KeyCode.Alpha2)) TryEquipTool(1);
         if (Input.GetKeyDown(KeyCode.Alpha3)) TryEquipTool(2);
-
-        if (Input.GetKey(KeyCode.LeftShift) && equipped != null)
-        {
-            if (Input.GetKeyDown(KeyCode.A)) toolComponent.Use(Vector3Int.left);
-            if (Input.GetKeyDown(KeyCode.D)) toolComponent.Use(Vector3Int.right);
-            if (Input.GetKeyDown(KeyCode.W)) toolComponent.Use(Vector3Int.up);
-            if (Input.GetKeyDown(KeyCode.S)) toolComponent.Use(Vector3Int.down);
-        }
     }
 
     void TryEquipTool(int index)

@@ -16,17 +16,18 @@ public class SpeedbootsController : MonoBehaviour, ITool
         skippable = skippableTiles;
     }
 
+    void Update()
+    {
+        if (Input.GetKey(KeyCode.LeftShift)) PlayerController.moveDistance = SPEEDY_MULTIPLIER;
+        else PlayerController.moveDistance = 1;
+    }
+
     public void OnEnable()
     {
-        PlayerController.moveDistance = SPEEDY_MULTIPLIER;
+        
     }
 
     public void OnDisable()
-    {
-        PlayerController.moveDistance = 1;
-    }
-
-    public void Use(Vector3Int direction)
     {
         
     }
