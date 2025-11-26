@@ -38,7 +38,7 @@ public class FirewandController : MonoBehaviour, ITool
         Debug.Log("firewand disabled");
     }
 
-    public void Use(Vector3Int direction)
+    void Use(Vector3Int direction)
     {
         RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);
         if (hit.collider == null) return;

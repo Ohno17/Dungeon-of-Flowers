@@ -22,16 +22,6 @@ public class SpeedbootsController : MonoBehaviour, ITool
         else PlayerController.moveDistance = 1;
     }
 
-    public void OnEnable()
-    {
-        
-    }
-
-    public void OnDisable()
-    {
-        
-    }
-
     public static bool CanSkip(Tile type)
     {
         return skippable.Contains(type);

@@ -24,10 +24,8 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // TODO: REMOVE UNESSASARY CHECKS because already done in tool setting move dist
-        bool speedy = moveDistance == 2;
-
-        if (speedy || !Input.GetKey(KeyCode.LeftShift) || ToolManager.equipped == null)
+        bool speedy = moveDistance == SpeedbootsController.SPEEDY_MULTIPLIER;
+        if (speedy || ToolManager.equipped == null)
         {
             if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
             if (Input.GetKeyDown(KeyCode.D)) StartHold(KeyCode.D);
