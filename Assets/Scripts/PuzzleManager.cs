@@ -3,32 +3,21 @@ using UnityEngine.Tilemaps;
 
 public class PuzzleManager : MonoBehaviour
 {
+    public TilesScriptableObject tilesData;
+
     [SerializeField] private Tilemap tilemap;
+    [SerializeField] private ColorPair[] colorPairs;
+    [System.Serializable] public class ColorPair
+    {
+        public Tile doorType;
+        public Tile buttonType;
+        public AllowedActivator allowed;
+        [HideInInspector] public bool activated = false;
+        [HideInInspector] public Vector3Int currentPosition;
 
-    [Header("Puzzle Element Tiles")]
-    [SerializeField] private Tile blankType;
-    [SerializeField] private Tile chestType;
-    [SerializeField] private Tile wandPedestalType;
-    [SerializeField] private Tile bootsPedestalType;
-    [SerializeField] private Tile lyrePedestalType;
-    [SerializeField] private Tile pedestalType;
-    [SerializeField] private Tile redDoorType;
-    [SerializeField] private Tile redButtonType;
-    [SerializeField] private Tile blueDoorType;
-    [SerializeField] private Tile blueButtonType;
-    [SerializeField] private Tile greenDoorType;
-    [SerializeField] private Tile greenButtonType;
-    [SerializeField] private Tile boxDoorType;
-    [SerializeField] private Tile boxButtonType;
-
-    private bool redActivated = false;
-    private bool blueActivated = false;
-    private bool greenActivated = false;
-    private bool boxActivated = false;
-    private Vector3Int redCurrentPosition;
-    private Vector3Int blueCurrentPosition;
-    private Vector3Int greenCurrentPosition;
-    private Vector3Int boxCurrentPosition;
+        public enum AllowedActivator {PLAYER, BOX}
+    }
+    
     private int maxFlowers;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -43,7 +32,7 @@ public class PuzzleManager : MonoBehaviour
         foreach (var pos in tilemap.cellBounds.allPositionsWithin)
         {
             Tile tile = tilemap.GetTile<Tile>(pos);
-            if (tile == chestType) maxFlowers++;
+            if (tile == tilesData.chestType) maxFlowers++;
         }
     }
 
@@ -88,40 +77,25 @@ public class PuzzleManager : MonoBehaviour
 
     void PuzzleReset(object sender)
     {
-        if (redActivated)
+        foreach (ColorPair pair in colorPairs)
         {
-            redActivated = false;
-            tilemap.SetTile(redCurrentPosition, redDoorType);
-        }
-
-        if (blueActivated)
-        {
-            blueActivated = false;
-            tilemap.SetTile(blueCurrentPosition, blueDoorType);
-        }
-
-        if (greenActivated)
-        {
-            greenActivated = false;
-            tilemap.SetTile(greenCurrentPosition, greenDoorType);
-        }
-
-        if (boxActivated)
-        {
-            boxActivated = false;
-            tilemap.SetTile(boxCurrentPosition, boxDoorType);
+            if (pair.activated)
+            {
+                pair.activated = false;
+                tilemap.SetTile(pair.currentPosition, pair.doorType);
+            }
         }
     }
 
     void ActivateChest(Vector3Int tilePosition)
     {
-        tilemap.SetTile(tilePosition, blankType);
+        tilemap.SetTile(tilePosition, tilesData.blankType);
         GameManager.flowers += 1;
     }
 
     void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
     {
-        tilemap.SetTile(tilePosition, pedestalType);
+        tilemap.SetTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;
     }
 
@@ -144,7 +118,7 @@ public class PuzzleManager : MonoBehaviour
 
                 if (tile == doorType)
                 {
-                    tilemap.SetTile(pos, blankType);
+                    tilemap.SetTile(pos, tilesData.blankType);
 
                     activatedFlag = true;
                     doorPosition = pos;
@@ -160,29 +134,33 @@ public class PuzzleManager : MonoBehaviour
     {
         Tile tile = tilemap.GetTile<Tile>(tilePosition);
 
-        if (tile == chestType)
+        if (tile == tilesData.chestType)
             ActivateChest(tilePosition);
 
-        if (tile == wandPedestalType)
+        if (tile == tilesData.wandPedestalType)
             ActivatePedestal(tilePosition, ref FirewandController.available);
-        if (tile == bootsPedestalType)
+        if (tile == tilesData.bootsPedestalType)
             ActivatePedestal(tilePosition, ref SpeedbootsController.available);
-        if (tile == lyrePedestalType)
+        if (tile == tilesData.lyrePedestalType)
             ActivatePedestal(tilePosition, ref LyreController.available);
 
-        if (tile == redButtonType)
-            ActivateButton(tilePosition, redDoorType, ref redActivated, ref redCurrentPosition);
-        if (tile == blueButtonType)
-            ActivateButton(tilePosition, blueDoorType, ref blueActivated, ref blueCurrentPosition);
-        if (tile == greenButtonType)
-            ActivateButton(tilePosition, greenDoorType, ref greenActivated, ref greenCurrentPosition);
+        foreach (ColorPair pair in colorPairs)
+        {
+            if (pair.allowed != ColorPair.AllowedActivator.PLAYER) continue;
+            if (tile == pair.buttonType)
+                ActivateButton(tilePosition, pair.doorType, ref pair.activated, ref pair.currentPosition);
+        }
     }
 
     public void TryActivateBoxTile(Vector3Int tilePosition)
     {
         Tile tile = tilemap.GetTile<Tile>(tilePosition);
 
-        if (tile == boxButtonType)
-            ActivateButton(tilePosition, boxDoorType, ref boxActivated, ref boxCurrentPosition);
+        foreach (ColorPair pair in colorPairs)
+        {
+            if (pair.allowed != ColorPair.AllowedActivator.BOX) continue;
+            if (tile == pair.buttonType)
+                ActivateButton(tilePosition, pair.doorType, ref pair.activated, ref pair.currentPosition);
+        }
     }
 }

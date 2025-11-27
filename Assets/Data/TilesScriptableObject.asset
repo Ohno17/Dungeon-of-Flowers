@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1972cd903a4a1a64abdda16d3c84a3ea, type: 3}
+  m_Name: TilesScriptableObject
+  m_EditorClassIdentifier: Assembly-CSharp::TilesScriptableObject
+  skippableTiles:
+  - {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}
+  - {fileID: 11400000, guid: 33e624485a893924688360d2c26b8cdf, type: 2}
+  - {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
+  - {fileID: 11400000, guid: a836052344b320b45bf47a9943c1c55d, type: 2}
+  - {fileID: 11400000, guid: 3f21c05f6c65b5d4b9c918b91a9dca78, type: 2}
+  - {fileID: 11400000, guid: e9d7980563a613944822e781463b8135, type: 2}
+  - {fileID: 11400000, guid: 5a31c22ab4ac5944e995d6cf417c7aa1, type: 2}
+  - {fileID: 11400000, guid: c4ee6c1abe9a82c44bba3693334064e1, type: 2}
+  - {fileID: 11400000, guid: c3c39035940a7df40bb73fd75f5e6b40, type: 2}
+  - {fileID: 11400000, guid: 055fedfead459df4ea1d8b5475f5367a, type: 2}
+  blankType: {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}
+  chestType: {fileID: 11400000, guid: c3c39035940a7df40bb73fd75f5e6b40, type: 2}
+  wandPedestalType: {fileID: 11400000, guid: b70f62276f2828d408bb7258c6d6ba9f, type: 2}
+  bootsPedestalType: {fileID: 11400000, guid: 4b8a5c360d968ff4aa51fc5df707e657, type: 2}
+  lyrePedestalType: {fileID: 11400000, guid: 95097f15f4a2c5040918eccb36213054, type: 2}
+  pedestalType: {fileID: 11400000, guid: d1d50295857c79c42a589b918f9041ad, type: 2}
