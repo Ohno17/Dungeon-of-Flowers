@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -25,7 +26,7 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         bool speedy = moveDistance == SpeedbootsController.SPEEDY_MULTIPLIER;
-        if (speedy || ToolManager.equipped == null)
+        if (speedy || ToolManager.equipped == null || !Input.GetKey(KeyCode.LeftShift))
         {
             if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
             if (Input.GetKeyDown(KeyCode.D)) StartHold(KeyCode.D);
