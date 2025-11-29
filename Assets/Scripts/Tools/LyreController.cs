@@ -1,9 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LyreController : MonoBehaviour, ITool
 {
     public static bool available = false;
-    // public static int[] lastPlayed;
+    public static List<int> lastPlayed;
     public bool Available => available;
 
     private Vector3Int currentDirection;
@@ -29,6 +30,6 @@ public class LyreController : MonoBehaviour, ITool
 
     void Use(Vector3Int direction)
     {
-        Debug.Log(currentDirection);
+        Debug.Log(direction);
     }
 }
