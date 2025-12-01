@@ -5,16 +5,21 @@ using UnityEngine.UI;
 public class DialogBubbleController : MonoBehaviour
 {
     [SerializeField] private float floatSpeed = 0.35f;
+    [SerializeField] private float scaleSpeed = 5f;
+    [SerializeField] private float scaleMagnitudeThreshold = 0.02f;
     [SerializeField] private Image image;
     [SerializeField] private TextMeshProUGUI text;
     [SerializeField] private LineRenderer lineRenderer;
     private static GameObject dialogBubble;
+    private static LineRenderer lineRendererStatic;
     private static Vector3 targetPosition = Vector3.zero;
     private static Vector3 speakerPosition = Vector3.zero;
+    private static Vector3 targetScale = Vector3.zero;
 
     void Awake()
     {
         dialogBubble = gameObject;
+        lineRendererStatic = lineRenderer;
     }
 
     void Start()
@@ -27,7 +32,7 @@ public class DialogBubbleController : MonoBehaviour
     void Update()
     {
         gameObject.transform.position = Vector3.Lerp(gameObject.transform.position, targetPosition, floatSpeed * Time.deltaTime);
-        gameObject.transform.localScale = Vector3.Lerp(gameObject.transform.localScale, Vector3.one, 5f * Time.deltaTime);
+        gameObject.transform.localScale = Vector3.Lerp(gameObject.transform.localScale, targetScale, scaleSpeed * Time.deltaTime);
 
         Vector3[] points = new Vector3[]
         {
@@ -36,6 +41,9 @@ public class DialogBubbleController : MonoBehaviour
         };
         lineRenderer.SetPositions(points);
         lineRenderer.startWidth = gameObject.transform.localScale.x;
+
+        if (targetScale == Vector3.zero && gameObject.transform.localScale.sqrMagnitude < scaleMagnitudeThreshold)
+            gameObject.SetActive(false);
     }
 
     void LateUpdate()
@@ -50,13 +58,24 @@ public class DialogBubbleController : MonoBehaviour
     {
         speakerPosition = speaker;
         targetPosition = bubble;
+        targetScale = Vector3.one;
+
         dialogBubble.transform.position = speaker;
         dialogBubble.transform.localScale = Vector3.zero;
+
+        Vector3[] points = new Vector3[]
+        {
+            dialogBubble.transform.position,
+            speakerPosition
+        };
+        
+        lineRendererStatic.SetPositions(points);
         dialogBubble.SetActive(true);
     }
 
     public static void Hide()
     {
-        dialogBubble.SetActive(false);
+        targetPosition = speakerPosition;
+        targetScale = Vector3.zero;
     }
 }
