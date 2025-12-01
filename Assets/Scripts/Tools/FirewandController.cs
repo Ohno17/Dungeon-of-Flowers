@@ -28,16 +28,6 @@ public class FirewandController : MonoBehaviour, ITool
         }
     }
 
-    public void OnEnable()
-    {
-        Debug.Log("firewand enabled");
-    }
-
-    public void OnDisable()
-    {
-        Debug.Log("firewand disabled");
-    }
-
     void Use(Vector3Int direction)
     {
         RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);

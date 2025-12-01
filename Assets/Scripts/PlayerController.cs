@@ -25,7 +25,6 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(SpeedbootsController.isActive);
         if (ToolManager.equipped == null || SpeedbootsController.isActive || !Input.GetKey(KeyCode.LeftShift))
         {
             if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
@@ -66,7 +65,6 @@ public class PlayerController : MonoBehaviour
 
     void StartHold(KeyCode key)
     {
-        Debug.Log("went");
         PerformMove(key);
         isHolding = true;
         currentKey = key;

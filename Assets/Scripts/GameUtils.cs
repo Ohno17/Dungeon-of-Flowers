@@ -3,6 +3,7 @@ using UnityEngine;
 static class GameUtils
 {
     public const string TILEMAP_TAG = "MainTilemap";
+    public const string PLAYER_TAG = "Player";
     public const string BOX_TAG = "Box";
     public const int ROOM_WIDTH = 18;
     public const int ROOM_HEIGHT = 10;

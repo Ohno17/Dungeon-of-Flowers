@@ -6,10 +6,11 @@ public class SpeedbootsController : MonoBehaviour, ITool
 {
     public TilesScriptableObject tilesData;
 
-    public static bool available = true;
+    public static bool available = false;
+    public bool Available => available;
+
     public static int SPEEDY_MULTIPLIER = 2;
     public static bool isActive = false;
-    public bool Available => available;
 
     private static List<Tile> skippable;
     
@@ -20,9 +21,9 @@ public class SpeedbootsController : MonoBehaviour, ITool
 
     void Update()
     {
+        isActive = Input.GetKey(KeyCode.LeftShift);
         if (Input.GetKey(KeyCode.LeftShift)) PlayerController.moveDistance = SPEEDY_MULTIPLIER;
         else PlayerController.moveDistance = 1;
-        isActive = Input.GetKey(KeyCode.LeftShift); // TODO: NOT WORKING FOR SOME REASON??????
     }
 
     void OnDisable()
