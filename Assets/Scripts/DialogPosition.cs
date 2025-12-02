@@ -3,7 +3,7 @@ using UnityEngine.Tilemaps;
 
 public class DialogPosition : MonoBehaviour
 {
-    [TextAreaAttribute] public string text;
+    [TextArea] public string text;
     public Vector3 offset;
     public Grid grid;
     [HideInInspector] public Vector3Int gridPosition;

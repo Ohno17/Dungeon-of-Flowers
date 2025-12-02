@@ -14,7 +14,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private Tilemap tilemap;
     private float nextMoveTime = 0f;
     private bool isHolding = false;
-    private KeyCode currentKey;
+    private Vector3Int currentMoveDirection = Vector3Int.zero; 
 
     void Start()
     {
@@ -24,26 +24,31 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // No tool equipped, using the speedboots, or not using a tool means it is ok to move
-        if (ToolManager.equipped == null || SpeedbootsController.isActive || !Input.GetKey(KeyCode.LeftShift))
+        Vector3Int inputVector = Vector3Int.zero;
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+
+        if (h != 0)
+            inputVector = new Vector3Int((int)h, 0, 0) * moveDistance;
+        else if (v != 0)
+            inputVector = new Vector3Int(0, (int)v, 0) * moveDistance;
+        
+        bool canMove = ToolManager.equipped == null || SpeedbootsController.isActive || !Input.GetKey(KeyCode.LeftShift);
+
+        if (!SpeedbootsController.isActive && Input.GetKeyDown(KeyCode.LeftShift) && ToolManager.equipped != null) 
+            StopHold();
+
+        if (canMove && inputVector != Vector3Int.zero)
         {
-            if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
-            if (Input.GetKeyDown(KeyCode.D)) StartHold(KeyCode.D);
-            if (Input.GetKeyDown(KeyCode.W)) StartHold(KeyCode.W);
-            if (Input.GetKeyDown(KeyCode.S)) StartHold(KeyCode.S);
+            if (inputVector != currentMoveDirection)
+                StartHold(inputVector);
         }
-
-        if (Input.GetKeyUp(KeyCode.A)) StopHold(KeyCode.A);
-        if (Input.GetKeyUp(KeyCode.D)) StopHold(KeyCode.D);
-        if (Input.GetKeyUp(KeyCode.W)) StopHold(KeyCode.W);
-        if (Input.GetKeyUp(KeyCode.S)) StopHold(KeyCode.S);
-
-        // If not using the speedboots and the shift key is pressed on another tool, then stop moving
-        if (!SpeedbootsController.isActive && Input.GetKeyDown(KeyCode.LeftShift) && ToolManager.equipped != null) StopHold(currentKey);
+        else if (inputVector == Vector3Int.zero)
+            StopHold();
 
         if (isHolding && Time.time >= nextMoveTime)
         {
-            PerformMove(currentKey);
+            TryMove(currentMoveDirection);
             nextMoveTime = Time.time + repeatRate;
         }
     }
@@ -64,26 +69,22 @@ public class PlayerController : MonoBehaviour
         mover.ResetPosition();
     }
 
-    void StartHold(KeyCode key)
+    void StartHold(Vector3Int direction)
     {
-        PerformMove(key);
+        if (currentMoveDirection != direction || !isHolding)
+        {
+            TryMove(direction);
+        }
+        
         isHolding = true;
-        currentKey = key;
+        currentMoveDirection = direction;
         nextMoveTime = Time.time + holdDelay;
     }
 
-    void StopHold(KeyCode key)
+    void StopHold()
     {
-        if (currentKey == key)
-            isHolding = false;
-    }
-
-    void PerformMove(KeyCode key)
-    {
-        if (key == KeyCode.A) TryMove(Vector3Int.left * moveDistance);
-        if (key == KeyCode.D) TryMove(Vector3Int.right * moveDistance);
-        if (key == KeyCode.W) TryMove(Vector3Int.up * moveDistance);
-        if (key == KeyCode.S) TryMove(Vector3Int.down * moveDistance);
+        isHolding = false;
+        currentMoveDirection = Vector3Int.zero;
     }
 
     bool TryMove(Vector3Int direction)
