@@ -14,6 +14,8 @@ public class DialogPositionManager : MonoBehaviour
         bool didActivateText = false;
         foreach (GameObject dialogObject in GameObject.FindGameObjectsWithTag(GameUtils.DIALOG_TAG))
         {
+            if (!dialogObject.activeInHierarchy) continue;
+            
             DialogPosition dialogPosition = dialogObject.GetComponent<DialogPosition>();
             if (dialogPosition.gridPosition == newPosition)
             {

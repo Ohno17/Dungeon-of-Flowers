@@ -7,7 +7,7 @@ public class LyreController : MonoBehaviour, ITool
     public static bool available = true;
     public bool Available => available;
 
-    private static List<int> lastPlayed;
+    private static List<int> lastPlayed = new();
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
     private Vector3Int currentDirection;
     private static Dictionary<Vector3Int, int> lookupTable = new();
@@ -46,6 +46,7 @@ public class LyreController : MonoBehaviour, ITool
 
     void Use(Vector3Int direction)
     {
+        if (direction == Vector3Int.zero) return;
         Debug.Log(direction);
         Debug.Log(lookupTable[direction]);
         lastPlayed.Add(lookupTable[direction]);
@@ -54,6 +55,8 @@ public class LyreController : MonoBehaviour, ITool
         {
             lastPlayed.RemoveAt(0);
         }
+
+        Debug.Log(lastPlayed.ToString());
     }
 
     public static void MatchSequence(int[] sequence)
