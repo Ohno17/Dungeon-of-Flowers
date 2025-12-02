@@ -6,6 +6,7 @@ TagManager:
   tags:
   - MainTilemap
   - Box
+  - Dialog
   layers:
   - Default
   - TransparentFX

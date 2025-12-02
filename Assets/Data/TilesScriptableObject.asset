@@ -24,6 +24,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c3c39035940a7df40bb73fd75f5e6b40, type: 2}
   - {fileID: 11400000, guid: 055fedfead459df4ea1d8b5475f5367a, type: 2}
   - {fileID: 11400000, guid: 233996f1749be49468d79e3b143619fb, type: 2}
+  - {fileID: 11400000, guid: 1f997ce6459cd434abb8c194ecd36a04, type: 2}
   blankType: {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}
   chestType: {fileID: 11400000, guid: c3c39035940a7df40bb73fd75f5e6b40, type: 2}
   wandPedestalType: {fileID: 11400000, guid: b70f62276f2828d408bb7258c6d6ba9f, type: 2}

@@ -233,13 +233,13 @@ GameObject:
   - component: {fileID: 113852461}
   - component: {fileID: 113852460}
   - component: {fileID: 113852462}
-  m_Layer: 0
+  m_Layer: 5
   m_Name: Dialog Bubble
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &113852460
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -253,6 +253,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   floatSpeed: 10
+  scaleSpeed: 5
+  scaleMagnitudeThreshold: 0.001
   image: {fileID: 1393256689}
   text: {fileID: 342488114}
   lineRenderer: {fileID: 113852462}
@@ -321,8 +323,8 @@ LineRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Positions:
-  - {x: 0, y: 0, z: -5}
-  - {x: -2.63, y: -2.16, z: -5}
+  - {x: 0, y: 7.83, z: -5}
+  - {x: -2.63, y: 5.63, z: -5}
   m_Parameters:
     serializedVersion: 3
     widthMultiplier: 1
@@ -634,6 +636,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 342488112}
   m_CullTransparentMesh: 1
+--- !u!1 &346254631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 346254632}
+  m_Layer: 0
+  m_Name: Dialog Positions
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &346254632
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 346254631}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1847061434}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1046,6 +1080,7 @@ GameObject:
   - component: {fileID: 1321623982}
   - component: {fileID: 1321623984}
   - component: {fileID: 1321623985}
+  - component: {fileID: 1321623986}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -1132,6 +1167,19 @@ MonoBehaviour:
   - {fileID: 1596632137}
   - {fileID: 122145670}
   - {fileID: 742028207}
+--- !u!114 &1321623986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321623981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27f5f171352317c47a5ada4df793a128, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  dialogBubble: {fileID: 113852460}
 --- !u!1 &1393256688
 GameObject:
   m_ObjectHideFlags: 0
@@ -73190,10 +73238,10 @@ Tilemap:
   - first: {x: -13, y: 1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 0
-      m_TileSpriteIndex: 1
+      m_TileIndex: 21
+      m_TileSpriteIndex: 20
       m_TileMatrixIndex: 0
-      m_TileColorIndex: 1
+      m_TileColorIndex: 2
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 1
@@ -76649,7 +76697,7 @@ Tilemap:
       m_AllTileFlags: 2147483649
   m_AnimatedTiles: {}
   m_TileAssetArray:
-  - m_RefCount: 3148
+  - m_RefCount: 3147
     m_Data: {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}
   - m_RefCount: 2151
     m_Data: {fileID: 11400000, guid: fc0d919fe10f13e4b93b443f5dce9eaf, type: 2}
@@ -76691,10 +76739,12 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 4b8a5c360d968ff4aa51fc5df707e657, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 95097f15f4a2c5040918eccb36213054, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 1f997ce6459cd434abb8c194ecd36a04, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 1
     m_Data: {fileID: 1077285442156462952, guid: 8dc747291e633264382714cebfd25169, type: 3}
-  - m_RefCount: 3222
+  - m_RefCount: 3221
     m_Data: {fileID: 5496861096845606897, guid: d440fd59cc163354f949155cccdbc9e6, type: 3}
   - m_RefCount: 2151
     m_Data: {fileID: 5987674015760259181, guid: 57b5bd1abc9e24f419d43b5b102e0cf3, type: 3}
@@ -76732,6 +76782,8 @@ Tilemap:
     m_Data: {fileID: 5574204441465183123, guid: af6b17157de5a0e4eab3f1c4b960c0f5, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 2215661113998861406, guid: c6631a9017c27ee4eb0f1e0b66243455, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 7168540986364394743, guid: 72b0c36d0f8104948b8e592fc8b11228, type: 3}
   m_TileMatrixArray:
   - m_RefCount: 7021
     m_Data:
@@ -76754,9 +76806,9 @@ Tilemap:
   m_TileColorArray:
   - m_RefCount: 0
     m_Data: {r: 4.5e-44, g: 4.5e-44, b: 4.5e-44, a: 4.5e-44}
-  - m_RefCount: 3148
+  - m_RefCount: 3147
     m_Data: {r: 0, g: 0, b: 0, a: 1}
-  - m_RefCount: 3873
+  - m_RefCount: 3874
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray:
   - m_RefCount: 74
@@ -80196,6 +80248,55 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 1829663331}
+--- !u!1 &1847061433
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1847061434}
+  - component: {fileID: 1847061435}
+  m_Layer: 0
+  m_Name: Last Hallway Sign
+  m_TagString: Dialog
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1847061434
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847061433}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -12.5, y: 1.54, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 346254632}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1847061435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1847061433}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d30967d2f7f1a70439f77f659d5f9d1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
+  text: The path forward is only for those who have mastered  <color="purple">the
+    three legendary tools</color>. Beware...
+  offset: {x: -2.16, y: 1.96, z: 0}
+  grid: {fileID: 1078702558}
+  gridPosition: {x: -13, y: 1, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -80207,3 +80308,4 @@ SceneRoots:
   - {fileID: 1459675050}
   - {fileID: 1644492172}
   - {fileID: 113852461}
+  - {fileID: 346254632}

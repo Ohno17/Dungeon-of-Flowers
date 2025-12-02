@@ -23,11 +23,6 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.R)) PuzzleResetEvent?.Invoke(this);
-
-        GameObject player = GameObject.FindWithTag(GameUtils.PLAYER_TAG);
-
-        if (Input.GetKeyDown(KeyCode.E)) DialogBubbleController.AtPosition(player.transform.position, player.transform.position + new Vector3(2, 2, -5));
-        if (Input.GetKeyDown(KeyCode.Q)) DialogBubbleController.Hide();
     }
 
     void OnDestroy()

@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -25,6 +24,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        // No tool equipped, using the speedboots, or not using a tool means it is ok to move
         if (ToolManager.equipped == null || SpeedbootsController.isActive || !Input.GetKey(KeyCode.LeftShift))
         {
             if (Input.GetKeyDown(KeyCode.A)) StartHold(KeyCode.A);
@@ -38,6 +38,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetKeyUp(KeyCode.W)) StopHold(KeyCode.W);
         if (Input.GetKeyUp(KeyCode.S)) StopHold(KeyCode.S);
 
+        // If not using the speedboots and the shift key is pressed on another tool, then stop moving
         if (!SpeedbootsController.isActive && Input.GetKeyDown(KeyCode.LeftShift) && ToolManager.equipped != null) StopHold(currentKey);
 
         if (isHolding && Time.time >= nextMoveTime)
