@@ -8,9 +8,17 @@ public class DialogPosition : MonoBehaviour
     public Grid grid;
     [HideInInspector] public Vector3Int gridPosition;
 
+    [SerializeField] private bool disableAfterRead = false;
+
     void Start()
     {
         if (grid == null) grid = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>().layoutGrid;
         gridPosition = grid.WorldToCell(transform.position);
+    }
+
+    public string Read()
+    {
+        if (disableAfterRead) gameObject.SetActive(false);
+        return text;
     }
 }

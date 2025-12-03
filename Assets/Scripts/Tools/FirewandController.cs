@@ -14,7 +14,7 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     private float lastUsedTime = 0;
-
+    
     void Update()
     {
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));

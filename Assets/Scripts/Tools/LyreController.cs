@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class LyreController : MonoBehaviour, ITool
 {
     public static bool available = true;
     public bool Available => available;
-
+    
+    [SerializeField] private Tilemap tilemap;
     private static List<int> lastPlayed = new();
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
     private Vector3Int currentDirection;
@@ -14,7 +16,6 @@ public class LyreController : MonoBehaviour, ITool
 
     void Awake()
     {
-        // initialize befroe awake!!!?
         lookupTable.Add(Vector3Int.right, 0);
         lookupTable.Add(Vector3Int.right + Vector3Int.down, 1);
         lookupTable.Add(Vector3Int.down, 2);
@@ -47,8 +48,6 @@ public class LyreController : MonoBehaviour, ITool
     void Use(Vector3Int direction)
     {
         if (direction == Vector3Int.zero) return;
-        Debug.Log(direction);
-        Debug.Log(lookupTable[direction]);
         lastPlayed.Add(lookupTable[direction]);
 
         if (lastPlayed.Count > MAX_SEQUENCE_LENGTH)
@@ -56,14 +55,16 @@ public class LyreController : MonoBehaviour, ITool
             lastPlayed.RemoveAt(0);
         }
 
-        Debug.Log(lastPlayed.ToString());
-    }
+        Vector3Int roomPosition = GameUtils.TileRoomPosition(tilemap.layoutGrid.WorldToCell(gameObject.transform.position));
+        roomPosition.z = 0;
 
-    public static void MatchSequence(int[] sequence)
-    {
-        foreach (int note in lastPlayed)
+        foreach (GameObject noteTileSequenceObject in GameObject.FindGameObjectsWithTag(GameUtils.NOTE_TAG))
         {
+            NoteTileSequence sequence = noteTileSequenceObject.GetComponent<NoteTileSequence>();
+            if (roomPosition != sequence.roomPosition) continue;
             
+            Debug.Log(string.Join(", ", sequence.notes));
+            Debug.Log(string.Join(", ", lastPlayed.Skip(lastPlayed.Count - 4)));
         }
     }
 }

@@ -22,7 +22,7 @@ public class DialogPositionManager : MonoBehaviour
                 dialogBubble.AtPosition(
                     dialogObject.transform.position + dialogPosition.offset * 0.2f,
                     dialogObject.transform.position + dialogPosition.offset,
-                    dialogPosition.text
+                    dialogPosition.Read()
                 );
                 didActivateText = true;
             }
