@@ -31,3 +31,4 @@ MonoBehaviour:
   bootsPedestalType: {fileID: 11400000, guid: 4b8a5c360d968ff4aa51fc5df707e657, type: 2}
   lyrePedestalType: {fileID: 11400000, guid: 95097f15f4a2c5040918eccb36213054, type: 2}
   pedestalType: {fileID: 11400000, guid: d1d50295857c79c42a589b918f9041ad, type: 2}
+  notesType: {fileID: 11400000, guid: f2c75a9fbe8f8c54eb6b32fcda4f6871, type: 2}

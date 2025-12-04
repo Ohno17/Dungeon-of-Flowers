@@ -14,4 +14,5 @@ public class TilesScriptableObject : ScriptableObject
     public Tile bootsPedestalType;
     public Tile lyrePedestalType;
     public Tile pedestalType;
+    public Tile notesType;
 }

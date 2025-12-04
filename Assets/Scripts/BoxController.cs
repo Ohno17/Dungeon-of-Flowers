@@ -9,6 +9,8 @@ public class BoxController : MonoBehaviour
     public static float SPREAD_TIME = 1;
     public GridMover mover;
 
+    [SerializeField] private Tile meltedType;
+    [SerializeField] private Tile meltableTile;
     [SerializeField] private BoxCollider2D boxCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
     private Tilemap tilemap;
@@ -39,6 +41,11 @@ public class BoxController : MonoBehaviour
                         box.StartBurning();
                     }
                 }
+
+                TryMeltIce(Vector3Int.up);
+                TryMeltIce(Vector3Int.down);
+                TryMeltIce(Vector3Int.left);
+                TryMeltIce(Vector3Int.right);
             }
         }
     }
@@ -54,6 +61,12 @@ public class BoxController : MonoBehaviour
         burning = false;
         spriteRenderer.material.SetFloat("_Intensity", 0);
         mover.ResetPosition();
+    }
+
+    void TryMeltIce(Vector3Int direction)
+    {
+        Tile tile = (Tile)tilemap.GetTile(mover.gridPosition + direction);
+        if (tile == meltableTile) tilemap.SetTile(mover.gridPosition + direction, meltedType);
     }
 
     public void StartBurning()

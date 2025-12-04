@@ -5,14 +5,16 @@ using UnityEngine.Tilemaps;
 
 public class LyreController : MonoBehaviour, ITool
 {
-    public static bool available = true;
+    public TilesScriptableObject tilesData;
+
+    public static bool available = false;
     public bool Available => available;
     
     [SerializeField] private Tilemap tilemap;
     private static List<int> lastPlayed = new();
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
     private Vector3Int currentDirection;
-    private static Dictionary<Vector3Int, int> lookupTable = new();
+    private static readonly Dictionary<Vector3Int, int> lookupTable = new();
 
     void Awake()
     {
@@ -24,6 +26,12 @@ public class LyreController : MonoBehaviour, ITool
         lookupTable.Add(Vector3Int.left + Vector3Int.up, 5);
         lookupTable.Add(Vector3Int.up, 6);
         lookupTable.Add(Vector3Int.right + Vector3Int.up, 7);
+    }
+
+    void Start()
+    {
+        GameManager.ChangeRoomEvent += ChangeRoom;
+        GameManager.PuzzleResetEvent += PuzzleReset;
     }
 
     void Update()
@@ -45,6 +53,16 @@ public class LyreController : MonoBehaviour, ITool
         PlayerController.moveDistance = 1;
     }
 
+    void ChangeRoom(object sender, Vector3Int newRoomPosition)
+    {
+        lastPlayed = new();
+    }
+
+    void PuzzleReset(object sender)
+    {
+        lastPlayed = new();
+    }
+
     void Use(Vector3Int direction)
     {
         if (direction == Vector3Int.zero) return;
@@ -56,15 +74,34 @@ public class LyreController : MonoBehaviour, ITool
         }
 
         Vector3Int roomPosition = GameUtils.TileRoomPosition(tilemap.layoutGrid.WorldToCell(gameObject.transform.position));
-        roomPosition.z = 0;
 
         foreach (GameObject noteTileSequenceObject in GameObject.FindGameObjectsWithTag(GameUtils.NOTE_TAG))
         {
             NoteTileSequence sequence = noteTileSequenceObject.GetComponent<NoteTileSequence>();
             if (roomPosition != sequence.roomPosition) continue;
-            
-            Debug.Log(string.Join(", ", sequence.notes));
-            Debug.Log(string.Join(", ", lastPlayed.Skip(lastPlayed.Count - 4)));
+            if (lastPlayed.Count < sequence.notes.Count) continue;
+
+            if (sequence.notes.SequenceEqual(lastPlayed.Skip(lastPlayed.Count - sequence.notes.Count)))
+                RemoveNoteTiles(roomPosition);
+        }
+    }
+
+    void RemoveNoteTiles(Vector3Int roomPosition)
+    {
+        Vector3Int roomOrigin = GameUtils.RoomTilePosition(roomPosition);
+        for (int x = 0; x < GameUtils.ROOM_WIDTH; x++)
+        {
+            for (int y = 0; y < GameUtils.ROOM_HEIGHT; y++)
+            {
+                Vector3Int pos = new(
+                    roomOrigin.x + x - GameUtils.ROOM_WIDTH,
+                    roomOrigin.y + y - GameUtils.ROOM_HEIGHT,
+                    0
+                );
+
+                Tile tile = (Tile)tilemap.GetTile(pos);
+                if (tile == tilesData.notesType) tilemap.SetTile(pos, tilesData.blankType);
+            }
         }
     }
 }
