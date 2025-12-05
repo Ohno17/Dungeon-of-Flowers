@@ -5,7 +5,6 @@ public class DirectionalDisplay : MonoBehaviour
 {
     [SerializeField] private float currentPositionSpeed = 0.5f;
     [SerializeField] private float targetPositionSpeed = 0.5f;
-    [SerializeField] private List<Color> colors;
     [SerializeField] private LineRenderer line;
     private Vector3 currentPosition;
     private Vector3 targetPosition;
