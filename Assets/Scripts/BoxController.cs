@@ -22,7 +22,7 @@ public class BoxController : MonoBehaviour
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeRoomEvent += ChangeRoom;
         tilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
-        boxCollider.enabled = GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero;
+        gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero);
     }
 
     void Update()
@@ -52,7 +52,7 @@ public class BoxController : MonoBehaviour
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
-        boxCollider.enabled = GameUtils.TileRoomPosition(mover.gridPosition) == newRoomPosition;
+        gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == newRoomPosition);
         PuzzleReset(sender);
     }
 

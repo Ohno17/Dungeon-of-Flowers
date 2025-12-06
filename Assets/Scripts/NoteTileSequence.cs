@@ -7,6 +7,7 @@ public class NoteTileSequence : MonoBehaviour
     public Grid grid;
     public List<int> notes;
     [HideInInspector] public Vector3Int roomPosition;
+    [HideInInspector] public bool done;
 
     void Start()
     {

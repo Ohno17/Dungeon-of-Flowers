@@ -89,7 +89,10 @@ public class LyreController : MonoBehaviour, ITool
             if (lastPlayed.Count < sequence.notes.Count) continue;
 
             if (sequence.notes.SequenceEqual(lastPlayed.Skip(lastPlayed.Count - sequence.notes.Count)))
+            {
+                sequence.done = true;
                 RemoveNoteTiles(roomPosition);
+            }
         }
     }
 
@@ -105,7 +108,6 @@ public class LyreController : MonoBehaviour, ITool
                     roomOrigin.y + y - GameUtils.ROOM_HEIGHT,
                     0
                 );
-
                 Tile tile = (Tile)tilemap.GetTile(pos);
                 if (tile == tilesData.notesType) tilemap.SetTile(pos, tilesData.blankType);
             }

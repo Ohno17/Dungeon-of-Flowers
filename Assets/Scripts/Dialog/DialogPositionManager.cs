@@ -19,10 +19,13 @@ public class DialogPositionManager : MonoBehaviour
             DialogPosition dialogPosition = dialogObject.GetComponent<DialogPosition>();
             if (dialogPosition.gridPosition == newPosition)
             {
+                string text = dialogPosition.Read();
+                if (text == null) continue;
+
                 dialogBubble.AtPosition(
                     dialogObject.transform.position + dialogPosition.offset * 0.2f,
                     dialogObject.transform.position + dialogPosition.offset,
-                    dialogPosition.Read()
+                    text
                 );
                 didActivateText = true;
             }

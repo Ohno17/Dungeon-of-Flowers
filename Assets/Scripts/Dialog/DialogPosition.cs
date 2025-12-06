@@ -7,6 +7,7 @@ public class DialogPosition : MonoBehaviour
     public Vector3 offset;
     public Grid grid;
     [HideInInspector] public Vector3Int gridPosition;
+    [HideInInspector] public bool alreadyRead = false;
 
     [SerializeField] private bool disableAfterRead = false;
 
@@ -18,7 +19,8 @@ public class DialogPosition : MonoBehaviour
 
     public string Read()
     {
-        if (disableAfterRead) gameObject.SetActive(false);
+        if (disableAfterRead && alreadyRead) return null;
+        alreadyRead = true;
         return text;
     }
 }
