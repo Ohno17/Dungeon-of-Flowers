@@ -6,30 +6,28 @@ using UnityEngine.Tilemaps;
 public class LyreController : MonoBehaviour, ITool
 {
     public TilesScriptableObject tilesData;
-    private static readonly int MAX_SEQUENCE_LENGTH = 10;
 
     public static bool available = true;
     public bool Available => available;
     
+    private static readonly int MAX_SEQUENCE_LENGTH = 10;
     [SerializeField] private List<AudioClip> clips;
     [SerializeField] private AudioSource source;
-    [SerializeField] private DirectionalDisplay directional;
+    [SerializeField] private DirectionalNotesDisplay directional;
     [SerializeField] private Tilemap tilemap;
-    private static readonly Dictionary<Vector3Int, int> lookupTable = new();
+    private static readonly Dictionary<Vector3Int, int> lookupTable = new()
+    {
+        { Vector3Int.right, 0 },
+        { Vector3Int.right + Vector3Int.down, 1 },
+        { Vector3Int.down, 2 },
+        { Vector3Int.left + Vector3Int.down, 3 },
+        { Vector3Int.left, 4 },
+        { Vector3Int.left + Vector3Int.up, 5 },
+        { Vector3Int.up, 6 },
+        { Vector3Int.right + Vector3Int.up, 7 }
+    };
     private Vector3Int currentDirection;
     private List<int> lastPlayed = new();
-
-    void Awake()
-    {
-        lookupTable.Add(Vector3Int.right, 0);
-        lookupTable.Add(Vector3Int.right + Vector3Int.down, 1);
-        lookupTable.Add(Vector3Int.down, 2);
-        lookupTable.Add(Vector3Int.left + Vector3Int.down, 3);
-        lookupTable.Add(Vector3Int.left, 4);
-        lookupTable.Add(Vector3Int.left + Vector3Int.up, 5);
-        lookupTable.Add(Vector3Int.up, 6);
-        lookupTable.Add(Vector3Int.right + Vector3Int.up, 7);
-    }
 
     void Start()
     {
@@ -55,6 +53,7 @@ public class LyreController : MonoBehaviour, ITool
 
     void OnDisable()
     {
+        directional.Reset();
         PlayerController.moveDistance = 1;
     }
 
@@ -74,7 +73,7 @@ public class LyreController : MonoBehaviour, ITool
 
         lastPlayed.Add(lookupTable[direction]);
         source.PlayOneShot(clips[lookupTable[direction]]);
-        directional.StartWiggle();
+        directional.StartWiggle(lookupTable[direction]);
 
         if (lastPlayed.Count > MAX_SEQUENCE_LENGTH)
         {
