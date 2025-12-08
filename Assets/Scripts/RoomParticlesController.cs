@@ -7,18 +7,25 @@ public class RoomParticlesController : MonoBehaviour
     [SerializeField] private GameObject activatedParticle;
     [SerializeField] private List<Vector3Int> activatedPlaces;
 
+    private bool lastActivated;
     private bool activated = false;
 
     void Start()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
-        ChangeRoom(null, Vector3Int.zero);
+
+        defaultParticle.SetActive(true);
+        activatedParticle.SetActive(false);
+    }
+
+    void OnDestroy()
+    {
+        GameManager.ChangeRoomEvent -= ChangeRoom;
     }
 
     void ChangeRoom(object sender, Vector3Int newPosition)
     {
-        Debug.Log(newPosition);
-
+        lastActivated = activated;
         activated = false;
         foreach (Vector3Int pos in activatedPlaces)
         {
@@ -29,8 +36,11 @@ public class RoomParticlesController : MonoBehaviour
             }
         }
 
-        defaultParticle.SetActive(!activated);
-        activatedParticle.SetActive(activated);
+        if (lastActivated != activated)
+        {
+            defaultParticle.SetActive(!activated);
+            activatedParticle.SetActive(activated);
+        }
 
         ParticleSystem system = (activated ? activatedParticle : defaultParticle).GetComponent<ParticleSystem>();
         system.Simulate(20, true, false);

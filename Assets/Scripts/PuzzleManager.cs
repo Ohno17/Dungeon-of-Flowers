@@ -35,8 +35,7 @@ public class PuzzleManager : MonoBehaviour
             if (tile == tilesData.chestType) maxFlowers++;
         }
     }
-
-    // Update is called once per frame
+    
     void Update()
     {
         

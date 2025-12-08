@@ -22,7 +22,6 @@ public class BoxController : MonoBehaviour
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeRoomEvent += ChangeRoom;
         tilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
-        gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero);
     }
 
     void Update()
@@ -38,7 +37,7 @@ public class BoxController : MonoBehaviour
                     BoxController box = gameObject.GetComponent<BoxController>();
                     if ((box.mover.gridPosition - this.mover.gridPosition).magnitude <= 1)
                     {
-                        box.StartBurning();
+                        box.SetBurning(true);
                     }
                 }
 
@@ -50,10 +49,16 @@ public class BoxController : MonoBehaviour
         }
     }
 
+    void OnDestroy()
+    {
+        GameManager.PuzzleResetEvent -= PuzzleReset;
+        GameManager.ChangeRoomEvent -= ChangeRoom;
+    }
+
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
-        gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == newRoomPosition);
-        PuzzleReset(sender);
+        if (!gameObject.activeSelf) return;
+        if (GameUtils.TileRoomPosition(mover.gridPosition) != newRoomPosition) BoxManager.ReleaseBox(gameObject);
     }
 
     void PuzzleReset(object sender)
@@ -69,10 +74,10 @@ public class BoxController : MonoBehaviour
         if (tile == meltableTile) tilemap.SetTile(mover.gridPosition + direction, meltedType);
     }
 
-    public void StartBurning()
+    public void SetBurning(bool burning)
     {
-        burning = true;
-        spriteRenderer.material.SetFloat("_Intensity", 1);
+        this.burning = burning;
+        spriteRenderer.material.SetFloat("_Intensity", burning ? 1 : 0);
     }
     
     public bool TryMove(Vector3Int direction)

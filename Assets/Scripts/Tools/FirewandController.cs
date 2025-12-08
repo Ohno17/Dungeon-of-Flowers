@@ -54,7 +54,7 @@ public class FirewandController : MonoBehaviour, ITool
             BoxController box = gameObject.GetComponent<BoxController>();
             if (box.mover.gridPosition == tilePosition)
             {
-                box.StartBurning();
+                box.SetBurning(true);
             }
         }
     }
