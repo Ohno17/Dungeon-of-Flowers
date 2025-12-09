@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class SingerController : BoxController
 {
@@ -52,20 +51,20 @@ public class SingerController : BoxController
     override protected void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
         bool enable = GameUtils.TileRoomPosition(mover.gridPosition) == newRoomPosition;
+        if (enable) ResetSinging();
         gameObject.SetActive(enable);
-        if (enable)
-        {
-            currentNoteIndex = -1;
-            noteTimer = 0;
-            directional.SetDirectionAtomic(Vector3.zero);
-        }
     }
 
     override public bool TryMove(Vector3Int direction)
     {
+        ResetSinging();
+        return base.TryMove(direction);
+    }
+
+    void ResetSinging()
+    {
         currentNoteIndex = -1;
         noteTimer = 0;
         directional.SetDirection(Vector3.zero);
-        return base.TryMove(direction);
     }
 }
