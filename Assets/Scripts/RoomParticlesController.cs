@@ -6,6 +6,7 @@ public class RoomParticlesController : MonoBehaviour
     [SerializeField] private GameObject defaultParticle;
     [SerializeField] private GameObject activatedParticle;
     [SerializeField] private List<Vector3Int> activatedPlaces;
+    [SerializeField] private Color color = Color.purple;
 
     private bool lastActivated;
     private bool activated = false;
@@ -16,6 +17,18 @@ public class RoomParticlesController : MonoBehaviour
 
         defaultParticle.SetActive(true);
         activatedParticle.SetActive(false);
+    }
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = color;
+        foreach (Vector3Int place in activatedPlaces)
+        {
+            Gizmos.DrawWireCube(
+                place * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT, 1),
+                new Vector3(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT, 0)
+            );
+        }
     }
 
     void OnDestroy()

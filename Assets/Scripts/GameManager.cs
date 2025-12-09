@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class GameManager : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class GameManager : MonoBehaviour
     [HideInInspector] public static int flowers = 0;
     [HideInInspector] public Vector3Int roomPosition;
 
+    [SerializeField] private InputAction gameResetAction;
     private Vector3Int lastRoomPosition;
 
     // Start is called before the first frame update
@@ -17,12 +19,13 @@ public class GameManager : MonoBehaviour
     {
         PlayerController.AfterMoveEvent += AfterMove;
         roomPosition = Vector3Int.zero;
+        gameResetAction.Enable();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.R)) PuzzleResetEvent?.Invoke(this);
+        if (gameResetAction.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
     }
 
     void OnDestroy()

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class SpeedbootsController : MonoBehaviour, ITool
@@ -12,6 +13,7 @@ public class SpeedbootsController : MonoBehaviour, ITool
     public static int SPEEDY_MULTIPLIER = 2;
     public static bool isActive = false;
 
+    [SerializeField] private InputAction toolActivateAction;
     private static List<Tile> skippable;
     
     void Awake()
@@ -19,10 +21,15 @@ public class SpeedbootsController : MonoBehaviour, ITool
         skippable = tilesData.skippableTiles;
     }
 
+    void Start()
+    {
+        toolActivateAction.Enable();
+    }
+
     void Update()
     {
-        isActive = Input.GetKey(KeyCode.LeftShift);
-        if (Input.GetKey(KeyCode.LeftShift)) PlayerController.moveDistance = SPEEDY_MULTIPLIER;
+        isActive = toolActivateAction.IsPressed();
+        if (isActive) PlayerController.moveDistance = SPEEDY_MULTIPLIER;
         else PlayerController.moveDistance = 1;
     }
 

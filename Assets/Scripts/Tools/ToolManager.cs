@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ToolManager : MonoBehaviour
 {
@@ -7,19 +8,24 @@ public class ToolManager : MonoBehaviour
     [HideInInspector] public static ITool toolComponent;
 
     [SerializeField] private List<GameObject> tools;
+    [SerializeField] private InputAction toolZeroAction;
+    [SerializeField] private InputAction toolOneAction;
+    [SerializeField] private InputAction toolTwoAction;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        toolZeroAction.Enable();
+        toolOneAction.Enable();
+        toolTwoAction.Enable();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Alpha1)) TryEquipTool(0);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) TryEquipTool(1);
-        if (Input.GetKeyDown(KeyCode.Alpha3)) TryEquipTool(2);
+        if (toolZeroAction.WasPressedThisFrame()) TryEquipTool(0);
+        if (toolOneAction.WasPressedThisFrame()) TryEquipTool(1);
+        if (toolTwoAction.WasPressedThisFrame()) TryEquipTool(2);
     }
 
     void TryEquipTool(int index)

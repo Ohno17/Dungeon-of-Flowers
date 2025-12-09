@@ -1,6 +1,7 @@
 using System;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class FirewandController : MonoBehaviour, ITool
@@ -13,18 +14,32 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
+    [SerializeField] private InputAction toolDirectionAction;
+    [SerializeField] private InputAction toolActivateAction;
     private float lastUsedTime = 0;
+
+    void Start()
+    {
+        toolDirectionAction.Enable();
+        toolActivateAction.Enable();
+    }
     
     void Update()
     {
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
 
-        if (Input.GetKey(KeyCode.LeftShift))
+        if (toolActivateAction.IsPressed())
         {
-            if (Input.GetKeyDown(KeyCode.A)) Use(Vector3Int.left);
-            if (Input.GetKeyDown(KeyCode.D)) Use(Vector3Int.right);
-            if (Input.GetKeyDown(KeyCode.W)) Use(Vector3Int.up);
-            if (Input.GetKeyDown(KeyCode.S)) Use(Vector3Int.down);
+            Vector3Int controlDirection = Vector3Int.FloorToInt(toolDirectionAction.ReadValue<Vector2>());
+            
+            if (controlDirection.magnitude > 0.1f)
+            {
+                if (controlDirection.x != 0)
+                    controlDirection = new Vector3Int(controlDirection.x, 0, 0);
+                else if (controlDirection.y != 0)
+                    controlDirection = new Vector3Int(0, controlDirection.y, 0);
+                Use(controlDirection);
+            }
         }
     }
 

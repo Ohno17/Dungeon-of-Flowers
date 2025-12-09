@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class LyreController : MonoBehaviour, ITool
@@ -26,6 +27,8 @@ public class LyreController : MonoBehaviour, ITool
         { Vector3Int.up, 6 },
         { Vector3Int.right + Vector3Int.up, 7 }
     };
+    [SerializeField] private InputAction toolDirectionAction;
+    [SerializeField] private InputAction toolActivateAction;
     private Vector3Int currentDirection;
     private List<int> lastPlayed = new();
 
@@ -33,14 +36,20 @@ public class LyreController : MonoBehaviour, ITool
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
+        toolDirectionAction.Enable();
+        toolActivateAction.Enable();
     }
 
     void Update()
     {
-        currentDirection = Vector3Int.FloorToInt(new Vector3(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"), 0));
+        Vector2 controlDirection = toolDirectionAction.ReadValue<Vector2>();
+        if (Mathf.Abs(controlDirection.x) < 0.5f) controlDirection.x = 0;
+        if (Mathf.Abs(controlDirection.y) < 0.5f) controlDirection.y = 0;
+        currentDirection = new Vector3Int(Sign(controlDirection.x), Sign(controlDirection.y), 0);
+
         directional.SetDirection(currentDirection);
 
-        if (Input.GetKeyDown(KeyCode.LeftShift))
+        if (toolActivateAction.WasPressedThisFrame())
         {
             Use(currentDirection);
         }
@@ -65,6 +74,10 @@ public class LyreController : MonoBehaviour, ITool
     void PuzzleReset(object sender)
     {
         lastPlayed = new();
+    }
+
+    static int Sign(float number) {
+        return number < 0 ? -1 : (number > 0 ? 1 : 0);
     }
 
     void Use(Vector3Int direction)

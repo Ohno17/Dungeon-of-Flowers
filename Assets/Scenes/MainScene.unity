@@ -256,6 +256,8 @@ MonoBehaviour:
   activatedPlaces:
   - {x: 2, y: -6, z: 0}
   - {x: 3, y: -6, z: 0}
+  - {x: 3, y: -5, z: 0}
+  color: {r: 0.8627451, g: 0.07843135, b: 0.8179505, a: 1}
 --- !u!4 &96208291
 Transform:
   m_ObjectHideFlags: 0
@@ -475,6 +477,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedbootsController
   tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
+  toolActivateAction:
+    m_Name: Tool Activate
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0417753a-6b1a-4781-adf9-1289adc37611
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 7881973c-2676-4290-8493-816cc0ed1197
+      m_Path: <Keyboard>/leftShift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: b7ffd123-20af-4f8f-b1b0-559c3c07272d
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button5
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 4123023d-9e35-4599-9a85-55a221885940
+      m_Path: <Gamepad>/leftShoulder
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 9e9f5447-fe53-45a2-aa38-f346e05f3a5e
+      m_Path: <Keyboard>/shift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    m_Flags: 0
 --- !u!212 &122145672
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1227,6 +1270,128 @@ MonoBehaviour:
   source: {fileID: 742028211}
   directional: {fileID: 742028213}
   tilemap: {fileID: 1829663334}
+  toolDirectionAction:
+    m_Name: Tool Direction
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 179ba2c1-8dfa-44ea-8c68-f1b7f410809c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: d3e34d6b-8d1b-4d30-9710-3f004fe59525
+      m_Path: <Joystick>/stick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: 
+      m_Id: bb71652d-7de9-4de3-ba02-9413d3bc80cc
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/stick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: 
+      m_Id: a44b3589-140e-4e41-bd08-98c29387399d
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/hat
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: 
+      m_Id: a9168886-74ad-4631-ace3-8868d233a586
+      m_Path: <Gamepad>/leftStick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: Tool 2D Vector
+      m_Id: f4f976d4-1c42-4ea8-81eb-917ea404f4e9
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 4
+    - m_Name: up
+      m_Id: 95f2d069-0b21-49b1-aec9-875d7d8d3563
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 66c5d9ee-fc43-49b9-a1ad-0a592de40ca0
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    - m_Name: left
+      m_Id: ee4b7a04-2107-4b6f-8b23-e1587ca1157e
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    - m_Name: right
+      m_Id: f1dd3ff8-3b3a-4a5c-ad3c-c29bc9763eaf
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    m_Flags: 0
+  toolActivateAction:
+    m_Name: Tool Activate
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: cc2f15c7-38bb-4bc7-9d8c-c1b15315cd3c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 773eea22-c893-43af-9481-a3007fc01502
+      m_Path: <Keyboard>/leftShift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 5a30bc72-7535-42ca-86c8-1fe57fd78be7
+      m_Path: <Keyboard>/shift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: fe1876a3-6522-4268-bb8c-f41c4dcc7ee0
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button5
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: f0c5bd08-7de2-4730-a458-11b428e5e0ea
+      m_Path: <Gamepad>/leftShoulder
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    m_Flags: 0
 --- !u!82 &742028211
 AudioSource:
   m_ObjectHideFlags: 0
@@ -6549,6 +6714,136 @@ MonoBehaviour:
   repeatRate: 0.1
   mover: {fileID: 923464430}
   tilemap: {fileID: 1829663334}
+  playerMoveAction:
+    m_Name: Player Move
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: f6924a18-3eb7-43aa-b575-7aaab09aead8
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: Keyboard 2D Vector
+      m_Id: 32b57abb-6162-4968-9a1a-c7dae86cc613
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 4
+    - m_Name: up
+      m_Id: ab14c947-bd8f-492f-9165-f54e8e7fd7fa
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 2bb7d65a-b2df-4513-a590-344735f33bc9
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 8
+    - m_Name: left
+      m_Id: 37711bc3-affa-4dc4-b4b6-d28616aa8450
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 8
+    - m_Name: right
+      m_Id: a5a77a07-e1bc-426e-8b8d-7f9542ecbe8a
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 8
+    - m_Name: 
+      m_Id: f09dc977-1d26-4081-bd26-1a9fda9a72b1
+      m_Path: <Joystick>/stick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 0
+    - m_Name: 
+      m_Id: c52cad5f-5acf-4ebb-bc1c-acd840c7c699
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/stick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 818f1738-cb42-4f4b-9e86-2560b141210a
+      m_Path: <Gamepad>/leftStick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 0
+    - m_Name: 
+      m_Id: aff0486d-9e9b-4ba4-8f91-3f8cf63f0f82
+      m_Path: <Gamepad>/rightStick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 640d09b7-920e-4d3e-b616-7cdd8d334b38
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/hat
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 0
+    - m_Name: 
+      m_Id: a3a2d45b-d4a4-444c-8963-beaadf0ccd43
+      m_Path: <Gamepad>/dpad
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Player Move
+      m_Flags: 0
+    m_Flags: 0
+  toolActivateAction:
+    m_Name: Tool Activate
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: fec7705e-61e7-4b0d-a826-9a760d14b517
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 7520ffe4-1b35-4a78-b755-b865edd35cba
+      m_Path: <Keyboard>/shift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: f56f0437-400a-46b8-a7e6-f38a7ae80319
+      m_Path: <Gamepad>/leftShoulder
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: d667ded7-e8ea-4ceb-812c-184c2cfd1adc
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button5
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    m_Flags: 0
 --- !u!114 &923464430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6696,6 +6991,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   roomPosition: {x: 0, y: 0, z: 0}
+  gameResetAction:
+    m_Name: Game Reset
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: a542e938-06bb-4072-b317-c81b72a33f7c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 5287df06-4a8f-4391-8690-9aa002449c70
+      m_Path: <Keyboard>/r
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Game Reset
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 37c4c7a9-bdc1-41db-822f-2540d6527075
+      m_Path: <Gamepad>/buttonNorth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Game Reset
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 6d615754-310a-423d-8cb8-91a7216abfeb
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button4
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Game Reset
+      m_Flags: 0
+    m_Flags: 0
 --- !u!4 &1321623983
 Transform:
   m_ObjectHideFlags: 0
@@ -6762,6 +7090,105 @@ MonoBehaviour:
   - {fileID: 1596632137}
   - {fileID: 122145670}
   - {fileID: 742028207}
+  toolZeroAction:
+    m_Name: Tool Zero
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 3ccf6963-831e-4243-b4bc-7e7e48c8bef0
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 26b7a549-9559-4257-952f-a62587f0a328
+      m_Path: <Keyboard>/#(1)
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Zero
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 26a00ef2-41c8-4b91-b50c-6cc0e0076f93
+      m_Path: <Gamepad>/buttonEast
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Zero
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 938a48a9-96fb-4f21-871c-698ae5d4dae8
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button3
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Zero
+      m_Flags: 0
+    m_Flags: 0
+  toolOneAction:
+    m_Name: Tool One
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 0bc73453-a519-4828-87e0-cdc55658670b
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 8fd3df46-13bb-482e-a003-4f6dd50bd84a
+      m_Path: <Keyboard>/#(2)
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool One
+      m_Flags: 0
+    - m_Name: 
+      m_Id: ac153e9e-ca47-4c29-9358-6641330122c2
+      m_Path: <Gamepad>/buttonSouth
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool One
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 77b5b413-bf38-4e89-adca-a6559e01096a
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button2
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool One
+      m_Flags: 0
+    m_Flags: 0
+  toolTwoAction:
+    m_Name: Tool Two
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: d95a9eb4-04df-49c3-a7da-c113f87e8fde
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 2ea9dcf3-1c08-48b1-b898-d50359837c78
+      m_Path: <Keyboard>/3
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Two
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 97793509-aa14-49c8-931b-4fed69ce3b20
+      m_Path: <Gamepad>/buttonWest
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Two
+      m_Flags: 0
+    - m_Name: 
+      m_Id: fd74e835-d566-46f1-9d66-0310dbff49e7
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/trigger
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Two
+      m_Flags: 0
+    m_Flags: 0
 --- !u!114 &1321623986
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6788,6 +7215,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoxManager
   tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
+  defaultPoolSize: 6
+  maxPoolSize: 15
   boxPrefab: {fileID: 7982585771767615169, guid: 93dbb9b1517675a4dab79cf265f8bc05, type: 3}
   boxType: {fileID: 11400000, guid: 33e624485a893924688360d2c26b8cdf, type: 2}
   tilemap: {fileID: 1829663334}
@@ -11860,6 +12289,136 @@ MonoBehaviour:
   tilemap: {fileID: 1829663334}
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
+  toolDirectionAction:
+    m_Name: Tool Direction
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 9df430a4-2734-43e2-b050-59903adf8e14
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: f6b630f0-d4e8-4551-ab40-ad5ec0192dc8
+      m_Path: <Gamepad>/dpad
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: 
+      m_Id: f90ba5f7-e447-4253-ae0b-85e086dbe5fc
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/hat
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 7b17a279-fa49-42f3-93e0-052151629bab
+      m_Path: <Joystick>/stick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: Tool 2D Vector
+      m_Id: cb381c7b-d402-479c-8673-758cabea9c29
+      m_Path: 2DVector
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 4
+    - m_Name: up
+      m_Id: ffd750f1-7942-423e-b2e1-9a508f36fa06
+      m_Path: <Keyboard>/w
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    - m_Name: down
+      m_Id: 496e46b9-e429-4a4b-b615-a95c981f977e
+      m_Path: <Keyboard>/s
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    - m_Name: left
+      m_Id: c57fcc9b-e1c3-4fa4-8539-e2e3cece2c59
+      m_Path: <Keyboard>/a
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    - m_Name: right
+      m_Id: 850d4c55-2586-4aad-b728-21fb0aad629e
+      m_Path: <Keyboard>/d
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 8
+    - m_Name: 
+      m_Id: ed2c99b1-c153-4a6c-a20d-a32055058ea9
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/stick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 82950895-abb6-4549-9cda-82bce64b1ab3
+      m_Path: <Gamepad>/leftStick
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Direction
+      m_Flags: 0
+    m_Flags: 0
+  toolActivateAction:
+    m_Name: Tool Activate
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: bcddfc2c-85c8-4596-a887-4e0bbcc6e81c
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings:
+    - m_Name: 
+      m_Id: 6f8a47e8-2a5e-4faf-b71f-aecea49a3ff7
+      m_Path: <Keyboard>/leftShift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: e8a5574b-f924-4ee1-8b4c-188708a5938e
+      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button5
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: 984059c3-523c-49b0-8ab3-cd92c43ca39a
+      m_Path: <Gamepad>/leftShoulder
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    - m_Name: 
+      m_Id: fde9c74c-4d4a-4a0c-8209-e2b851d9f78e
+      m_Path: <Keyboard>/shift
+      m_Interactions: 
+      m_Processors: 
+      m_Groups: 
+      m_Action: Tool Activate
+      m_Flags: 0
+    m_Flags: 0
 --- !u!212 &1596632140
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -92651,7 +93210,7 @@ Transform:
   m_GameObject: {fileID: 1986918081}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.41952, y: 2.42557, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

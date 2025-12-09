@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour
@@ -12,6 +13,8 @@ public class PlayerController : MonoBehaviour
 
     [SerializeField] private GridMover mover;
     [SerializeField] private Tilemap tilemap;
+    [SerializeField] private InputAction playerMoveAction;
+    [SerializeField] private InputAction toolActivateAction;
     private float nextMoveTime = 0f;
     private bool isHolding = false;
     private Vector3Int currentMoveDirection = Vector3Int.zero; 
@@ -20,22 +23,27 @@ public class PlayerController : MonoBehaviour
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
+        playerMoveAction.Enable();
+        toolActivateAction.Enable();
     }
 
     void Update()
     {
         Vector3Int inputVector = Vector3Int.zero;
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
 
-        if (h != 0)
-            inputVector = new Vector3Int((int)h, 0, 0) * moveDistance;
-        else if (v != 0)
-            inputVector = new Vector3Int(0, (int)v, 0) * moveDistance;
+        Vector2 controlDirection = playerMoveAction.ReadValue<Vector2>();
+        float h = controlDirection.x;
+        float v = controlDirection.y;
+
+        if (Mathf.Abs(h) > 0.2f)
+            inputVector = new Vector3Int(Sign(h), 0, 0) * moveDistance;
+        else if (Mathf.Abs(v) > 0.2f)
+            inputVector = new Vector3Int(0, Sign(v), 0) * moveDistance;
         
-        bool canMove = ToolManager.equipped == null || SpeedbootsController.isActive || !Input.GetKey(KeyCode.LeftShift);
+        // TODO: No use keycode leftshift
+        bool canMove = ToolManager.equipped == null || SpeedbootsController.isActive || !toolActivateAction.IsPressed();
 
-        if (!SpeedbootsController.isActive && Input.GetKeyDown(KeyCode.LeftShift) && ToolManager.equipped != null) 
+        if (!SpeedbootsController.isActive && toolActivateAction.IsPressed() && ToolManager.equipped != null) 
             StopHold();
 
         if (canMove && inputVector != Vector3Int.zero)
@@ -67,6 +75,10 @@ public class PlayerController : MonoBehaviour
     void PuzzleReset(object sender)
     {
         mover.ResetPosition();
+    }
+
+    static int Sign(float number) {
+        return number < 0 ? -1 : (number > 0 ? 1 : 0);
     }
 
     void StartHold(Vector3Int direction)
