@@ -7,12 +7,12 @@ using UnityEngine.Tilemaps;
 public class LyreController : MonoBehaviour, ITool
 {
     public TilesScriptableObject tilesData;
+    public VoiceScriptableObject voiceData;
 
     public static bool available = true;
     public bool Available => available;
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
-    [SerializeField] private List<AudioClip> clips;
     [SerializeField] private AudioSource source;
     [SerializeField] private DirectionalNotesDisplay directional;
     [SerializeField] private Tilemap tilemap;
@@ -85,7 +85,7 @@ public class LyreController : MonoBehaviour, ITool
         if (direction == Vector3Int.zero) return;
 
         lastPlayed.Add(lookupTable[direction]);
-        source.PlayOneShot(clips[lookupTable[direction]]);
+        source.PlayOneShot(voiceData.voiceA[lookupTable[direction]]);
         directional.StartWiggle(lookupTable[direction]);
 
         if (lastPlayed.Count > MAX_SEQUENCE_LENGTH)

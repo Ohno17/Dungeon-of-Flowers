@@ -3,6 +3,7 @@ using UnityEngine;
 public class DialogPositionManager : MonoBehaviour
 {
     [SerializeField] private DialogBubbleController dialogBubble;
+    private bool lastTimeLooked = false;
     
     void Start()
     {
@@ -11,7 +12,12 @@ public class DialogPositionManager : MonoBehaviour
 
     void AfterMove(object sender, Vector3Int newPosition)
     {
-        bool didActivateText = false;
+        if (lastTimeLooked)
+        {
+            lastTimeLooked = false;
+            dialogBubble.Hide();
+        }
+        
         foreach (GameObject dialogObject in GameObject.FindGameObjectsWithTag(GameUtils.DIALOG_TAG))
         {
             if (!dialogObject.activeInHierarchy) continue;
@@ -27,9 +33,8 @@ public class DialogPositionManager : MonoBehaviour
                     dialogObject.transform.position + dialogPosition.offset,
                     text
                 );
-                didActivateText = true;
+                lastTimeLooked = true;
             }
         }
-        if (!didActivateText) dialogBubble.Hide();
     }
 }

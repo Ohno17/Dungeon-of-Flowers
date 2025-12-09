@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bffe4cc8f5a6a404396879b1524067d7, type: 3}
+  m_Name: VoiceScriptableObject
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceScriptableObject
+  voiceA:
+  - {fileID: 8300000, guid: d270811de1c1a894eaae33de7228b264, type: 3}
+  - {fileID: 8300000, guid: 5ebc08497db5b7245804e6d901034b68, type: 3}
+  - {fileID: 8300000, guid: df348f416f4a07544b01bf3a4552f3d0, type: 3}
+  - {fileID: 8300000, guid: 9c20ef6d1fd7df044abb57b322d0d798, type: 3}
+  - {fileID: 8300000, guid: e9e277c1d3939624e91fb95d9c53eaaf, type: 3}
+  - {fileID: 8300000, guid: d7ce0fc79ab1601428dbf70769629271, type: 3}
+  - {fileID: 8300000, guid: 05b4645380871fc4ea8169d939fc0167, type: 3}
+  - {fileID: 8300000, guid: 9e41c7a4dab160643ad92305e1c3850e, type: 3}

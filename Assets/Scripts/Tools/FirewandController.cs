@@ -17,6 +17,7 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private InputAction toolDirectionAction;
     [SerializeField] private InputAction toolActivateAction;
     private float lastUsedTime = 0;
+    private bool held = false;
 
     void Start()
     {
@@ -34,12 +35,15 @@ public class FirewandController : MonoBehaviour, ITool
             
             if (controlDirection.magnitude > 0.1f)
             {
+                if (held) return;
+                held = true;
                 if (controlDirection.x != 0)
                     controlDirection = new Vector3Int(controlDirection.x, 0, 0);
                 else if (controlDirection.y != 0)
                     controlDirection = new Vector3Int(0, controlDirection.y, 0);
                 Use(controlDirection);
             }
+            else held = false;
         }
     }
 

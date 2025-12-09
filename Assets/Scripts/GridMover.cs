@@ -15,9 +15,7 @@ public class GridMover : MonoBehaviour
     {
         if (grid == null) grid = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>().layoutGrid;
         
-        gridPosition = grid.WorldToCell(transform.position);
-        targetWorldPosition = grid.GetCellCenterWorld(gridPosition);
-        initalPosition = gridPosition;
+        SetPositionAtomic(grid.WorldToCell(transform.position));
     }
 
     void Update()

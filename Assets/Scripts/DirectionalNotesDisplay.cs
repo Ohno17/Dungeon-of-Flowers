@@ -41,6 +41,12 @@ public class DirectionalNotesDisplay : MonoBehaviour
         targetPosition = direction.normalized * radius;
     }
 
+    public void SetDirectionAtomic(Vector3 direction)
+    {
+        targetPosition = direction.normalized * radius;
+        currentPosition = targetPosition;
+    }
+
     public void StartWiggle(float speedFactor = 0)
     {
         line.material.SetFloat("_WiggleSpeed", baseWiggleSpeed + (speedFactor * wiggleSpeedIncrement));

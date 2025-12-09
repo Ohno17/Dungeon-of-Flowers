@@ -127,7 +127,7 @@ public class PlayerController : MonoBehaviour
                 else return false;
             }
         }
-
+        
         mover.Move(direction);
         AfterMoveEvent?.Invoke(this, newPosition);
         return true;

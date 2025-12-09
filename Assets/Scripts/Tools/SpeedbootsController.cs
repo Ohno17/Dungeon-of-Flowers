@@ -12,7 +12,7 @@ public class SpeedbootsController : MonoBehaviour, ITool
 
     public static int SPEEDY_MULTIPLIER = 2;
     public static bool isActive = false;
-
+    
     [SerializeField] private InputAction toolActivateAction;
     private static List<Tile> skippable;
     

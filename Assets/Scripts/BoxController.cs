@@ -8,25 +8,25 @@ public class BoxController : MonoBehaviour
 
     public static float SPREAD_TIME = 1;
     public GridMover mover;
+    public Tilemap tilemap;
 
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
-    [SerializeField] private BoxCollider2D boxCollider;
     [SerializeField] private SpriteRenderer spriteRenderer;
-    private Tilemap tilemap;
+    [SerializeField] private bool flammable = true;
     private bool burning = false;
     private float burningTimer = 0;
 
-    void Start()
+    virtual protected void Start()
     {
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeRoomEvent += ChangeRoom;
         tilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
     }
 
-    void Update()
+    virtual protected void Update()
     {
-        if (burning)
+        if (burning && flammable)
         {
             burningTimer += Time.deltaTime;
             if (burningTimer >= SPREAD_TIME)
@@ -55,7 +55,7 @@ public class BoxController : MonoBehaviour
         GameManager.ChangeRoomEvent -= ChangeRoom;
     }
 
-    void ChangeRoom(object sender, Vector3Int newRoomPosition)
+    virtual protected void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
         if (!gameObject.activeSelf) return;
         if (GameUtils.TileRoomPosition(mover.gridPosition) != newRoomPosition) BoxManager.ReleaseBox(gameObject);
@@ -63,8 +63,7 @@ public class BoxController : MonoBehaviour
 
     void PuzzleReset(object sender)
     {
-        burning = false;
-        spriteRenderer.material.SetFloat("_Intensity", 0);
+        if (flammable) SetBurning(false);
         mover.ResetPosition();
     }
 
@@ -76,11 +75,13 @@ public class BoxController : MonoBehaviour
 
     public void SetBurning(bool burning)
     {
+        if (!flammable) return;
+
         this.burning = burning;
         spriteRenderer.material.SetFloat("_Intensity", burning ? 1 : 0);
     }
     
-    public bool TryMove(Vector3Int direction)
+    public virtual bool TryMove(Vector3Int direction)
     {
         Vector3Int newPosition = mover.gridPosition + direction;
 
