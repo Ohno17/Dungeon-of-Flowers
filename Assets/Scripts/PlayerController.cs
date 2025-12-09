@@ -40,7 +40,6 @@ public class PlayerController : MonoBehaviour
         else if (Mathf.Abs(v) > 0.2f)
             inputVector = new Vector3Int(0, Sign(v), 0) * moveDistance;
         
-        // TODO: No use keycode leftshift
         bool canMove = ToolManager.equipped == null || SpeedbootsController.isActive || !toolActivateAction.IsPressed();
 
         if (!SpeedbootsController.isActive && toolActivateAction.IsPressed() && ToolManager.equipped != null) 
