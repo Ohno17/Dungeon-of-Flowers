@@ -5,8 +5,11 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioClip music;
     [SerializeField] private float volumeLerpSpeed = 0.9f;
+    [SerializeField] private float silenceDelay = 1f;
 
     private static float currentVolume = 0f;
+    private static float targetVolume = 1f;
+    private static float lastCalledShouldNotPlayTime = 0f;
 
     void Start()
     {
@@ -17,12 +20,16 @@ public class MusicManager : MonoBehaviour
 
     void Update()
     {
-        currentVolume = Mathf.Lerp(currentVolume, 1f, volumeLerpSpeed * Time.deltaTime);
+        currentVolume = Mathf.Lerp(currentVolume, targetVolume, volumeLerpSpeed * Time.deltaTime);
         musicSource.volume = currentVolume;
+
+        if (Time.time - lastCalledShouldNotPlayTime > silenceDelay)
+            targetVolume = 1;
     }
 
     public static void ShouldNotPlay()
     {
-        currentVolume *= 0.9f;
+        targetVolume = 0;
+        lastCalledShouldNotPlayTime = Time.time;
     }
 }
