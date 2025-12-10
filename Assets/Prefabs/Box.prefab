@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2346292890711897266}
   m_Layer: 0
   m_Name: Box
-  m_TagString: Box
+  m_TagString: Pushable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -106,10 +106,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   mover: {fileID: 1732775439810102460}
+  tilemap: {fileID: 0}
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
-  boxCollider: {fileID: 2346292890711897266}
   spriteRenderer: {fileID: 963565304565186342}
+  flammable: 1
 --- !u!114 &1732775439810102460
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -5,9 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - MainTilemap
-  - Box
   - Dialog
   - Note
+  - Pushable
   layers:
   - Default
   - TransparentFX

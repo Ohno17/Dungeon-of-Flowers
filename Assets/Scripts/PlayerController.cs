@@ -112,18 +112,18 @@ public class PlayerController : MonoBehaviour
             if (!SpeedbootsController.CanSkip(tile)) return false;
         }
 
-        foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.BOX_TAG))
+        foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
         {
-            BoxController box = gameObject.GetComponent<BoxController>();
+            PushableController pushable = gameObject.GetComponent<PushableController>();
 
             if (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)
             {
-                if (box.mover.gridPosition == skippedPosition) return false;
+                if (pushable.mover.gridPosition == skippedPosition) return false;
             }
 
-            if (box.mover.gridPosition == newPosition)
+            if (pushable.mover.gridPosition == newPosition)
             {
-                if (box.TryMove(direction)) break;
+                if (pushable.TryMove(direction)) break;
                 else return false;
             }
         }

@@ -1,15 +1,14 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-public class BoxController : MonoBehaviour
+public class BoxController : PushableController
 {
     public delegate void AfterMoveEventHandler(object sender, Vector3Int newPosition);
     public static event AfterMoveEventHandler AfterMoveEvent;
 
     public static float SPREAD_TIME = 1;
-    public GridMover mover;
-    public Tilemap tilemap;
 
+    [Header("Box Fields")]
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     [SerializeField] private SpriteRenderer spriteRenderer;
@@ -17,14 +16,13 @@ public class BoxController : MonoBehaviour
     private bool burning = false;
     private float burningTimer = 0;
 
-    virtual protected void Start()
+    override protected void Start()
     {
-        GameManager.PuzzleResetEvent += PuzzleReset;
+        base.Start();
         GameManager.ChangeRoomEvent += ChangeRoom;
-        tilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
     }
 
-    virtual protected void Update()
+    void Update()
     {
         if (burning && flammable)
         {
@@ -32,7 +30,7 @@ public class BoxController : MonoBehaviour
             if (burningTimer >= SPREAD_TIME)
             {
                 burningTimer = 0;
-                foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.BOX_TAG))
+                foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
                 {
                     BoxController box = gameObject.GetComponent<BoxController>();
                     if ((box.mover.gridPosition - this.mover.gridPosition).magnitude <= 1)
@@ -49,22 +47,22 @@ public class BoxController : MonoBehaviour
         }
     }
 
-    void OnDestroy()
+    override protected void OnDestroy()
     {
-        GameManager.PuzzleResetEvent -= PuzzleReset;
+        base.OnDestroy();
         GameManager.ChangeRoomEvent -= ChangeRoom;
     }
 
-    virtual protected void ChangeRoom(object sender, Vector3Int newRoomPosition)
+    void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
         if (!gameObject.activeSelf) return;
         if (GameUtils.TileRoomPosition(mover.gridPosition) != newRoomPosition) BoxManager.ReleaseBox(gameObject);
     }
 
-    void PuzzleReset(object sender)
+    override protected void PuzzleReset(object sender)
     {
         if (flammable) SetBurning(false);
-        mover.ResetPosition();
+        base.PuzzleReset(sender);
     }
 
     void TryMeltIce(Vector3Int direction)
@@ -81,25 +79,10 @@ public class BoxController : MonoBehaviour
         spriteRenderer.material.SetFloat("_Intensity", burning ? 1 : 0);
     }
     
-    public virtual bool TryMove(Vector3Int direction)
+    override public bool TryMove(Vector3Int direction)
     {
-        Vector3Int newPosition = mover.gridPosition + direction;
-
-        // If a wall is in the way
-        if (tilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
-
-        // If another box is in the way
-        foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.BOX_TAG))
-        {
-            BoxController box = gameObject.GetComponent<BoxController>();
-            if (box.mover.gridPosition == newPosition) return false;
-        }
-
-        // If box will leave room as a result of this
-        if (GameUtils.TileRoomPosition(mover.gridPosition) != GameUtils.TileRoomPosition(newPosition)) return false;
-
-        mover.Move(direction);
-        AfterMoveEvent?.Invoke(this, newPosition);
-        return true;
+        bool moved = base.TryMove(direction);
+        if (moved) AfterMoveEvent?.Invoke(this, mover.gridPosition);
+        return moved;
     }
 }

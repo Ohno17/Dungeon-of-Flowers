@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SingerController : BoxController
+public class SingerController : PushableController
 {
     [Header("Singer Fields")]
     public VoiceScriptableObject voiceData;
@@ -26,11 +26,12 @@ public class SingerController : BoxController
 
     override protected void Start()
     {
-        gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero);
         base.Start();
+        gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero);
+        GameManager.ChangeRoomEvent += ChangeRoom;
     }
 
-    override protected void Update()
+    void Update()
     {
         if (currentNoteIndex >= 0) directional.SetDirection(lookupTable[noteSequence[currentNoteIndex]]);
         noteTimer += Time.deltaTime;
@@ -46,9 +47,11 @@ public class SingerController : BoxController
             directional.StartWiggle(noteSequence[currentNoteIndex]);
             source.PlayOneShot(voiceData.voiceA[noteSequence[currentNoteIndex]]);
         }
+
+        MusicManager.ShouldNotPlay();
     }
 
-    override protected void ChangeRoom(object sender, Vector3Int newRoomPosition)
+    void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
         bool enable = GameUtils.TileRoomPosition(mover.gridPosition) == newRoomPosition;
         if (enable) ResetSinging();

@@ -53,6 +53,8 @@ public class LyreController : MonoBehaviour, ITool
         {
             Use(currentDirection);
         }
+
+        MusicManager.ShouldNotPlay();
     }
 
     void OnEnable()

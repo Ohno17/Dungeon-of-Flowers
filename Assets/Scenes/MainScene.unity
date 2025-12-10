@@ -613,7 +613,7 @@ GameObject:
   - component: {fileID: 157297189}
   m_Layer: 0
   m_Name: Cat Singer Entrance
-  m_TagString: Box
+  m_TagString: Pushable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -705,10 +705,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 157297186}
   tilemap: {fileID: 1829663334}
-  meltedType: {fileID: 0}
-  meltableTile: {fileID: 0}
-  spriteRenderer: {fileID: 0}
-  flammable: 0
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 157297188}
   secondsPerNote: 1
@@ -1726,7 +1722,7 @@ GameObject:
   - component: {fileID: 670461737}
   m_Layer: 0
   m_Name: Rat Singer Lyre
-  m_TagString: Box
+  m_TagString: Pushable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1987,10 +1983,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 670461741}
   tilemap: {fileID: 1829663334}
-  meltedType: {fileID: 0}
-  meltableTile: {fileID: 0}
-  spriteRenderer: {fileID: 0}
-  flammable: 0
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 670461739}
   secondsPerNote: 0.9
@@ -7338,7 +7330,7 @@ GameObject:
   - component: {fileID: 799323755}
   m_Layer: 0
   m_Name: Cat Singer Finale
-  m_TagString: Box
+  m_TagString: Pushable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7599,10 +7591,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 799323759}
   tilemap: {fileID: 1829663334}
-  meltedType: {fileID: 0}
-  meltableTile: {fileID: 0}
-  spriteRenderer: {fileID: 0}
-  flammable: 0
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 799323757}
   secondsPerNote: 1
@@ -8485,6 +8473,7 @@ GameObject:
   - component: {fileID: 1321623985}
   - component: {fileID: 1321623986}
   - component: {fileID: 1321623987}
+  - component: {fileID: 1321623988}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -8734,6 +8723,21 @@ MonoBehaviour:
   boxPrefab: {fileID: 7982585771767615169, guid: 93dbb9b1517675a4dab79cf265f8bc05, type: 3}
   boxType: {fileID: 11400000, guid: 33e624485a893924688360d2c26b8cdf, type: 2}
   tilemap: {fileID: 1829663334}
+--- !u!114 &1321623988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321623981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d98c92aba2f92aa4aa4cb576207414ce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicManager
+  musicSource: {fileID: 923464431}
+  music: {fileID: 8300000, guid: 8e6380c2c4e7d094d91e0ca50d03fcf2, type: 3}
+  volumeLerpSpeed: 0.9
 --- !u!1 &1368223132
 GameObject:
   m_ObjectHideFlags: 0
@@ -94889,7 +94893,7 @@ GameObject:
   - component: {fileID: 2120221539}
   m_Layer: 0
   m_Name: Rat Singer Finale
-  m_TagString: Box
+  m_TagString: Pushable
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -95150,10 +95154,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 2120221543}
   tilemap: {fileID: 1829663334}
-  meltedType: {fileID: 0}
-  meltableTile: {fileID: 0}
-  spriteRenderer: {fileID: 0}
-  flammable: 0
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 2120221541}
   secondsPerNote: 1

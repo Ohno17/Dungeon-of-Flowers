@@ -68,9 +68,11 @@ public class FirewandController : MonoBehaviour, ITool
         if (tile == meltableTile)
             tilemap.SetTile(tilePosition, meltedType);
 
-        foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.BOX_TAG))
+        foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
         {
             BoxController box = gameObject.GetComponent<BoxController>();
+            if (box == null) continue;
+            
             if (box.mover.gridPosition == tilePosition)
             {
                 box.SetBurning(true);

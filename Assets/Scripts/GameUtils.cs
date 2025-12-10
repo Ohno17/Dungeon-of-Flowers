@@ -4,7 +4,7 @@ static class GameUtils
 {
     public const string TILEMAP_TAG = "MainTilemap";
     public const string PLAYER_TAG = "Player";
-    public const string BOX_TAG = "Box";
+    public const string PUSHABLE_TAG = "Pushable";
     public const string DIALOG_TAG = "Dialog";
     public const string NOTE_TAG = "Note";
     public const int ROOM_WIDTH = 18;
