@@ -29,14 +29,14 @@ public class PushableController : MonoBehaviour
         // If a wall is in the way
         if (tilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
 
-        // If another box is in the way
+        // If another pushable is in the way
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
         {
-            BoxController box = gameObject.GetComponent<BoxController>();
-            if (box.mover.gridPosition == newPosition) return false;
+            PushableController pushable = gameObject.GetComponent<PushableController>();
+            if (pushable.mover.gridPosition == newPosition) return false;
         }
 
-        // If box will leave room as a result of this
+        // If pushable will leave room as a result of this
         if (GameUtils.TileRoomPosition(mover.gridPosition) != GameUtils.TileRoomPosition(newPosition)) return false;
 
         mover.Move(direction);

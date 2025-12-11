@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         PlayerController.AfterMoveEvent += AfterMove;
+        DontDestroyOnLoad(gameObject);
         roomPosition = Vector3Int.zero;
         gameResetAction.Enable();
     }
