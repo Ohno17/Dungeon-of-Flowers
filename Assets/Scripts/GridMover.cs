@@ -6,6 +6,7 @@ public class GridMover : MonoBehaviour
     public Grid grid;
     [HideInInspector] public Vector3Int gridPosition;
     [HideInInspector] public Vector3Int initalPosition;
+    [HideInInspector] public Vector3 worldOffset = Vector3.zero;
     
     [SerializeField] private float lerpSpeed = 15f;
     [SerializeField] private Vector3 offset;
@@ -21,7 +22,7 @@ public class GridMover : MonoBehaviour
 
     void Update()
     {
-        transform.position = Vector3.Lerp(transform.position, targetWorldPosition, lerpSpeed * Time.deltaTime);
+        transform.position = Vector3.Lerp(transform.position - worldOffset, targetWorldPosition, lerpSpeed * Time.deltaTime) + worldOffset;
     }
 
     public void Move(Vector3Int direction)

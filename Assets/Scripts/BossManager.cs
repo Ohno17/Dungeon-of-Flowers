@@ -14,11 +14,6 @@ public class BossManager : MonoBehaviour
         PlayerController.AfterMoveEvent += AfterMove;
     }
 
-    void Update()
-    {
-        
-    }
-
     void OnDestroy()
     {
         PlayerController.AfterMoveEvent -= AfterMove;
@@ -30,7 +25,7 @@ public class BossManager : MonoBehaviour
         if (type == toggleBossType)
         {
             bossActive = !bossActive;
-            bossController.mover.SetPositionAtomic(newPosition);
+            bossController.mover.SetPositionAtomic(newPosition - new Vector3Int(1 + (GameUtils.ROOM_WIDTH / 2), 0, 0));
             bossController.gameObject.SetActive(bossActive);
         }
     }

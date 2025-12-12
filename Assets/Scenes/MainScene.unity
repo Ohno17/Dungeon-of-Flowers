@@ -725,6 +725,7 @@ MonoBehaviour:
   grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 15
   offset: {x: 0, y: 0, z: -6}
 --- !u!120 &157297187
@@ -1357,6 +1358,7 @@ MonoBehaviour:
   grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 5
   offset: {x: -0.5, y: -0.5, z: -10}
 --- !u!114 &519420034
@@ -2101,6 +2103,7 @@ MonoBehaviour:
   grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 15
   offset: {x: 0, y: 0, z: -6}
 --- !u!212 &670461742
@@ -2630,7 +2633,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10308, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: ccdad1faaa9003b4181b55130894badb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4151,7 +4154,7 @@ ParticleSystem:
     flipU: 0
     flipV: 0
   VelocityModule:
-    enabled: 0
+    enabled: 1
     x:
       serializedVersion: 2
       minMaxState: 0
@@ -4208,7 +4211,7 @@ ParticleSystem:
     y:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 0
+      scalar: -0.31
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -5349,7 +5352,7 @@ ParticleSystem:
     strength:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 43.89
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -5402,7 +5405,7 @@ ParticleSystem:
     strengthY:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -5506,7 +5509,7 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     separateAxes: 1
-    frequency: 39.6
+    frequency: 1
     damping: 0
     octaves: 1
     octaveMultiplier: 0.5
@@ -5515,7 +5518,7 @@ ParticleSystem:
     scrollSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2.03
+      scalar: 1
       minScalar: 0
       maxCurve:
         serializedVersion: 2
@@ -5728,7 +5731,7 @@ ParticleSystem:
     positionAmount:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0.006
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -7709,6 +7712,7 @@ MonoBehaviour:
   grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 15
   offset: {x: 0, y: 0, z: -6}
 --- !u!212 &799323760
@@ -8122,6 +8126,7 @@ MonoBehaviour:
   grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 8
   offset: {x: 0, y: 0, z: -0.5}
 --- !u!82 &923464431
@@ -95040,7 +95045,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2058131867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95074,6 +95079,7 @@ MonoBehaviour:
   grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 15
   offset: {x: 0, y: 0, z: -0.5}
 --- !u!212 &2058131869
@@ -95101,7 +95107,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: ca844f64d3c71164886929cbf02b3833, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -95447,6 +95453,7 @@ MonoBehaviour:
   grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
+  worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 15
   offset: {x: 0, y: 0, z: -6}
 --- !u!212 &2120221544

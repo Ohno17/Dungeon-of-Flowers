@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -12,6 +13,12 @@ public class BossController : MonoBehaviour
     [SerializeField] private Tile tileToReplaceWith;
     private float moveTimer = 0f;
 
+    void Start()
+    {
+        GameManager.ChangeRoomEvent += ChangeRoom;
+        GameManager.PuzzleResetEvent += PuzzleReset;
+    }
+
     void OnEnable()
     {
         tilemap.SwapTile(tileToReplace, tileToReplaceWith);
@@ -20,7 +27,8 @@ public class BossController : MonoBehaviour
     void Update()
     {
         moveTimer += Time.deltaTime;
-        if (moveTimer >= moveTime)
+        bool isInRoomOfTarget = GameUtils.TileRoomPosition(mover.gridPosition) == GameUtils.TileRoomPosition(target.gridPosition);
+        if (moveTimer >= (isInRoomOfTarget ? moveTime : 0.15f))
         {
             moveTimer = 0;
             mover.Move(Sign(target.gridPosition - mover.gridPosition));
@@ -30,6 +38,18 @@ public class BossController : MonoBehaviour
     void OnDisable()
     {
         tilemap.SwapTile(tileToReplaceWith, tileToReplace);
+    }
+
+    private void PuzzleReset(object sender)
+    {
+        mover.ResetPosition();
+        moveTimer = 0;
+    }
+
+    private void ChangeRoom(object sender, Vector3Int newRoomPosition)
+    {
+        if (Vector3Int.Distance(mover.gridPosition, target.gridPosition) > 19)
+            mover.initalPosition = mover.gridPosition;
     }
 
     Vector3Int Sign(Vector3Int vector)
