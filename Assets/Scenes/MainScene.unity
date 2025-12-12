@@ -1661,7 +1661,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d30967d2f7f1a70439f77f659d5f9d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
-  text: Sealed away to the right of the crossroads, if you dare.
+  text: 'Flowers: [flowers]
+
+    Play the song of the dungeon to the right of crossroads,
+    and the path will open for you.'
   offset: {x: 2.09, y: -1.96, z: 0}
   grid: {fileID: 1078702558}
   gridPosition: {x: 19, y: -7, z: 0}
@@ -8292,7 +8295,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!156049354 &1078702558
 Grid:
@@ -8582,7 +8585,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!114 &1321623982
 MonoBehaviour:
@@ -8680,6 +8683,9 @@ MonoBehaviour:
     allowed: 1
     activated: 0
     currentPosition: {x: 0, y: 0, z: 0}
+  openDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
+  resetDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
+  chestCollectEffect: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
 --- !u!114 &1321623985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13911,6 +13917,7 @@ MonoBehaviour:
   tilemap: {fileID: 1829663334}
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
+  meltingParticleEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
   toolDirectionAction:
     m_Name: Tool Direction
     m_Type: 0
@@ -14377,7 +14384,7 @@ GameObject:
   m_TagString: MainTilemap
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1829663332
 Transform:
@@ -94995,7 +95002,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1994731257
 Transform:

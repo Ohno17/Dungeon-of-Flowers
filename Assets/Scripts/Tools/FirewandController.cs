@@ -14,6 +14,7 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
+    [SerializeField] private GameObject meltingParticleEffect;
     [SerializeField] private InputAction toolDirectionAction;
     [SerializeField] private InputAction toolActivateAction;
     private float lastUsedTime = 0;
@@ -66,7 +67,10 @@ public class FirewandController : MonoBehaviour, ITool
         Tile tile = (Tile)tilemap.GetTile(tilePosition);
         
         if (tile == meltableTile)
+        {
+            Instantiate(meltingParticleEffect, tilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
             tilemap.SetTile(tilePosition, meltedType);
+        }
 
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
         {

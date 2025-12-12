@@ -33,6 +33,8 @@ public class BossController : MonoBehaviour
             moveTimer = 0;
             mover.Move(Sign(target.gridPosition - mover.gridPosition));
         }
+
+        MusicManager.ShouldNotPlay();
     }
 
     void OnDisable()

@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -21,6 +22,6 @@ public class DialogPosition : MonoBehaviour
     {
         if (disableAfterRead && alreadyRead) return null;
         alreadyRead = true;
-        return text;
+        return text.Replace("[flowers]", PuzzleManager.flowers.ToString() + "/" + PuzzleManager.maxFlowers.ToString());
     }
 }

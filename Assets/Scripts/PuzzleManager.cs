@@ -4,6 +4,8 @@ using UnityEngine.Tilemaps;
 public class PuzzleManager : MonoBehaviour
 {
     public TilesScriptableObject tilesData;
+    public static int flowers = 0;
+    public static int maxFlowers;
 
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private ColorPair[] colorPairs;
@@ -17,8 +19,9 @@ public class PuzzleManager : MonoBehaviour
 
         public enum AllowedActivator {PLAYER, BOX}
     }
-    
-    private int maxFlowers;
+    [SerializeField] private GameObject openDoorEffect;
+    [SerializeField] private GameObject resetDoorEffect;
+    [SerializeField] private GameObject chestCollectEffect;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,21 +37,6 @@ public class PuzzleManager : MonoBehaviour
             Tile tile = tilemap.GetTile<Tile>(pos);
             if (tile == tilesData.chestType) maxFlowers++;
         }
-    }
-    
-    void Update()
-    {
-        
-    }
-
-    void OnGUI()
-    {
-        GUIStyle myStyle = new(GUI.skin.label)
-        {
-            fontSize = 100
-        };
-
-        GUI.Label(new Rect(10, 10, 1000, 400), "Flowers: " + GameManager.flowers + "/" + maxFlowers, myStyle);
     }
 
     void OnDestroy()
@@ -81,6 +69,7 @@ public class PuzzleManager : MonoBehaviour
             if (pair.activated)
             {
                 pair.activated = false;
+                Instantiate(resetDoorEffect, tilemap.layoutGrid.GetCellCenterWorld(pair.currentPosition) + Vector3.back * 3, Quaternion.identity);
                 tilemap.SetTile(pair.currentPosition, pair.doorType);
             }
         }
@@ -88,12 +77,14 @@ public class PuzzleManager : MonoBehaviour
 
     void ActivateChest(Vector3Int tilePosition)
     {
+        Instantiate(chestCollectEffect, tilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         tilemap.SetTile(tilePosition, tilesData.blankType);
-        GameManager.flowers += 1;
+        flowers += 1;
     }
 
     void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
     {
+        Instantiate(chestCollectEffect, tilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         tilemap.SetTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;
     }
@@ -117,8 +108,8 @@ public class PuzzleManager : MonoBehaviour
 
                 if (tile == doorType)
                 {
+                    Instantiate(openDoorEffect, tilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
                     tilemap.SetTile(pos, tilesData.blankType);
-
                     activatedFlag = true;
                     doorPosition = pos;
                     return;

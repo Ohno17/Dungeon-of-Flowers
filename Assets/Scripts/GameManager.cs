@@ -8,8 +8,7 @@ public class GameManager : MonoBehaviour
     public delegate void PuzzleResetEventHandler(object sender);
     public static event PuzzleResetEventHandler PuzzleResetEvent;
 
-    [HideInInspector] public static int flowers = 0;
-    [HideInInspector] public Vector3Int roomPosition;
+    [HideInInspector] private Vector3Int roomPosition;
 
     [SerializeField] private InputAction gameResetAction;
     private Vector3Int lastRoomPosition;

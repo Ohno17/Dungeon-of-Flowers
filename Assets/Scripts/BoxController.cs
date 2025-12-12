@@ -13,6 +13,8 @@ public class BoxController : PushableController
     [SerializeField] private Tile meltableTile;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private bool flammable = true;
+    [SerializeField] private GameObject fireParticleEffect;
+    [SerializeField] private ParticleSystem fireParticleSystem;
     private bool burning = false;
     private float burningTimer = 0;
 
@@ -20,6 +22,9 @@ public class BoxController : PushableController
     {
         base.Start();
         GameManager.ChangeRoomEvent += ChangeRoom;
+        
+        fireParticleSystem.Clear();
+        fireParticleSystem.Stop();
     }
 
     void Update()
@@ -33,7 +38,9 @@ public class BoxController : PushableController
                 foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
                 {
                     BoxController box = gameObject.GetComponent<BoxController>();
-                    if ((box.mover.gridPosition - this.mover.gridPosition).magnitude <= 1)
+                    if (box == null) continue;
+
+                    if ((box.mover.gridPosition - mover.gridPosition).magnitude <= 1)
                     {
                         box.SetBurning(true);
                     }
@@ -57,6 +64,9 @@ public class BoxController : PushableController
     {
         if (!gameObject.activeSelf) return;
         if (GameUtils.TileRoomPosition(mover.gridPosition) != newRoomPosition) BoxManager.ReleaseBox(gameObject);
+
+        fireParticleSystem.Clear();
+        fireParticleSystem.Stop();
     }
 
     override protected void PuzzleReset(object sender)
@@ -75,8 +85,17 @@ public class BoxController : PushableController
     {
         if (!flammable) return;
 
+        if (!this.burning && burning)
+            Instantiate(fireParticleEffect, tilemap.layoutGrid.GetCellCenterWorld(mover.gridPosition) + Vector3.back * 3, Quaternion.identity);
+        
         this.burning = burning;
         spriteRenderer.material.SetFloat("_Intensity", burning ? 1 : 0);
+        if (burning) fireParticleSystem.Play();
+        else
+        {
+            fireParticleSystem.Clear();
+            fireParticleSystem.Stop();
+        }
     }
     
     override public bool TryMove(Vector3Int direction)
