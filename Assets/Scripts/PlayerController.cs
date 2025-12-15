@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
@@ -10,9 +11,8 @@ public class PlayerController : MonoBehaviour
     public static int moveDistance = 1;
     public float holdDelay = 0.5f;
     public float repeatRate = 0.13f;
+    public GridMover mover;
 
-    [SerializeField] private GridMover mover;
-    [SerializeField] private Tilemap tilemap;
     [SerializeField] private InputAction playerMoveAction;
     [SerializeField] private InputAction toolActivateAction;
     private float nextMoveTime = 0f;
@@ -104,11 +104,11 @@ public class PlayerController : MonoBehaviour
         
         Vector3Int newPosition = mover.gridPosition + direction;
         Vector3Int skippedPosition = mover.gridPosition + (direction / SpeedbootsController.SPEEDY_MULTIPLIER);
-        if (tilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
+        if (GameManager.currentTilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
 
         if (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)
         {
-            Tile tile = (Tile)tilemap.GetTile(skippedPosition);
+            Tile tile = (Tile)GameManager.currentTilemap.GetTile(skippedPosition);
             if (!SpeedbootsController.CanSkip(tile)) return false;
         }
 
@@ -131,5 +131,11 @@ public class PlayerController : MonoBehaviour
         mover.Move(direction);
         AfterMoveEvent?.Invoke(this, newPosition);
         return true;
+    }
+
+    public void Teleport(Vector3Int position)
+    {
+        mover.SetPositionAtomic(position);
+        AfterMoveEvent?.Invoke(this, position);
     }
 }

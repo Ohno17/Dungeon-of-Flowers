@@ -48,6 +48,7 @@ public class RoomParticlesController : MonoBehaviour
                 break;
             }
         }
+        if (BossManager.bossActive) activated = true;
 
         if (lastActivated != activated)
         {

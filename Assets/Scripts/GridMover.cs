@@ -3,7 +3,6 @@ using UnityEngine.Tilemaps;
 
 public class GridMover : MonoBehaviour
 {
-    public Grid grid;
     [HideInInspector] public Vector3Int gridPosition;
     [HideInInspector] public Vector3Int initalPosition;
     [HideInInspector] public Vector3 worldOffset = Vector3.zero;
@@ -11,10 +10,12 @@ public class GridMover : MonoBehaviour
     [SerializeField] private float lerpSpeed = 15f;
     [SerializeField] private Vector3 offset;
     private Vector3 targetWorldPosition;
+    private Grid grid;
 
     void Awake()
     {
-        if (grid == null) grid = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>().layoutGrid;
+        GameManager.ChangeTilemapEvent += (newTilemap) => grid = newTilemap.layoutGrid;
+        grid = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>().layoutGrid;
         
         SetPositionAtomic(grid.WorldToCell(transform.position));
         initalPosition = gridPosition;

@@ -8,7 +8,6 @@ public class PushableMover : MonoBehaviour
 
     public static float SPREAD_TIME = 1;
     public GridMover mover;
-    public Tilemap tilemap;
 
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
@@ -21,7 +20,6 @@ public class PushableMover : MonoBehaviour
     {
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeRoomEvent += ChangeRoom;
-        tilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
     }
 
     virtual protected void Update()
@@ -69,8 +67,8 @@ public class PushableMover : MonoBehaviour
 
     void TryMeltIce(Vector3Int direction)
     {
-        Tile tile = (Tile)tilemap.GetTile(mover.gridPosition + direction);
-        if (tile == meltableTile) tilemap.SetTile(mover.gridPosition + direction, meltedType);
+        Tile tile = (Tile)GameManager.currentTilemap.GetTile(mover.gridPosition + direction);
+        if (tile == meltableTile) GameManager.currentTilemap.SetTile(mover.gridPosition + direction, meltedType);
     }
 
     public void SetBurning(bool burning)
@@ -86,7 +84,7 @@ public class PushableMover : MonoBehaviour
         Vector3Int newPosition = mover.gridPosition + direction;
 
         // If a wall is in the way
-        if (tilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
+        if (GameManager.currentTilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
 
         // If another box is in the way
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))

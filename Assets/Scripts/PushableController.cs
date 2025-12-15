@@ -4,12 +4,10 @@ using UnityEngine.Tilemaps;
 public class PushableController : MonoBehaviour
 {
     public GridMover mover;
-    public Tilemap tilemap;
 
     virtual protected void Start()
     {
         GameManager.PuzzleResetEvent += PuzzleReset;
-        tilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
     }
 
     virtual protected void OnDestroy()
@@ -27,7 +25,7 @@ public class PushableController : MonoBehaviour
         Vector3Int newPosition = mover.gridPosition + direction;
 
         // If a wall is in the way
-        if (tilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
+        if (GameManager.currentTilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
 
         // If another pushable is in the way
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))

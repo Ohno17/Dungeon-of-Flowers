@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,17 +9,26 @@ public class GameManager : MonoBehaviour
     public static event ChangeRoomEventHandler ChangeRoomEvent;
     public delegate void PuzzleResetEventHandler(object sender);
     public static event PuzzleResetEventHandler PuzzleResetEvent;
+    public delegate void ChangeTilemapEventHandler(Tilemap newTilemap);
+    public static event ChangeTilemapEventHandler ChangeTilemapEvent;
+
+    public static Tilemap currentTilemap;
 
     [HideInInspector] private Vector3Int roomPosition;
 
     [SerializeField] private InputAction gameResetAction;
     private Vector3Int lastRoomPosition;
+    private static int floor = 0;
+
+    void Awake()
+    {
+        ChangeFloor(0);
+    }
 
     // Start is called before the first frame update
     void Start()
     {
         PlayerController.AfterMoveEvent += AfterMove;
-        DontDestroyOnLoad(gameObject);
         roomPosition = Vector3Int.zero;
         gameResetAction.Enable();
     }
@@ -41,5 +52,13 @@ public class GameManager : MonoBehaviour
         {
             ChangeRoomEvent?.Invoke(this, roomPosition);
         }
+    }
+
+    public static void ChangeFloor(int newFloor)
+    {
+        floor = newFloor;
+        SceneManager.LoadScene("Floor " + (floor + 1), LoadSceneMode.Additive);
+        currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
+        ChangeTilemapEvent?.Invoke(currentTilemap);
     }
 }

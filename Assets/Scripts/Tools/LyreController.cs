@@ -15,7 +15,6 @@ public class LyreController : MonoBehaviour, ITool
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
     [SerializeField] private AudioSource source;
     [SerializeField] private DirectionalNotesDisplay directional;
-    [SerializeField] private Tilemap tilemap;
     private static readonly Dictionary<Vector3Int, int> lookupTable = new()
     {
         { Vector3Int.right, 0 },
@@ -95,7 +94,7 @@ public class LyreController : MonoBehaviour, ITool
             lastPlayed.RemoveAt(0);
         }
 
-        Vector3Int roomPosition = GameUtils.TileRoomPosition(tilemap.layoutGrid.WorldToCell(gameObject.transform.position));
+        Vector3Int roomPosition = GameUtils.TileRoomPosition(GameManager.currentTilemap.layoutGrid.WorldToCell(gameObject.transform.position));
 
         foreach (GameObject noteTileSequenceObject in GameObject.FindGameObjectsWithTag(GameUtils.NOTE_TAG))
         {
@@ -123,8 +122,8 @@ public class LyreController : MonoBehaviour, ITool
                     roomOrigin.y + y - GameUtils.ROOM_HEIGHT,
                     0
                 );
-                Tile tile = (Tile)tilemap.GetTile(pos);
-                if (tile == tilesData.notesType) tilemap.SetTile(pos, tilesData.blankType);
+                Tile tile = (Tile)GameManager.currentTilemap.GetTile(pos);
+                if (tile == tilesData.notesType) GameManager.currentTilemap.SetTile(pos, tilesData.blankType);
             }
         }
     }

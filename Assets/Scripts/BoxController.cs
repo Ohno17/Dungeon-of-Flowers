@@ -77,8 +77,8 @@ public class BoxController : PushableController
 
     void TryMeltIce(Vector3Int direction)
     {
-        Tile tile = (Tile)tilemap.GetTile(mover.gridPosition + direction);
-        if (tile == meltableTile) tilemap.SetTile(mover.gridPosition + direction, meltedType);
+        Tile tile = (Tile)GameManager.currentTilemap.GetTile(mover.gridPosition + direction);
+        if (tile == meltableTile) GameManager.currentTilemap.SetTile(mover.gridPosition + direction, meltedType);
     }
 
     public void SetBurning(bool burning)
@@ -86,7 +86,7 @@ public class BoxController : PushableController
         if (!flammable) return;
 
         if (!this.burning && burning)
-            Instantiate(fireParticleEffect, tilemap.layoutGrid.GetCellCenterWorld(mover.gridPosition) + Vector3.back * 3, Quaternion.identity);
+            Instantiate(fireParticleEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(mover.gridPosition) + Vector3.back * 3, Quaternion.identity);
         
         this.burning = burning;
         spriteRenderer.material.SetFloat("_Intensity", burning ? 1 : 0);

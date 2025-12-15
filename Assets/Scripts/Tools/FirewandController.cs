@@ -11,7 +11,6 @@ public class FirewandController : MonoBehaviour, ITool
 
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private float lineRendererFadeCoefficient = 2f;
-    [SerializeField] private Tilemap tilemap;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     [SerializeField] private GameObject meltingParticleEffect;
@@ -64,12 +63,12 @@ public class FirewandController : MonoBehaviour, ITool
         lineRenderer.SetPositions(points);
 
         Vector3Int tilePosition = Vector3Int.FloorToInt((Vector3)hit.point + ((Vector3)direction / 2));
-        Tile tile = (Tile)tilemap.GetTile(tilePosition);
+        Tile tile = (Tile)GameManager.currentTilemap.GetTile(tilePosition);
         
         if (tile == meltableTile)
         {
-            Instantiate(meltingParticleEffect, tilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
-            tilemap.SetTile(tilePosition, meltedType);
+            Instantiate(meltingParticleEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+            GameManager.currentTilemap.SetTile(tilePosition, meltedType);
         }
 
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))

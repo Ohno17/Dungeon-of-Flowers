@@ -7,7 +7,6 @@ public class PuzzleManager : MonoBehaviour
     public static int flowers = 0;
     public static int maxFlowers;
 
-    [SerializeField] private Tilemap tilemap;
     [SerializeField] private ColorPair[] colorPairs;
     [System.Serializable] public class ColorPair
     {
@@ -31,10 +30,10 @@ public class PuzzleManager : MonoBehaviour
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
 
-        tilemap.CompressBounds();
-        foreach (var pos in tilemap.cellBounds.allPositionsWithin)
+        GameManager.currentTilemap.CompressBounds();
+        foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
         {
-            Tile tile = tilemap.GetTile<Tile>(pos);
+            Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
             if (tile == tilesData.chestType) maxFlowers++;
         }
     }
@@ -69,23 +68,23 @@ public class PuzzleManager : MonoBehaviour
             if (pair.activated)
             {
                 pair.activated = false;
-                Instantiate(resetDoorEffect, tilemap.layoutGrid.GetCellCenterWorld(pair.currentPosition) + Vector3.back * 3, Quaternion.identity);
-                tilemap.SetTile(pair.currentPosition, pair.doorType);
+                Instantiate(resetDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(pair.currentPosition) + Vector3.back * 3, Quaternion.identity);
+                GameManager.currentTilemap.SetTile(pair.currentPosition, pair.doorType);
             }
         }
     }
 
     void ActivateChest(Vector3Int tilePosition)
     {
-        Instantiate(chestCollectEffect, tilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
-        tilemap.SetTile(tilePosition, tilesData.blankType);
+        Instantiate(chestCollectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        GameManager.currentTilemap.SetTile(tilePosition, tilesData.blankType);
         flowers += 1;
     }
 
     void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
     {
-        Instantiate(chestCollectEffect, tilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
-        tilemap.SetTile(tilePosition, tilesData.pedestalType);
+        Instantiate(chestCollectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;
     }
 
@@ -104,12 +103,12 @@ public class PuzzleManager : MonoBehaviour
                     tilePosition.z
                 );
 
-                Tile tile = (Tile)tilemap.GetTile(pos);
+                Tile tile = (Tile)GameManager.currentTilemap.GetTile(pos);
 
                 if (tile == doorType)
                 {
-                    Instantiate(openDoorEffect, tilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
-                    tilemap.SetTile(pos, tilesData.blankType);
+                    Instantiate(openDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
+                    GameManager.currentTilemap.SetTile(pos, tilesData.blankType);
                     activatedFlag = true;
                     doorPosition = pos;
                     return;
@@ -122,7 +121,7 @@ public class PuzzleManager : MonoBehaviour
 
     public void TryActivateTile(Vector3Int tilePosition)
     {
-        Tile tile = tilemap.GetTile<Tile>(tilePosition);
+        Tile tile = GameManager.currentTilemap.GetTile<Tile>(tilePosition);
 
         if (tile == tilesData.chestType)
             ActivateChest(tilePosition);
@@ -144,7 +143,7 @@ public class PuzzleManager : MonoBehaviour
 
     public void TryActivateBoxTile(Vector3Int tilePosition)
     {
-        Tile tile = tilemap.GetTile<Tile>(tilePosition);
+        Tile tile = GameManager.currentTilemap.GetTile<Tile>(tilePosition);
 
         foreach (ColorPair pair in colorPairs)
         {

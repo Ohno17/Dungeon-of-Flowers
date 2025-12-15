@@ -704,7 +704,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 157297186}
-  tilemap: {fileID: 1829663334}
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 157297188}
   secondsPerNote: 1
@@ -722,7 +721,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMover
-  grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
@@ -1001,7 +999,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Obtained the <color="purple">Lyre</color>!
   offset: {x: -2.16, y: 1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: 33, y: -32, z: 0}
   alreadyRead: 0
   disableAfterRead: 1
@@ -1244,7 +1241,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Down, Left, Right, Up
   offset: {x: -2.16, y: 1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: -13, y: 1, z: 0}
   alreadyRead: 0
   disableAfterRead: 0
@@ -1355,7 +1351,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMoverScript
-  grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
@@ -1517,7 +1512,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Up, Right, Down, Left
   offset: {x: 2.47, y: -1.6, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: -8, y: -60, z: 0}
   alreadyRead: 0
   disableAfterRead: 0
@@ -1663,10 +1657,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: 'Flowers: [flowers]
 
-    Play the song of the dungeon to the right of crossroads,
-    and the path will open for you.'
+    Play the song of the dungeon to the right of crossroads.'
   offset: {x: 2.09, y: -1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: 19, y: -7, z: 0}
   alreadyRead: 1
   disableAfterRead: 0
@@ -2085,7 +2077,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 670461741}
-  tilemap: {fileID: 1829663334}
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 670461739}
   secondsPerNote: 0.9
@@ -2103,7 +2094,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMover
-  grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
@@ -2276,7 +2266,6 @@ MonoBehaviour:
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   source: {fileID: 923464431}
   directional: {fileID: 742028213}
-  tilemap: {fileID: 1829663334}
   toolDirectionAction:
     m_Name: Tool Direction
     m_Type: 0
@@ -7694,7 +7683,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 799323759}
-  tilemap: {fileID: 1829663334}
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 799323757}
   secondsPerNote: 1
@@ -7712,7 +7700,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMover
-  grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
@@ -7983,7 +7970,6 @@ MonoBehaviour:
   holdDelay: 0.5
   repeatRate: 0.1
   mover: {fileID: 923464430}
-  tilemap: {fileID: 1829663334}
   playerMoveAction:
     m_Name: Player Move
     m_Type: 0
@@ -8126,7 +8112,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
@@ -8276,7 +8261,6 @@ MonoBehaviour:
   text: Please, if you play the song of my sibling for me once more, I will give
     you a gift.
   offset: {x: 2.09, y: -1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: 19, y: -7, z: 0}
   alreadyRead: 1
   disableAfterRead: 0
@@ -8599,7 +8583,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 192069c2ddb96da4ba334462a26ac410, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  roomPosition: {x: 0, y: 0, z: 0}
   gameResetAction:
     m_Name: Game Reset
     m_Type: 0
@@ -8661,7 +8644,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
-  tilemap: {fileID: 1829663334}
   colorPairs:
   - doorType: {fileID: 11400000, guid: 60fb63f26cc4be34ebe5978c598b4440, type: 2}
     buttonType: {fileID: 11400000, guid: 3f21c05f6c65b5d4b9c918b91a9dca78, type: 2}
@@ -8831,7 +8813,6 @@ MonoBehaviour:
   maxPoolSize: 15
   boxPrefab: {fileID: 7982585771767615169, guid: 93dbb9b1517675a4dab79cf265f8bc05, type: 3}
   boxType: {fileID: 11400000, guid: 33e624485a893924688360d2c26b8cdf, type: 2}
-  tilemap: {fileID: 1829663334}
 --- !u!114 &1321623988
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8846,6 +8827,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   musicSource: {fileID: 519420035}
   music: {fileID: 8300000, guid: 8e6380c2c4e7d094d91e0ca50d03fcf2, type: 3}
+  bossMusic: {fileID: 8300000, guid: 109cefe66d291564682c27822209643e, type: 3}
   volumeLerpSpeed: 0.9
   silenceDelay: 1
 --- !u!1 &1368223132
@@ -13862,7 +13844,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Obtained the <color="purple">Fire Wand</color>!
   offset: {x: -2.16, y: 1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: 33, y: -32, z: 0}
   alreadyRead: 0
   disableAfterRead: 1
@@ -13914,7 +13895,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FirewandController
   lineRenderer: {fileID: 1596632141}
   lineRendererFadeCoefficient: 2
-  tilemap: {fileID: 1829663334}
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
   meltingParticleEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
@@ -14260,7 +14240,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Obtained the <color="purple">Speed Boots</color>!
   offset: {x: -2.16, y: 1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: 33, y: -32, z: 0}
   alreadyRead: 0
   disableAfterRead: 1
@@ -14310,7 +14289,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: this is a novelty Singing rat
   offset: {x: -4.62, y: -1.63, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: 24, y: -57, z: 0}
   alreadyRead: 1
   disableAfterRead: 0
@@ -14360,7 +14338,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Up, Up, Left, Down
   offset: {x: 0, y: 1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: 33, y: -32, z: 0}
   alreadyRead: 0
   disableAfterRead: 0
@@ -94896,7 +94873,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 603b4a4fbf647444d8dd8c4ffcd0a4d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  color: {r: 0.6470588, g: 0.1647059, b: 0.1647059, a: 1}
+  color: {r: 0.1641509, g: 0.31284732, b: 1, a: 1}
   tilemap: {fileID: 1829663334}
   tileType: {fileID: 11400000, guid: 33e624485a893924688360d2c26b8cdf, type: 2}
 --- !u!1 &1847061433
@@ -94946,7 +94923,6 @@ MonoBehaviour:
   text: The path forward is only for those who have mastered  <color="purple">the
     three legendary tools</color>.
   offset: {x: -2.16, y: 1.96, z: 0}
-  grid: {fileID: 1078702558}
   gridPosition: {x: -13, y: 1, z: 0}
   alreadyRead: 0
   disableAfterRead: 0
@@ -95032,7 +95008,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   bossController: {fileID: 2058131867}
-  tilemap: {fileID: 1829663334}
   toggleBossType: {fileID: 11400000, guid: 8a1b88e2f5075214c9de35ad65c703d3, type: 2}
 --- !u!1 &2058131866
 GameObject:
@@ -95066,11 +95041,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   mover: {fileID: 2058131868}
-  target: {fileID: 923464430}
+  target: {fileID: 923464429}
   moveTime: 1
-  tilemap: {fileID: 1829663334}
   tileToReplace: {fileID: 11400000, guid: becc6a9911456e14a957a0f87e08fc2f, type: 2}
   tileToReplaceWith: {fileID: 11400000, guid: 33f42198aa5bec9478f0bc1cb3ea7449, type: 2}
+  musicManager: {fileID: 1321623988}
 --- !u!114 &2058131868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -95083,7 +95058,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMover
-  grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
@@ -95439,7 +95413,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 2120221543}
-  tilemap: {fileID: 1829663334}
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   directional: {fileID: 2120221541}
   secondsPerNote: 1
@@ -95457,7 +95430,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMover
-  grid: {fileID: 1078702558}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}

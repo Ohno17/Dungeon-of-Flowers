@@ -6,11 +6,11 @@ public class DialogPosition : MonoBehaviour
 {
     [TextArea] public string text;
     public Vector3 offset;
-    public Grid grid;
     [HideInInspector] public Vector3Int gridPosition;
     [HideInInspector] public bool alreadyRead = false;
 
     [SerializeField] private bool disableAfterRead = false;
+    private Grid grid;
 
     void Start()
     {

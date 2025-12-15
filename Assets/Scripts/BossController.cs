@@ -1,16 +1,16 @@
-using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class BossController : MonoBehaviour
 {
     public GridMover mover;
+    [HideInInspector] public static Vector3Int activatedPosition = Vector3Int.zero;
     
-    [SerializeField] private GridMover target;
+    [SerializeField] private PlayerController target;
     [SerializeField] private float moveTime = 1f;
-    [SerializeField] private Tilemap tilemap;
     [SerializeField] private Tile tileToReplace;
     [SerializeField] private Tile tileToReplaceWith;
+    [SerializeField] private MusicManager musicManager;
     private float moveTimer = 0f;
 
     void Start()
@@ -21,25 +21,31 @@ public class BossController : MonoBehaviour
 
     void OnEnable()
     {
-        tilemap.SwapTile(tileToReplace, tileToReplaceWith);
+        GameManager.currentTilemap.SwapTile(tileToReplace, tileToReplaceWith);
     }
 
     void Update()
     {
         moveTimer += Time.deltaTime;
-        bool isInRoomOfTarget = GameUtils.TileRoomPosition(mover.gridPosition) == GameUtils.TileRoomPosition(target.gridPosition);
+        bool isInRoomOfTarget = GameUtils.TileRoomPosition(mover.gridPosition) == GameUtils.TileRoomPosition(target.mover.gridPosition);
         if (moveTimer >= (isInRoomOfTarget ? moveTime : 0.15f))
         {
             moveTimer = 0;
-            mover.Move(Sign(target.gridPosition - mover.gridPosition));
+            mover.Move(Sign(target.mover.gridPosition - mover.gridPosition));
+            if (mover.gridPosition == target.mover.gridPosition)
+            {
+                target.Teleport(activatedPosition);
+                BossManager.bossActive = false;
+                gameObject.SetActive(false);
+            }
         }
 
-        MusicManager.ShouldNotPlay();
+        musicManager.ShouldPlayBossMusic();
     }
 
     void OnDisable()
     {
-        tilemap.SwapTile(tileToReplaceWith, tileToReplace);
+        GameManager.currentTilemap.SwapTile(tileToReplaceWith, tileToReplace);
     }
 
     private void PuzzleReset(object sender)
@@ -50,7 +56,7 @@ public class BossController : MonoBehaviour
 
     private void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
-        if (Vector3Int.Distance(mover.gridPosition, target.gridPosition) > 19)
+        if (Vector3Int.Distance(mover.gridPosition, target.mover.gridPosition) > 19)
             mover.initalPosition = mover.gridPosition;
     }
 

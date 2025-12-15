@@ -10,7 +10,6 @@ public class BoxManager : MonoBehaviour
     [SerializeField] private int maxPoolSize = 15;
     [SerializeField] private GameObject boxPrefab;
     [SerializeField] private Tile boxType;
-    [SerializeField] private Tilemap tilemap;
     private static ObjectPool<GameObject> boxPool;
 
     void Start()
@@ -69,7 +68,7 @@ public class BoxManager : MonoBehaviour
                     0
                 );
                 
-                Tile tile = (Tile)tilemap.GetTile(pos);
+                Tile tile = (Tile)GameManager.currentTilemap.GetTile(pos);
                 if (tile == boxType)
                 {
                     BoxController box = boxPool.Get().GetComponent<BoxController>();
@@ -83,5 +82,10 @@ public class BoxManager : MonoBehaviour
     public static void ReleaseBox(GameObject box)
     {
         boxPool.Release(box);
+    }
+
+    public static void ReleaseAllBoxes()
+    {
+        boxPool.Clear();
     }
 }
