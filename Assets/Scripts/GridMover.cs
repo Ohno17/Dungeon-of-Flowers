@@ -14,11 +14,18 @@ public class GridMover : MonoBehaviour
 
     void Awake()
     {
-        GameManager.ChangeTilemapEvent += (newTilemap) => grid = newTilemap.layoutGrid;
-        grid = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>().layoutGrid;
-        
-        SetPositionAtomic(grid.WorldToCell(transform.position));
-        initalPosition = gridPosition;
+        if (GameManager.currentTilemap != null)
+        {
+            grid = GameManager.currentTilemap.layoutGrid;
+            SetPositionAtomic(grid.WorldToCell(transform.position));
+            initalPosition = gridPosition;
+        }
+
+        GameManager.ChangeTilemapEvent += (newTilemap) => {
+            grid = newTilemap.layoutGrid;
+            SetPositionAtomic(grid.WorldToCell(transform.position));
+            initalPosition = gridPosition;
+        };
     }
 
     void Update()

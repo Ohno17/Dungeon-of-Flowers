@@ -56,9 +56,35 @@ public class GameManager : MonoBehaviour
 
     public static void ChangeFloor(int newFloor)
     {
-        floor = newFloor;
-        SceneManager.LoadScene("Floor " + (floor + 1), LoadSceneMode.Additive);
-        currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
-        ChangeTilemapEvent?.Invoke(currentTilemap);
+        TransitionController.SetTarget(TransitionController.COVER);
+
+        AsyncOperation unloadSceneOperation = null;
+        if (floor != newFloor)
+        {
+            Debug.Log("ChangeFloor: " + newFloor);
+            unloadSceneOperation = SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
+            floor = newFloor;
+        }
+
+        if (unloadSceneOperation != null)
+            unloadSceneOperation.completed += (operation) => LoadFloor();
+        else
+            LoadFloor();
+    }
+
+    static void LoadFloor()
+    {
+        AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync("Floor" + (floor + 1), LoadSceneMode.Additive);
+        loadSceneOperation.completed += (operation) =>
+        {
+            currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
+            ChangeTilemapEvent?.Invoke(currentTilemap);
+            TransitionController.SetTarget(TransitionController.CLEAR);
+        };
+    }
+
+    public static void ChangeFloorBy(int dir)
+    {
+        ChangeFloor(floor + dir);
     }
 }

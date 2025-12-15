@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class CameraController : MonoBehaviour
 {
@@ -8,7 +9,7 @@ public class CameraController : MonoBehaviour
     void Start()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
-        mover.SetPositionAtomic(Vector3Int.zero);
+        GameManager.ChangeTilemapEvent += StartSetup;
     }
 
     // Update is called once per frame
@@ -25,5 +26,11 @@ public class CameraController : MonoBehaviour
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
         mover.SetPositionAtomic(newRoomPosition * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT));
+    }
+
+    void StartSetup(Tilemap tilemap)
+    {
+        mover.SetPositionAtomic(Vector3Int.zero);
+        GameManager.ChangeTilemapEvent -= StartSetup;
     }
 }

@@ -30,12 +30,15 @@ public class PuzzleManager : MonoBehaviour
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
 
-        GameManager.currentTilemap.CompressBounds();
-        foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
+        GameManager.ChangeTilemapEvent += (newTilemap) =>
         {
-            Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
-            if (tile == tilesData.chestType) maxFlowers++;
-        }
+            GameManager.currentTilemap.CompressBounds();
+            foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
+            {
+                Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
+                if (tile == tilesData.chestType) maxFlowers++;
+            }
+        };
     }
 
     void OnDestroy()
@@ -122,6 +125,11 @@ public class PuzzleManager : MonoBehaviour
     public void TryActivateTile(Vector3Int tilePosition)
     {
         Tile tile = GameManager.currentTilemap.GetTile<Tile>(tilePosition);
+
+        if (tile == tilesData.stairsUpType)
+            GameManager.ChangeFloorBy(1);
+        if (tile == tilesData.stairsDownType)
+            GameManager.ChangeFloorBy(-1);
 
         if (tile == tilesData.chestType)
             ActivateChest(tilePosition);

@@ -15,7 +15,8 @@ public class BoxManager : MonoBehaviour
     void Start()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
-        ChangeRoom(null, Vector3Int.zero);
+        GameManager.ChangeTilemapEvent += ChangeTilemap;
+        GameManager.ChangeTilemapEvent += StartSetup;
 
         boxPool = new ObjectPool<GameObject>(
             CreatePooledBox,
@@ -31,6 +32,17 @@ public class BoxManager : MonoBehaviour
     void OnDestroy()
     {
         GameManager.ChangeRoomEvent -= ChangeRoom;
+    }
+
+    void ChangeTilemap(Tilemap newTilemap)
+    {
+        boxPool.Clear();
+    }
+
+    void StartSetup(Tilemap tilemap)
+    {
+        ChangeRoom(null, Vector3Int.zero);
+        GameManager.ChangeTilemapEvent -= StartSetup;
     }
 
     GameObject CreatePooledBox()
@@ -82,10 +94,5 @@ public class BoxManager : MonoBehaviour
     public static void ReleaseBox(GameObject box)
     {
         boxPool.Release(box);
-    }
-
-    public static void ReleaseAllBoxes()
-    {
-        boxPool.Clear();
     }
 }

@@ -24,8 +24,8 @@ public class BossManager : MonoBehaviour
         {
             bossActive = !bossActive;
             BossController.activatedPosition = newPosition;
-            bossController.mover.SetPositionAtomic(newPosition - new Vector3Int(1 + (GameUtils.ROOM_WIDTH / 2), 0, 0));
             bossController.gameObject.SetActive(bossActive);
+            bossController.mover.SetPositionAtomic(newPosition - new Vector3Int(1 + (GameUtils.ROOM_WIDTH / 2), 0, 0));
         }
     }
 }

@@ -20,7 +20,7 @@ public class DialogBubbleController : MonoBehaviour
         lineRenderer.endWidth = 0;
         lineRenderer.positionCount = 2;
 
-        AtPosition(new Vector3(-2, -2, 10), new Vector3(0, 0, 10), "Initialize");
+        AtPosition(new Vector3(-2, -2, -50), new Vector3(0, 0, -50), "Initialize");
     }
 
     void Update()
