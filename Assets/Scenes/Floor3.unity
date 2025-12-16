@@ -11930,7 +11930,7 @@ MonoBehaviour:
   defaultParticle: {fileID: 1584019791}
   activatedParticle: {fileID: 1647785691}
   activatedPlaces:
-  - {x: 9, y: 9, z: 0}
+  - {x: 0, y: 0, z: 0}
   color: {r: 0.8627451, g: 0.07843135, b: 0.8179505, a: 1}
 --- !u!4 &1661258172
 Transform:
@@ -11993,9 +11993,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d30967d2f7f1a70439f77f659d5f9d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
-  text: 'All Flowers: [allflowers]
-
-    Dead end, you are trapped forever!! ):'
+  text: 'All Flowers Collected: [allflowers]'
   offset: {x: -2.16, y: -2.16, z: 0}
   gridPosition: {x: -13, y: 1, z: 0}
   alreadyRead: 0
