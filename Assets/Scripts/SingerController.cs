@@ -23,15 +23,10 @@ public class SingerController : PushableController
     };
     private int currentNoteIndex = 0;
     private float noteTimer = 0;
-
-    override protected void Awake()
-    {
-        base.Awake();
-        GameManager.ChangeRoomEvent += ChangeRoom;
-    }
-
+    
     void Start()
     {
+        GameManager.ChangeRoomEvent += ChangeRoom;
         gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero);
     }
 

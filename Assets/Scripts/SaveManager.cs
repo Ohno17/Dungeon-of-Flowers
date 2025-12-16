@@ -5,6 +5,7 @@ using UnityEngine.Tilemaps;
 
 public class SaveManager : MonoBehaviour
 {
+    public static SaveData currentSaveData = new();
     [Serializable] public class FloorData
     {
         public Dictionary<Vector3Int, Tile> tileOverrides = new();
@@ -16,7 +17,16 @@ public class SaveManager : MonoBehaviour
         public Dictionary<int, FloorData> floorData = new();
     }
 
-    public static SaveData currentSaveData = new();
+    [SerializeField] private Tile dotsType;
+    [SerializeField] private Tile flowerType;
+    private static Tile dotsTypeStatic;
+    private static Tile flowerTypeStatic;
+
+    void Awake()
+    {
+        dotsTypeStatic = dotsType;
+        flowerTypeStatic = flowerType;
+    }
 
     public static void AddFlowers(int num)
     {
@@ -29,7 +39,8 @@ public class SaveManager : MonoBehaviour
     {
         if (!currentSaveData.floorData.ContainsKey(GameManager.floor))
             currentSaveData.floorData[GameManager.floor] = new();
-        currentSaveData.floorData[GameManager.floor].maxFlowers = num;
+        if (num >= currentSaveData.floorData[GameManager.floor].maxFlowers)
+            currentSaveData.floorData[GameManager.floor].maxFlowers = num;
     }
 
     public static void SetOverrideTile(Vector3Int position, Tile tile)
@@ -47,6 +58,7 @@ public class SaveManager : MonoBehaviour
             {
                 tilemap.SetTile(overrideTile.Key, overrideTile.Value);
             }
+            if (CompletedFloor()) tilemap.SwapTile(dotsTypeStatic, flowerTypeStatic);
         }
     }
 
@@ -55,5 +67,22 @@ public class SaveManager : MonoBehaviour
         return currentSaveData.floorData[GameManager.floor].flowers.ToString() +
             "/" +
             currentSaveData.floorData[GameManager.floor].maxFlowers.ToString();
+    }
+
+    public static string GetOverallFlowersString()
+    {
+        int currentSum = 0;
+        int maxSum = 0;
+        foreach (var floorData in currentSaveData.floorData)
+        {
+            currentSum += floorData.Value.flowers;
+            maxSum += floorData.Value.maxFlowers;
+        }
+        return currentSum.ToString() + "/" + maxSum.ToString();
+    }
+
+    public static bool CompletedFloor()
+    {
+        return currentSaveData.floorData[GameManager.floor].flowers == currentSaveData.floorData[GameManager.floor].maxFlowers;
     }
 }

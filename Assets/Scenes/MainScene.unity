@@ -2012,6 +2012,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8fbccd61eb137849b15ae44074322c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  dotsType: {fileID: 11400000, guid: a836052344b320b45bf47a9943c1c55d, type: 2}
+  flowerType: {fileID: 11400000, guid: a10a6c604a15e564d80120db03624cfe, type: 2}
 --- !u!1 &1393256688
 GameObject:
   m_ObjectHideFlags: 0

@@ -36,6 +36,7 @@ public class MusicManager : MonoBehaviour
                 musicSource.clip = music;
                 musicSource.Play();
                 shouldResetMusic = false;
+                bossMusicActivated = false;
             }
         }
         

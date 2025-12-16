@@ -35,8 +35,9 @@ public class BossController : MonoBehaviour
     void Update()
     {
         moveTimer += Time.deltaTime;
-        bool isInRoomOfTarget = GameUtils.TileRoomPosition(mover.gridPosition) == GameUtils.TileRoomPosition(target.mover.gridPosition);
-        if (moveTimer >= (isInRoomOfTarget ? moveTime : 0.15f))
+        bool shouldMoveFast = GameUtils.TileRoomPosition(mover.gridPosition) == GameUtils.TileRoomPosition(target.mover.gridPosition);
+        bool shouldMoveSlow = Vector3Int.Distance(mover.gridPosition, target.mover.gridPosition) < 5;
+        if (moveTimer >= (shouldMoveSlow ? moveTime * 2 : (shouldMoveFast ? moveTime : 0.15f)))
         {
             moveTimer = 0;
             mover.Move(Sign(target.mover.gridPosition - mover.gridPosition));
