@@ -20,16 +20,22 @@ public class SaveManager : MonoBehaviour
 
     public static void AddFlowers(int num)
     {
+        if (!currentSaveData.floorData.ContainsKey(GameManager.floor))
+            currentSaveData.floorData[GameManager.floor] = new();
         currentSaveData.floorData[GameManager.floor].flowers += num;
     }
 
     public static void SetMaxFlowers(int num)
     {
+        if (!currentSaveData.floorData.ContainsKey(GameManager.floor))
+            currentSaveData.floorData[GameManager.floor] = new();
         currentSaveData.floorData[GameManager.floor].maxFlowers = num;
     }
 
     public static void SetOverrideTile(Vector3Int position, Tile tile)
     {
+        if (!currentSaveData.floorData.ContainsKey(GameManager.floor))
+            currentSaveData.floorData[GameManager.floor] = new();
         currentSaveData.floorData[GameManager.floor].tileOverrides[position] = tile;
     }
 

@@ -5,7 +5,7 @@ public class PushableController : MonoBehaviour
 {
     public GridMover mover;
 
-    virtual protected void Start()
+    virtual protected void Awake()
     {
         GameManager.PuzzleResetEvent += PuzzleReset;
     }

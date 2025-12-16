@@ -67,7 +67,7 @@ public class BoxManager : MonoBehaviour
                     0
                 );
                 
-                Tile tile = (Tile)GameManager.currentTilemap.GetTile(pos);
+                Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
                 if (tile == boxType)
                 {
                     BoxController box = boxPool.Get().GetComponent<BoxController>();

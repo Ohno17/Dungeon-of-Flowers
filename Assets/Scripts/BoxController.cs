@@ -18,12 +18,15 @@ public class BoxController : PushableController
     private bool burning = false;
     private float burningTimer = 0;
 
-    override protected void Start()
+    override protected void Awake()
     {
-        base.Start();
+        base.Awake();
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.ChangeTilemapEvent += ChangeTilemap;
-        
+    }
+
+    void Start()
+    {
         fireParticleSystem.Clear();
         fireParticleSystem.Stop();
     }

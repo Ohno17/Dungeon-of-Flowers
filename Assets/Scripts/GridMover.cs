@@ -53,6 +53,8 @@ public class GridMover : MonoBehaviour
 
     public void SetPositionAtomic(Vector3Int position)
     {
+        if (grid == null)  grid = GameManager.currentTilemap.layoutGrid; // At least try
+
         gridPosition = position;
         targetWorldPosition = grid.GetCellCenterWorld(position) + offset;
         transform.position = targetWorldPosition;

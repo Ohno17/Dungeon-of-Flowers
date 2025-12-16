@@ -11,10 +11,13 @@ public class RoomParticlesController : MonoBehaviour
     private bool lastActivated;
     private bool activated = false;
 
-    void Start()
+    void Awake()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
+    }
 
+    void Start()
+    {
         defaultParticle.SetActive(true);
         activatedParticle.SetActive(false);
     }

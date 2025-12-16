@@ -20,8 +20,7 @@ public class PuzzleManager : MonoBehaviour
     [SerializeField] private GameObject resetDoorEffect;
     [SerializeField] private GameObject chestCollectEffect;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         PlayerController.AfterMoveEvent += AfterMove;
         BoxController.AfterMoveEvent += AfterBoxMove;

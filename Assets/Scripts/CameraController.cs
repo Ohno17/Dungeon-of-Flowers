@@ -5,17 +5,10 @@ public class CameraController : MonoBehaviour
 {
     [SerializeField] private GridMover mover;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.ChangeTilemapEvent += StartSetup;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     void OnDestroy()

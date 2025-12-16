@@ -7,7 +7,7 @@ public class BossManager : MonoBehaviour
     [SerializeField] private BossController bossController;
     [SerializeField] private Tile toggleBossType;
     
-    void Start()
+    void Awake()
     {
         PlayerController.AfterMoveEvent += AfterMove;
     }

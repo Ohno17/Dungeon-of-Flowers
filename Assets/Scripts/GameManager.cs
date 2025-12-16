@@ -79,6 +79,8 @@ public class GameManager : MonoBehaviour
             currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
             SaveManager.ApplyOverrideTiles(currentTilemap);
             ChangeTilemapEvent?.Invoke(currentTilemap);
+            Vector3Int roomPosition = GameUtils.TileRoomPosition(currentTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position));
+            ChangeRoomEvent?.Invoke(null, roomPosition);
             TransitionController.SetTarget(TransitionController.CLEAR);
         };
     }

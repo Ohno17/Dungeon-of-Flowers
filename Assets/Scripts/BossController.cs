@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -13,10 +14,17 @@ public class BossController : MonoBehaviour
     [SerializeField] private MusicManager musicManager;
     private float moveTimer = 0f;
 
-    void Start()
+    void Awake()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
+        GameManager.ChangeTilemapEvent += ChangeTilemap;
+    }
+
+    private void ChangeTilemap(Tilemap newTilemap)
+    {
+        BossManager.bossActive = false;
+        gameObject.SetActive(false);
     }
 
     void OnEnable()

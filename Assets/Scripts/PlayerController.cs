@@ -19,11 +19,15 @@ public class PlayerController : MonoBehaviour
     private bool isHolding = false;
     private Vector3Int currentMoveDirection = Vector3Int.zero; 
 
-    void Start()
+    void Awake()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeTilemapEvent += ChangeTilemap;
+    }
+
+    void Start()
+    {
         playerMoveAction.Enable();
         toolActivateAction.Enable();
     }
