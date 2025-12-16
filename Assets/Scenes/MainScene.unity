@@ -1188,6 +1188,7 @@ MonoBehaviour:
       m_Action: Tool Activate
       m_Flags: 0
     m_Flags: 0
+  openDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
 --- !u!120 &742028212
 LineRenderer:
   serializedVersion: 2
@@ -6185,7 +6186,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 860019963}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 5.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6347,7 +6348,7 @@ Transform:
   m_GameObject: {fileID: 923464426}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: -0.5, z: -0.5}
+  m_LocalPosition: {x: -2.5, y: -0.5, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6630,6 +6631,7 @@ GameObject:
   - component: {fileID: 1321623986}
   - component: {fileID: 1321623987}
   - component: {fileID: 1321623988}
+  - component: {fileID: 1321623989}
   m_Layer: 0
   m_Name: Game Managers
   m_TagString: Untagged
@@ -6896,6 +6898,18 @@ MonoBehaviour:
   bossMusic: {fileID: 8300000, guid: 109cefe66d291564682c27822209643e, type: 3}
   volumeLerpSpeed: 0.9
   silenceDelay: 1
+--- !u!114 &1321623989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1321623981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8fbccd61eb137849b15ae44074322c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1393256688
 GameObject:
   m_ObjectHideFlags: 0
@@ -12251,7 +12265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a0f8cb36414462b429bc54eb787f493a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  transitionLerpSpeed: 5
+  transitionLerpSpeed: 15
   image: {fileID: 1950176791}
 --- !u!1 &1994731255
 GameObject:

@@ -51,6 +51,12 @@ public class SingerController : PushableController
         MusicManager.ShouldNotPlay();
     }
 
+    override protected void OnDestroy()
+    {
+        base.OnDestroy();
+        GameManager.ChangeRoomEvent -= ChangeRoom;
+    }
+
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
         bool enable = GameUtils.TileRoomPosition(mover.gridPosition) == newRoomPosition;

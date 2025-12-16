@@ -22,6 +22,6 @@ public class DialogPosition : MonoBehaviour
     {
         if (disableAfterRead && alreadyRead) return null;
         alreadyRead = true;
-        return text.Replace("[flowers]", PuzzleManager.flowers.ToString() + "/" + PuzzleManager.maxFlowers.ToString());
+        return text.Replace("[flowers]", SaveManager.GetCurrentFlowersString());
     }
 }

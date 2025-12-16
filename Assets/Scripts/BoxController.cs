@@ -22,6 +22,7 @@ public class BoxController : PushableController
     {
         base.Start();
         GameManager.ChangeRoomEvent += ChangeRoom;
+        GameManager.ChangeTilemapEvent += ChangeTilemap;
         
         fireParticleSystem.Clear();
         fireParticleSystem.Stop();
@@ -58,6 +59,7 @@ public class BoxController : PushableController
     {
         base.OnDestroy();
         GameManager.ChangeRoomEvent -= ChangeRoom;
+        GameManager.ChangeTilemapEvent -= ChangeTilemap;
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
@@ -67,6 +69,12 @@ public class BoxController : PushableController
 
         fireParticleSystem.Clear();
         fireParticleSystem.Stop();
+    }
+
+    void ChangeTilemap(Tilemap newTilemap)
+    {
+        if (!gameObject.activeSelf) return;
+        BoxManager.ReleaseBox(gameObject);
     }
 
     override protected void PuzzleReset(object sender)

@@ -35,6 +35,7 @@ public class BossController : MonoBehaviour
             if (mover.gridPosition == target.mover.gridPosition)
             {
                 target.Teleport(activatedPosition);
+                target.mover.initalPosition = activatedPosition;
                 BossManager.bossActive = false;
                 gameObject.SetActive(false);
             }

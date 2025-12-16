@@ -5,7 +5,7 @@ Shader "Custom/TransitionShader"
         _MainTex ("Texture", 2D) = "white" {}
         _Color ("Tint Color", Color) = (1,1,1,1)
         _AspectRatio ("Aspect Ratio", Float) = 1.0
-        _Radius ("Current Radius", Float) = 0.1
+        _Radius ("Current Radius", Range(0, 1)) = 0.1
     }
 
     SubShader

@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
+        GameManager.ChangeTilemapEvent += ChangeTilemap;
         playerMoveAction.Enable();
         toolActivateAction.Enable();
     }
@@ -64,6 +65,7 @@ public class PlayerController : MonoBehaviour
     {
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
+        GameManager.ChangeTilemapEvent -= ChangeTilemap;
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
@@ -74,6 +76,13 @@ public class PlayerController : MonoBehaviour
     void PuzzleReset(object sender)
     {
         mover.ResetPosition();
+    }
+
+    void ChangeTilemap(Tilemap newTilemap)
+    {
+        Vector3Int spawnPos = newTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position);
+        Teleport(spawnPos);
+        mover.initalPosition = spawnPos;
     }
 
     static int Sign(float number) {

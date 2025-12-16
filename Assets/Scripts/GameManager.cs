@@ -12,13 +12,13 @@ public class GameManager : MonoBehaviour
     public delegate void ChangeTilemapEventHandler(Tilemap newTilemap);
     public static event ChangeTilemapEventHandler ChangeTilemapEvent;
 
+    public static int floor = 0;
     public static Tilemap currentTilemap;
 
     [HideInInspector] private Vector3Int roomPosition;
 
     [SerializeField] private InputAction gameResetAction;
     private Vector3Int lastRoomPosition;
-    private static int floor = 0;
 
     void Awake()
     {
@@ -61,7 +61,6 @@ public class GameManager : MonoBehaviour
         AsyncOperation unloadSceneOperation = null;
         if (floor != newFloor)
         {
-            Debug.Log("ChangeFloor: " + newFloor);
             unloadSceneOperation = SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
             floor = newFloor;
         }
@@ -78,6 +77,7 @@ public class GameManager : MonoBehaviour
         loadSceneOperation.completed += (operation) =>
         {
             currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
+            SaveManager.ApplyOverrideTiles(currentTilemap);
             ChangeTilemapEvent?.Invoke(currentTilemap);
             TransitionController.SetTarget(TransitionController.CLEAR);
         };

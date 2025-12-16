@@ -16,21 +16,27 @@ public class GridMover : MonoBehaviour
     {
         if (GameManager.currentTilemap != null)
         {
-            grid = GameManager.currentTilemap.layoutGrid;
-            SetPositionAtomic(grid.WorldToCell(transform.position));
-            initalPosition = gridPosition;
+            ChangeTilemap(GameManager.currentTilemap);
         }
 
-        GameManager.ChangeTilemapEvent += (newTilemap) => {
-            grid = newTilemap.layoutGrid;
-            SetPositionAtomic(grid.WorldToCell(transform.position));
-            initalPosition = gridPosition;
-        };
+        GameManager.ChangeTilemapEvent += ChangeTilemap;
     }
 
     void Update()
     {
         transform.position = Vector3.Lerp(transform.position - worldOffset, targetWorldPosition, lerpSpeed * Time.deltaTime) + worldOffset;
+    }
+
+    void OnDestroy()
+    {
+        GameManager.ChangeTilemapEvent -= ChangeTilemap;
+    }
+
+    void ChangeTilemap(Tilemap newTilemap)
+    {
+        grid = newTilemap.layoutGrid;
+        SetPositionAtomic(grid.WorldToCell(transform.position));
+        initalPosition = gridPosition;
     }
 
     public void Move(Vector3Int direction)

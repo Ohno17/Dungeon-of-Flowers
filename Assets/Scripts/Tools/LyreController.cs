@@ -28,6 +28,7 @@ public class LyreController : MonoBehaviour, ITool
     };
     [SerializeField] private InputAction toolDirectionAction;
     [SerializeField] private InputAction toolActivateAction;
+    [SerializeField] private GameObject openDoorEffect;
     private Vector3Int currentDirection;
     private List<int> lastPlayed = new();
 
@@ -123,7 +124,12 @@ public class LyreController : MonoBehaviour, ITool
                     0
                 );
                 Tile tile = (Tile)GameManager.currentTilemap.GetTile(pos);
-                if (tile == tilesData.notesType) GameManager.currentTilemap.SetTile(pos, tilesData.blankType);
+                if (tile == tilesData.notesType)
+                {
+                    GameManager.currentTilemap.SetTile(pos, tilesData.blankType);
+                    SaveManager.SetOverrideTile(pos, tilesData.blankType);
+                    Instantiate(openDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
+                }
             }
         }
     }

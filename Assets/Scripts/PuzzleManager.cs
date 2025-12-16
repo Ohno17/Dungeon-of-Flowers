@@ -4,8 +4,6 @@ using UnityEngine.Tilemaps;
 public class PuzzleManager : MonoBehaviour
 {
     public TilesScriptableObject tilesData;
-    public static int flowers = 0;
-    public static int maxFlowers;
 
     [SerializeField] private ColorPair[] colorPairs;
     [System.Serializable] public class ColorPair
@@ -30,14 +28,17 @@ public class PuzzleManager : MonoBehaviour
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
 
+        // TODO: Not removed on destroy --> memory leak if (unlikely) managers destroyed!!
         GameManager.ChangeTilemapEvent += (newTilemap) =>
         {
             GameManager.currentTilemap.CompressBounds();
+            int counter = 0;
             foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
             {
                 Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
-                if (tile == tilesData.chestType) maxFlowers++;
+                if (tile == tilesData.chestType) counter++;
             }
+            SaveManager.SetMaxFlowers(counter);
         };
     }
 
@@ -81,13 +82,15 @@ public class PuzzleManager : MonoBehaviour
     {
         Instantiate(chestCollectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.blankType);
-        flowers += 1;
+        SaveManager.SetOverrideTile(tilePosition, tilesData.blankType);
+        SaveManager.AddFlowers(1);
     }
 
     void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
     {
         Instantiate(chestCollectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
+        SaveManager.SetOverrideTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;
     }
 
