@@ -12073,7 +12073,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Obtained the <color="purple">Speed Boots</color>!
-  offset: {x: -2.16, y: 1.96, z: 0}
+  offset: {x: -2.16, y: -1.96, z: 0}
   gridPosition: {x: 33, y: -32, z: 0}
   alreadyRead: 0
   disableAfterRead: 1
