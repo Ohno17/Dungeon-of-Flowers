@@ -18,7 +18,8 @@ public class PuzzleManager : MonoBehaviour
     }
     [SerializeField] private GameObject openDoorEffect;
     [SerializeField] private GameObject resetDoorEffect;
-    [SerializeField] private GameObject chestCollectEffect;
+    [SerializeField] private GameObject flowerEffect;
+    [SerializeField] private GameObject collectEffect;
 
     void Awake()
     {
@@ -26,19 +27,7 @@ public class PuzzleManager : MonoBehaviour
         BoxController.AfterMoveEvent += AfterBoxMove;
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
-
-        // TODO: Not removed on destroy --> memory leak if (unlikely) managers destroyed!!
-        GameManager.ChangeTilemapEvent += (newTilemap) =>
-        {
-            GameManager.currentTilemap.CompressBounds();
-            int counter = 0;
-            foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
-            {
-                Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
-                if (tile == tilesData.chestType) counter++;
-            }
-            SaveManager.SetMaxFlowers(counter);
-        };
+        GameManager.ChangeTilemapEvent += ChangeTilemap;
     }
 
     void OnDestroy()
@@ -47,6 +36,7 @@ public class PuzzleManager : MonoBehaviour
         BoxController.AfterMoveEvent -= AfterBoxMove;
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
+        GameManager.ChangeTilemapEvent -= ChangeTilemap;
     }
 
     void AfterMove(object sender, Vector3Int newPosition)
@@ -77,9 +67,28 @@ public class PuzzleManager : MonoBehaviour
         }
     }
 
+    void ChangeTilemap(Tilemap newTilemap)
+    {
+        GameManager.currentTilemap.CompressBounds();
+        int counter = 0;
+        foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
+        {
+            Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
+            if (tile == tilesData.chestType) counter++;
+        }
+        SaveManager.SetMaxFlowers(counter);
+
+        foreach (ColorPair pair in colorPairs)
+        {
+            pair.activated = false;
+        }
+    }
+
     void ActivateChest(Vector3Int tilePosition)
     {
-        Instantiate(chestCollectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        Vector3 effectPos = GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3;
+        Instantiate(flowerEffect, effectPos, Quaternion.identity);
+        Instantiate(collectEffect, effectPos, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.blankType);
         SaveManager.SetOverrideTile(tilePosition, tilesData.blankType);
         SaveManager.AddFlowers(1);
@@ -87,7 +96,7 @@ public class PuzzleManager : MonoBehaviour
 
     void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
     {
-        Instantiate(chestCollectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        Instantiate(collectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
         SaveManager.SetOverrideTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;

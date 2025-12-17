@@ -1274,7 +1274,7 @@ GameObject:
   - component: {fileID: 860019966}
   - component: {fileID: 860019965}
   m_Layer: 5
-  m_Name: Transition Canvas
+  m_Name: UI Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1450,7 +1450,7 @@ Transform:
   m_GameObject: {fileID: 923464426}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.5, y: -0.5, z: -0.5}
+  m_LocalPosition: {x: 0.5, y: 0.5, z: -0.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1837,7 +1837,8 @@ MonoBehaviour:
     currentPosition: {x: 0, y: 0, z: 0}
   openDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
   resetDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
-  chestCollectEffect: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
+  flowerEffect: {fileID: 434630968217845115, guid: 52c4b5bace5f762468de672f54a6c0f8, type: 3}
+  collectEffect: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
 --- !u!114 &1321623985
 MonoBehaviour:
   m_ObjectHideFlags: 0
