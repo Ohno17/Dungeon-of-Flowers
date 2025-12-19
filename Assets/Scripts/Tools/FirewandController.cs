@@ -6,7 +6,7 @@ using UnityEngine.Tilemaps;
 
 public class FirewandController : MonoBehaviour, ITool
 {
-    public static bool available = false;
+    public static bool available = ToolManager.allUnlocked;
     public bool Available => available;
 
     [SerializeField] private LineRenderer lineRenderer;

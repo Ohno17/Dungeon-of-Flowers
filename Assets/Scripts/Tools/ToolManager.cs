@@ -4,13 +4,14 @@ using UnityEngine.InputSystem;
 
 public class ToolManager : MonoBehaviour
 {
-    public static GameObject equipped;
-    [HideInInspector] public static ITool toolComponent;
-
+    public static bool allUnlocked = false;
+    public static bool emptyHands = true;
     [SerializeField] private List<GameObject> tools;
     [SerializeField] private InputAction toolZeroAction;
     [SerializeField] private InputAction toolOneAction;
     [SerializeField] private InputAction toolTwoAction;
+    private GameObject equipped;
+    private ITool toolComponent;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,6 +19,7 @@ public class ToolManager : MonoBehaviour
         toolZeroAction.Enable();
         toolOneAction.Enable();
         toolTwoAction.Enable();
+        if (allUnlocked) Debug.LogError("allUnlocked was set to true!");
     }
 
     // Update is called once per frame
@@ -36,6 +38,7 @@ public class ToolManager : MonoBehaviour
             equipped.SetActive(false);
             equipped = null;
             toolComponent = null;
+            emptyHands = true;
             return;
         }
 
@@ -61,7 +64,11 @@ public class ToolManager : MonoBehaviour
                 equipped = null;
                 toolComponent = null;
             }
-            else equipped.SetActive(true);
+            else
+            {
+                emptyHands = false;
+                equipped.SetActive(true);
+            }
         }
     }
 }

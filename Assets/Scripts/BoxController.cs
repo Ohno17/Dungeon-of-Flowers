@@ -89,7 +89,11 @@ public class BoxController : PushableController
     void TryMeltIce(Vector3Int direction)
     {
         Tile tile = (Tile)GameManager.currentTilemap.GetTile(mover.gridPosition + direction);
-        if (tile == meltableTile) GameManager.currentTilemap.SetTile(mover.gridPosition + direction, meltedType);
+        if (tile == meltableTile)
+        {
+            GameManager.currentTilemap.SetTile(mover.gridPosition + direction, meltedType);
+            SaveManager.SetOverrideTile(mover.gridPosition + direction, meltedType);
+        }
     }
 
     public void SetBurning(bool burning)

@@ -1733,9 +1733,9 @@ GameObject:
   - component: {fileID: 1321623986}
   - component: {fileID: 1321623987}
   - component: {fileID: 1321623988}
-  - component: {fileID: 1321623989}
+  - component: {fileID: 1321623990}
   m_Layer: 0
-  m_Name: Game Managers
+  m_Name: Level Managers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2001,7 +2001,7 @@ MonoBehaviour:
   bossMusic: {fileID: 8300000, guid: 109cefe66d291564682c27822209643e, type: 3}
   volumeLerpSpeed: 0.9
   silenceDelay: 1
---- !u!114 &1321623989
+--- !u!114 &1321623990
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2010,11 +2010,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 1321623981}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f8fbccd61eb137849b15ae44074322c0, type: 3}
+  m_Script: {fileID: 11500000, guid: f2a0a7d4047b8344b9a175b75b0893db, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  dotsType: {fileID: 11400000, guid: a836052344b320b45bf47a9943c1c55d, type: 2}
-  flowerType: {fileID: 11400000, guid: a10a6c604a15e564d80120db03624cfe, type: 2}
+  bossController: {fileID: 2058131867}
+  toggleBossType: {fileID: 11400000, guid: 8a1b88e2f5075214c9de35ad65c703d3, type: 2}
 --- !u!1 &1393256688
 GameObject:
   m_ObjectHideFlags: 0
@@ -2527,52 +2527,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   transitionLerpSpeed: 15
   image: {fileID: 1950176791}
---- !u!1 &1994731255
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1994731257}
-  - component: {fileID: 1994731258}
-  m_Layer: 0
-  m_Name: Level Managers
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
---- !u!4 &1994731257
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1994731255}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 50.30853, y: -57.40168, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1994731258
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1994731255}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f2a0a7d4047b8344b9a175b75b0893db, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  bossController: {fileID: 2058131867}
-  toggleBossType: {fileID: 11400000, guid: 8a1b88e2f5075214c9de35ad65c703d3, type: 2}
 --- !u!1 &2058131866
 GameObject:
   m_ObjectHideFlags: 0
@@ -2705,7 +2659,6 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 1321623983}
-  - {fileID: 1994731257}
   - {fileID: 519420032}
   - {fileID: 923464428}
   - {fileID: 113852461}

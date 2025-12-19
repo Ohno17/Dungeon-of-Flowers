@@ -45,9 +45,9 @@ public class PlayerController : MonoBehaviour
         else if (Mathf.Abs(v) > 0.2f)
             inputVector = new Vector3Int(0, Sign(v), 0) * moveDistance;
         
-        bool canMove = ToolManager.equipped == null || SpeedbootsController.isActive || !toolActivateAction.IsPressed();
+        bool canMove = ToolManager.emptyHands || SpeedbootsController.isActive || !toolActivateAction.IsPressed();
 
-        if (!SpeedbootsController.isActive && toolActivateAction.IsPressed() && ToolManager.equipped != null) 
+        if (!SpeedbootsController.isActive && toolActivateAction.IsPressed() && !ToolManager.emptyHands) 
             StopHold();
 
         if (canMove && inputVector != Vector3Int.zero)

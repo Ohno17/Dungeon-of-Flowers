@@ -9,7 +9,7 @@ public class LyreController : MonoBehaviour, ITool
     public TilesScriptableObject tilesData;
     public VoiceScriptableObject voiceData;
 
-    public static bool available = false;
+    public static bool available = ToolManager.allUnlocked;
     public bool Available => available;
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;

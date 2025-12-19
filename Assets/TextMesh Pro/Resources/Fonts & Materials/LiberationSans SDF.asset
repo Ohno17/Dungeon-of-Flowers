@@ -12,7 +12,8 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - RATIOS_OFF
   m_LightmapFlags: 1
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -30,28 +31,28 @@ Material:
     m_Ints: []
     m_Floats:
     - _ColorMask: 15
-    - _CullMode: 0
-    - _FaceDilate: 0.25
+    - _CullMode: 2
+    - _FaceDilate: 0.15
     - _GradientScale: 10
-    - _MaskSoftnessX: 0
-    - _MaskSoftnessY: 0
+    - _MaskSoftnessX: 7.7
+    - _MaskSoftnessY: 7.1
     - _OutlineSoftness: 0
     - _OutlineWidth: 0.38
-    - _PerspectiveFilter: 0.875
-    - _ScaleRatioA: 0.9
+    - _PerspectiveFilter: 1
+    - _ScaleRatioA: 1
     - _ScaleRatioB: 1
-    - _ScaleRatioC: 0.50625
+    - _ScaleRatioC: 1
     - _ScaleX: 1
     - _ScaleY: 1
     - _ShaderFlags: 0
-    - _Sharpness: 0
+    - _Sharpness: 0.72
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
-    - _TextureHeight: 1024
-    - _TextureWidth: 1024
+    - _TextureHeight: 1503.6
+    - _TextureWidth: 1027.74
     - _UnderlayDilate: 0
     - _UnderlayOffsetX: -1
     - _UnderlayOffsetY: -1
