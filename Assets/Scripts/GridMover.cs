@@ -16,7 +16,7 @@ public class GridMover : MonoBehaviour
     {
         if (GameManager.currentTilemap != null)
         {
-            ChangeTilemap(GameManager.currentTilemap);
+            ChangeTilemap(GameManager.currentTilemap, 0);
         }
 
         GameManager.ChangeTilemapEvent += ChangeTilemap;
@@ -32,7 +32,7 @@ public class GridMover : MonoBehaviour
         GameManager.ChangeTilemapEvent -= ChangeTilemap;
     }
 
-    void ChangeTilemap(Tilemap newTilemap)
+    void ChangeTilemap(Tilemap newTilemap, int direction)
     {
         grid = newTilemap.layoutGrid;
         SetPositionAtomic(grid.WorldToCell(transform.position));

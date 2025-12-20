@@ -21,7 +21,7 @@ public class CameraController : MonoBehaviour
         mover.SetPositionAtomic(newRoomPosition * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT));
     }
 
-    void StartSetup(Tilemap tilemap)
+    void StartSetup(Tilemap tilemap, int direction)
     {
         mover.SetPositionAtomic(Vector3Int.zero);
         GameManager.ChangeTilemapEvent -= StartSetup;

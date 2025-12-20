@@ -21,7 +21,7 @@ public class BossController : MonoBehaviour
         GameManager.ChangeTilemapEvent += ChangeTilemap;
     }
 
-    private void ChangeTilemap(Tilemap newTilemap)
+    private void ChangeTilemap(Tilemap newTilemap, int direction)
     {
         BossManager.bossActive = false;
         gameObject.SetActive(false);

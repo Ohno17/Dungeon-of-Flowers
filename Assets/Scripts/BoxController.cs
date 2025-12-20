@@ -74,7 +74,7 @@ public class BoxController : PushableController
         fireParticleSystem.Stop();
     }
 
-    void ChangeTilemap(Tilemap newTilemap)
+    void ChangeTilemap(Tilemap newTilemap, int direction)
     {
         if (!gameObject.activeSelf) return;
         BoxManager.ReleaseBox(gameObject);

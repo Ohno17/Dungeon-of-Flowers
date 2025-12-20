@@ -82,9 +82,11 @@ public class PlayerController : MonoBehaviour
         mover.ResetPosition();
     }
 
-    void ChangeTilemap(Tilemap newTilemap)
+    void ChangeTilemap(Tilemap newTilemap, int direction)
     {
-        Vector3Int spawnPos = newTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position);
+        PlayerSpawnPosition spawnPositions = GameObject.FindWithTag(GameUtils.SPAWN_TAG).GetComponent<PlayerSpawnPosition>();
+        Vector3Int spawnPos = direction >= 0 ? spawnPositions.enterPosition : spawnPositions.returnPosition;
+        
         Teleport(spawnPos);
         mover.initalPosition = spawnPos;
     }

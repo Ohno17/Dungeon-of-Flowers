@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -9,7 +10,7 @@ public class GameManager : MonoBehaviour
     public static event ChangeRoomEventHandler ChangeRoomEvent;
     public delegate void PuzzleResetEventHandler(object sender);
     public static event PuzzleResetEventHandler PuzzleResetEvent;
-    public delegate void ChangeTilemapEventHandler(Tilemap newTilemap);
+    public delegate void ChangeTilemapEventHandler(Tilemap newTilemap, int direction);
     public static event ChangeTilemapEventHandler ChangeTilemapEvent;
 
     public static int floor = 0;
@@ -19,9 +20,11 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private InputAction gameResetAction;
     private Vector3Int lastRoomPosition;
+    private static GameManager instance;
 
     void Awake()
     {
+        instance = this;
         ChangeFloor(0);
     }
 
@@ -57,32 +60,41 @@ public class GameManager : MonoBehaviour
     public static void ChangeFloor(int newFloor)
     {
         TransitionController.SetTarget(TransitionController.COVER);
+        instance.StartCoroutine(WaitForTransitionToLoad(newFloor));
+    }
+
+    static IEnumerator WaitForTransitionToLoad(int newFloor)
+    {
+        while (!TransitionController.ReachedTarget())
+            yield return null;
 
         AsyncOperation unloadSceneOperation = null;
+        int dir = 0;
         if (floor != newFloor)
         {
             unloadSceneOperation = SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
+            dir = newFloor - floor;
             floor = newFloor;
         }
 
         if (unloadSceneOperation != null)
-            unloadSceneOperation.completed += (operation) => LoadFloor();
+            unloadSceneOperation.completed += (operation) => LoadFloor(dir);
         else
-            LoadFloor();
+            LoadFloor(dir);
     }
 
-    static void LoadFloor()
+    static void LoadFloor(int direction)
     {
         AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync("Floor" + (floor + 1), LoadSceneMode.Additive);
         loadSceneOperation.completed += (operation) =>
         {
             currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
             SaveManager.ApplyOverrideTiles(currentTilemap);
-            ChangeTilemapEvent?.Invoke(currentTilemap);
+            ChangeTilemapEvent?.Invoke(currentTilemap, direction);
 
             Vector3Int roomPosition = GameUtils.TileRoomPosition(currentTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position));
             ChangeRoomEvent?.Invoke(null, roomPosition);
-            
+
             TransitionController.SetTarget(TransitionController.CLEAR);
         };
     }

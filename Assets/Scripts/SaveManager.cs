@@ -97,6 +97,7 @@ public class SaveManager : MonoBehaviour
 
     public static void ApplyOverrideTiles(Tilemap tilemap)
     {
+        Debug.Log(currentSaveData.floorData.Count() > GameManager.floor);
         if (currentSaveData.floorData.Count() > GameManager.floor)
         {
             foreach (KeyValuePair<Vector3Int, Tile> overrideTile in currentSaveData.floorData[GameManager.floor].tileOverrides.ToPairs())
@@ -105,7 +106,7 @@ public class SaveManager : MonoBehaviour
             }
             if (CompletedFloor()) tilemap.SwapTile(dotsTypeStatic, flowerTypeStatic);
 
-            Debug.Log(JsonUtility.ToJson(currentSaveData));
+            Debug.LogWarning(JsonUtility.ToJson(currentSaveData));
         }
     }
 

@@ -67,7 +67,7 @@ public class PuzzleManager : MonoBehaviour
         }
     }
 
-    void ChangeTilemap(Tilemap newTilemap)
+    void ChangeTilemap(Tilemap newTilemap, int direction)
     {
         GameManager.currentTilemap.CompressBounds();
         int counter = 0;

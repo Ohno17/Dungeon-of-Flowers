@@ -27,4 +27,9 @@ public class TransitionController : MonoBehaviour
     {
         TransitionController.radiusTarget = radiusTarget;
     }
+
+    public static bool ReachedTarget()
+    {
+        return Mathf.Abs(radius - radiusTarget) < 0.001;
+    }
 }
