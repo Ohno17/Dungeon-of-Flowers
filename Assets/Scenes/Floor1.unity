@@ -36422,12 +36422,13 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 502394785}
+  - component: {fileID: 502394786}
   m_Layer: 0
-  m_Name: Player Spawn
+  m_Name: Player Spawns
   m_TagString: Respawn
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &502394785
 Transform:
@@ -36444,6 +36445,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &502394786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 502394784}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a2b0098fd38636479569c0e376aa1ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  enterPosition: {x: -4, y: -1, z: 0}
+  returnPosition: {x: 3, y: 0, z: 0}
+  grid: {fileID: 311644093}
+  color: {r: 1, g: 0.9215687, b: 0.8039216, a: 1}
 --- !u!1 &878740351
 GameObject:
   m_ObjectHideFlags: 0

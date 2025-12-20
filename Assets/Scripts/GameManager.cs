@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private InputAction gameResetAction;
     private Vector3Int lastRoomPosition;
+    private static float sessionTime;
     private static GameManager instance;
 
     void Awake()
@@ -40,6 +41,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (gameResetAction.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
+        sessionTime += Time.unscaledDeltaTime;
     }
 
     void OnDestroy()
@@ -54,6 +56,8 @@ public class GameManager : MonoBehaviour
         if (roomPosition != lastRoomPosition)
         {
             ChangeRoomEvent?.Invoke(this, roomPosition);
+            SaveManager.SaveData(sessionTime);
+            sessionTime = 0;
         }
     }
 
@@ -89,13 +93,15 @@ public class GameManager : MonoBehaviour
         loadSceneOperation.completed += (operation) =>
         {
             currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
-            SaveManager.ApplyOverrideTiles(currentTilemap);
+            SaveManager.currentSaveData.ApplyOverrideTiles(currentTilemap);
             ChangeTilemapEvent?.Invoke(currentTilemap, direction);
 
             Vector3Int roomPosition = GameUtils.TileRoomPosition(currentTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position));
             ChangeRoomEvent?.Invoke(null, roomPosition);
 
             TransitionController.SetTarget(TransitionController.CLEAR);
+            SaveManager.SaveData(sessionTime);
+            sessionTime = 0;
         };
     }
 

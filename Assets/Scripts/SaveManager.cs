@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class SaveManager : MonoBehaviour
 {
-    public static SaveData currentSaveData = new();
+    public static FileData currentSaveData = new();
     [Serializable] public class TileOverridesData
     {
         public List<Vector3Int> positions = new();
@@ -32,14 +34,76 @@ public class SaveManager : MonoBehaviour
         public int flowers = 0;
         public int maxFlowers = 0;
     }
-    [Serializable] public class SaveData
+    [Serializable] public class FileData
     {
         public List<FloorData> floorData = new();
         public bool firewandUnlocked = false;
         public bool speedbootsUnlocked = false;
         public bool lyreUnlocked = false;
-        public Vector3Int playerPosition;
-        public float playTime;
+        public int floor = 0;
+        public float playTime = 0;
+        public string name;
+
+        void EnsureFloorData()
+        {
+            if (floorData.Count() - 1 < GameManager.floor)
+                floorData.Add(new());
+        }
+
+        public void AddFlowers(int num)
+        {
+            EnsureFloorData();
+            floorData[GameManager.floor].flowers += num;
+        }
+
+        public void SetMaxFlowers(int num)
+        {
+            EnsureFloorData();
+            if (num >= floorData[GameManager.floor].maxFlowers)
+                floorData[GameManager.floor].maxFlowers = num;
+        }
+
+        public void SetOverrideTile(Vector3Int position, Tile tile)
+        {
+            EnsureFloorData();
+            floorData[GameManager.floor].tileOverrides.SetTileAtPosition(position, tile);
+        }
+
+        public void ApplyOverrideTiles(Tilemap tilemap)
+        {
+            if (floorData.Count() > GameManager.floor)
+            {
+                foreach (KeyValuePair<Vector3Int, Tile> overrideTile in floorData[GameManager.floor].tileOverrides.ToPairs())
+                {
+                    tilemap.SetTile(overrideTile.Key, overrideTile.Value);
+                }
+                if (CompletedFloor()) tilemap.SwapTile(dotsTypeStatic, flowerTypeStatic);
+            }
+        }
+
+        public string GetCurrentFlowersString()
+        {
+            return floorData[GameManager.floor].flowers.ToString() +
+                "/" +
+                floorData[GameManager.floor].maxFlowers.ToString();
+        }
+
+        public string GetOverallFlowersString()
+        {
+            int currentSum = 0;
+            int maxSum = 0;
+            foreach (FloorData floor in floorData)
+            {
+                currentSum += floor.flowers;
+                maxSum += floor.maxFlowers;
+            }
+            return currentSum.ToString() + "/" + maxSum.ToString();
+        }
+
+        public bool CompletedFloor()
+        {
+            return floorData[GameManager.floor].flowers == floorData[GameManager.floor].maxFlowers;
+        }
     }
 
     [SerializeField] private Tile dotsType;
@@ -49,7 +113,7 @@ public class SaveManager : MonoBehaviour
     [SerializeField] private List<string> names;
     private static Tile dotsTypeStatic;
     private static Tile flowerTypeStatic;
-    private static Dictionary<Tile, string> tileSerializedNamesStatic = new();
+    private static readonly Dictionary<Tile, string> tileSerializedNamesStatic = new();
     private static Dictionary<string, Tile> reverseTileSerializedNames;
 
     void Awake()
@@ -70,67 +134,28 @@ public class SaveManager : MonoBehaviour
         
     }
 
-    static void EnsureFloorData()
+    public static void CreateData(string name)
     {
-        if (currentSaveData.floorData.Count() - 1 < GameManager.floor)
-            currentSaveData.floorData.Add(new());
+        currentSaveData.name = name;
+        string filePath = Path.Combine(Application.persistentDataPath, name + ".json");
+        File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
     }
 
-    public static void AddFlowers(int num)
+    public static void SaveData(float sessionTime)
     {
-        EnsureFloorData();
-        currentSaveData.floorData[GameManager.floor].flowers += num;
+        currentSaveData.floor = GameManager.floor;
+        currentSaveData.firewandUnlocked = FirewandController.available;
+        currentSaveData.speedbootsUnlocked = SpeedbootsController.available;
+        currentSaveData.lyreUnlocked = LyreController.available;
+        currentSaveData.playTime += sessionTime;
+
+        string filePath = Path.Combine(Application.persistentDataPath, currentSaveData.name + ".json");
+        File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
     }
 
-    public static void SetMaxFlowers(int num)
+    public static void LoadData(string name)
     {
-        EnsureFloorData();
-        if (num >= currentSaveData.floorData[GameManager.floor].maxFlowers)
-            currentSaveData.floorData[GameManager.floor].maxFlowers = num;
-    }
-
-    public static void SetOverrideTile(Vector3Int position, Tile tile)
-    {
-        EnsureFloorData();
-        currentSaveData.floorData[GameManager.floor].tileOverrides.SetTileAtPosition(position, tile);
-    }
-
-    public static void ApplyOverrideTiles(Tilemap tilemap)
-    {
-        Debug.Log(currentSaveData.floorData.Count() > GameManager.floor);
-        if (currentSaveData.floorData.Count() > GameManager.floor)
-        {
-            foreach (KeyValuePair<Vector3Int, Tile> overrideTile in currentSaveData.floorData[GameManager.floor].tileOverrides.ToPairs())
-            {
-                tilemap.SetTile(overrideTile.Key, overrideTile.Value);
-            }
-            if (CompletedFloor()) tilemap.SwapTile(dotsTypeStatic, flowerTypeStatic);
-
-            Debug.LogWarning(JsonUtility.ToJson(currentSaveData));
-        }
-    }
-
-    public static string GetCurrentFlowersString()
-    {
-        return currentSaveData.floorData[GameManager.floor].flowers.ToString() +
-            "/" +
-            currentSaveData.floorData[GameManager.floor].maxFlowers.ToString();
-    }
-
-    public static string GetOverallFlowersString()
-    {
-        int currentSum = 0;
-        int maxSum = 0;
-        foreach (var floorData in currentSaveData.floorData)
-        {
-            currentSum += floorData.flowers;
-            maxSum += floorData.maxFlowers;
-        }
-        return currentSum.ToString() + "/" + maxSum.ToString();
-    }
-
-    public static bool CompletedFloor()
-    {
-        return currentSaveData.floorData[GameManager.floor].flowers == currentSaveData.floorData[GameManager.floor].maxFlowers;
+        string filePath = Path.Combine(Application.persistentDataPath, name + ".json");
+        currentSaveData = JsonUtility.FromJson<FileData>(File.ReadAllText(filePath));
     }
 }

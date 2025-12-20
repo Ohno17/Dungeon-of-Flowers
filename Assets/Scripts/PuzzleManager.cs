@@ -76,7 +76,7 @@ public class PuzzleManager : MonoBehaviour
             Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
             if (tile == tilesData.chestType) counter++;
         }
-        SaveManager.SetMaxFlowers(counter);
+        SaveManager.currentSaveData.SetMaxFlowers(counter);
 
         foreach (ColorPair pair in colorPairs)
         {
@@ -90,15 +90,15 @@ public class PuzzleManager : MonoBehaviour
         Instantiate(flowerEffect, effectPos, Quaternion.identity);
         Instantiate(collectEffect, effectPos, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.blankType);
-        SaveManager.SetOverrideTile(tilePosition, tilesData.blankType);
-        SaveManager.AddFlowers(1);
+        SaveManager.currentSaveData.SetOverrideTile(tilePosition, tilesData.blankType);
+        SaveManager.currentSaveData.AddFlowers(1);
     }
 
     void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
     {
         Instantiate(collectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
-        SaveManager.SetOverrideTile(tilePosition, tilesData.pedestalType);
+        SaveManager.currentSaveData.SetOverrideTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;
     }
 

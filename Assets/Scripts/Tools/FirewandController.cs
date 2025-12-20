@@ -69,7 +69,7 @@ public class FirewandController : MonoBehaviour, ITool
         {
             Instantiate(meltingParticleEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
             GameManager.currentTilemap.SetTile(tilePosition, meltedType);
-            SaveManager.SetOverrideTile(tilePosition, meltedType);
+            SaveManager.currentSaveData.SetOverrideTile(tilePosition, meltedType);
         }
 
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))

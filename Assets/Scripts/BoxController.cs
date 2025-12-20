@@ -92,7 +92,7 @@ public class BoxController : PushableController
         if (tile == meltableTile)
         {
             GameManager.currentTilemap.SetTile(mover.gridPosition + direction, meltedType);
-            SaveManager.SetOverrideTile(mover.gridPosition + direction, meltedType);
+            SaveManager.currentSaveData.SetOverrideTile(mover.gridPosition + direction, meltedType);
         }
     }
 
