@@ -10,7 +10,7 @@ public class TransitionController : MonoBehaviour
     [SerializeField] private Image image;
     private static Material transitionMaterial;
     private static float radiusTarget = CLEAR;
-    private static float radius = 0;
+    private static float radius = COVER;
     
     void Start()
     {

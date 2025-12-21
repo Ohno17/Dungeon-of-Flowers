@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using UnityEditor.Overlays;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class SaveManager : MonoBehaviour
 {
     public static FileData currentSaveData = new();
+    public static List<FileData> allSaveDatas = new();
     [Serializable] public class TileOverridesData
     {
         public List<Vector3Int> positions = new();
@@ -129,15 +129,15 @@ public class SaveManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    void Start()
+    public static string GetFilePath(string name)
     {
-        
+        return Path.Combine(Application.persistentDataPath, name + ".json");
     }
 
     public static void CreateData(string name)
     {
         currentSaveData.name = name;
-        string filePath = Path.Combine(Application.persistentDataPath, name + ".json");
+        string filePath = GetFilePath(name);
         File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
     }
 
@@ -148,14 +148,8 @@ public class SaveManager : MonoBehaviour
         currentSaveData.speedbootsUnlocked = SpeedbootsController.available;
         currentSaveData.lyreUnlocked = LyreController.available;
         currentSaveData.playTime += sessionTime;
-
-        string filePath = Path.Combine(Application.persistentDataPath, currentSaveData.name + ".json");
+        
+        string filePath = GetFilePath(currentSaveData.name);
         File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
-    }
-
-    public static void LoadData(string name)
-    {
-        string filePath = Path.Combine(Application.persistentDataPath, name + ".json");
-        currentSaveData = JsonUtility.FromJson<FileData>(File.ReadAllText(filePath));
     }
 }

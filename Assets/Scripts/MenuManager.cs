@@ -1,21 +1,80 @@
+using System.Collections;
+using System.IO;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class MenuManager : MonoBehaviour
 {
-    [SerializeField] private GameObject firstButton;
+    [SerializeField] private GameObject bgFirstFocus;
+    [SerializeField] private CanvasGroup bgGroup;
+    [SerializeField] private GameObject playFirstFocus;
+    [SerializeField] private CanvasGroup playGroup;
+    [SerializeField] private Transform content;
+    [SerializeField] private GameObject savePrefab;
     private AsyncOperation loadSceneOperation;
 
     void Start()
     {
-        EventSystem.current.SetSelectedGameObject(firstButton);
         loadSceneOperation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("MainScene");
         loadSceneOperation.allowSceneActivation = false;
+        StartCoroutine(LoadAllSaves());
+    }
+
+    IEnumerator LoadAllSaves()
+    {
+        string[] filePaths = Directory.GetFiles(Application.persistentDataPath);
+        foreach (string filePath in filePaths)
+        {
+            Task<string> task = File.ReadAllTextAsync(filePath);
+
+            while (!task.IsCompleted)
+                yield return null;
+            if (task.IsFaulted)
+                throw task.Exception;
+
+            SaveManager.FileData data = JsonUtility.FromJson<SaveManager.FileData>(task.Result);
+            GameObject saveEntry = Instantiate(savePrefab, content);
+            saveEntry.GetComponent<SaveEntryController>().SetData(this, data);
+        }
+    }
+
+    IEnumerator SetSelectedAfterFrame(GameObject obj)
+    {
+        yield return null;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(obj);
     }
     
-    public void StartGame()
+    public void OpenSaves()
     {
+        playGroup.alpha = 1;
+        playGroup.interactable = true;
+        playGroup.blocksRaycasts = true;
+        bgGroup.interactable = false;
+        bgGroup.blocksRaycasts = false;
+        StartCoroutine(SetSelectedAfterFrame(playFirstFocus));
+    }
+
+    public void CloseSaves()
+    {
+        playGroup.alpha = 0;
+        playGroup.interactable = false;
+        playGroup.blocksRaycasts = false;
+        bgGroup.interactable = true;
+        bgGroup.blocksRaycasts = true;
+        EventSystem.current.SetSelectedGameObject(bgFirstFocus);
+    }
+
+    public void PlayGame(SaveManager.FileData data)
+    {
+        SaveManager.currentSaveData = data;
         loadSceneOperation.allowSceneActivation = true;
+    }
+
+    public void DeleteFile(SaveManager.FileData data)
+    {
+        File.Delete(SaveManager.GetFilePath(data.name));
     }
 
     public void QuitGame()

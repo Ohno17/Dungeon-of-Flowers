@@ -8,7 +8,7 @@ public class DialogBubbleController : MonoBehaviour
     [SerializeField] private float scaleSpeed = 5f;
     [SerializeField] private float scaleMagnitudeThreshold = 0.001f;
     [SerializeField] private Image image;
-    [SerializeField] private TextMeshProUGUI text;
+    [SerializeField] private TMP_Text text;
     [SerializeField] private LineRenderer lineRenderer;
 
     private Vector3 targetPosition = Vector3.zero;

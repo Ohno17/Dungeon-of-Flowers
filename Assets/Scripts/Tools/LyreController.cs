@@ -127,7 +127,7 @@ public class LyreController : MonoBehaviour, ITool
                 if (tile == tilesData.notesType)
                 {
                     GameManager.currentTilemap.SetTile(pos, tilesData.blankType);
-                    SaveManager.SetOverrideTile(pos, tilesData.blankType);
+                    SaveManager.currentSaveData.SetOverrideTile(pos, tilesData.blankType);
                     Instantiate(openDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
                 }
             }

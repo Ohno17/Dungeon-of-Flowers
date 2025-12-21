@@ -26,7 +26,8 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         instance = this;
-        ChangeFloor(0);
+        floor = SaveManager.currentSaveData.floor;
+        ChangeFloor(floor);
     }
 
     // Start is called before the first frame update
