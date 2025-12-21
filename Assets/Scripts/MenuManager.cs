@@ -34,9 +34,14 @@ public class MenuManager : MonoBehaviour
                 throw task.Exception;
 
             SaveManager.FileData data = JsonUtility.FromJson<SaveManager.FileData>(task.Result);
-            GameObject saveEntry = Instantiate(savePrefab, content);
-            saveEntry.GetComponent<SaveEntryController>().SetData(this, data);
+            CreateSaveEntry(data);
         }
+    }
+
+    public void CreateSaveEntry(SaveManager.FileData data)
+    {
+        GameObject saveEntry = Instantiate(savePrefab, content);
+        saveEntry.GetComponent<SaveEntryController>().SetData(this, data);
     }
 
     IEnumerator SetSelectedAfterFrame(GameObject obj)
@@ -70,6 +75,13 @@ public class MenuManager : MonoBehaviour
     {
         SaveManager.currentSaveData = data;
         loadSceneOperation.allowSceneActivation = true;
+    }
+
+    public void RenameFile(string oldName, SaveManager.FileData data)
+    {
+        string newPath = SaveManager.GetFilePath(data.name);
+        File.Move(SaveManager.GetFilePath(oldName), newPath);
+        File.WriteAllText(newPath, JsonUtility.ToJson(data));
     }
 
     public void DeleteFile(SaveManager.FileData data)

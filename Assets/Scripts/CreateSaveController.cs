@@ -3,13 +3,14 @@ using UnityEngine;
 
 public class CreateSaveController : MonoBehaviour
 {
+    [SerializeField] private MenuManager manager;
     [SerializeField] private TMP_InputField inputField;
     [SerializeField] private TMP_Text errorText;
     public void CreateFile()
     {
         if (inputField.text.Length < 1)
         {
-            errorText.text = "No name entered!";
+            errorText.text = "Nothing entered!";
             return;
         }
         if (inputField.text.Length > 20)
@@ -17,8 +18,14 @@ public class CreateSaveController : MonoBehaviour
             errorText.text = "Max length is 20 characters!";
             return;
         }
+        if (SaveManager.DoesFileExist(inputField.text))
+        {
+            errorText.text = "Files cannot have the same name!";
+            return;
+        }
 
         errorText.text = "";
-        SaveManager.CreateData(inputField.text);
+        manager.CreateSaveEntry(SaveManager.CreateData(inputField.text));
+        inputField.text = "";
     }
 }

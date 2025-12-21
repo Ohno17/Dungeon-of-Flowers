@@ -129,16 +129,22 @@ public class SaveManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    public static bool DoesFileExist(string name)
+    {
+        return File.Exists(GetFilePath(name));
+    }
+
     public static string GetFilePath(string name)
     {
         return Path.Combine(Application.persistentDataPath, name + ".json");
     }
 
-    public static void CreateData(string name)
+    public static FileData CreateData(string name)
     {
         currentSaveData.name = name;
         string filePath = GetFilePath(name);
         File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
+        return currentSaveData;
     }
 
     public static void SaveData(float sessionTime)

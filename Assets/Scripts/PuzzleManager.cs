@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -94,12 +95,13 @@ public class PuzzleManager : MonoBehaviour
         SaveManager.currentSaveData.AddFlowers(1);
     }
 
-    void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
+    void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag, ref bool saveActivatedFlag)
     {
         Instantiate(collectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
         SaveManager.currentSaveData.SetOverrideTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;
+        saveActivatedFlag = true;
     }
 
     void ActivateButton(Vector3Int tilePosition, Tile doorType, ref bool activatedFlag, ref Vector3Int doorPosition)
@@ -146,11 +148,11 @@ public class PuzzleManager : MonoBehaviour
             ActivateChest(tilePosition);
 
         if (tile == tilesData.wandPedestalType)
-            ActivatePedestal(tilePosition, ref FirewandController.available);
+            ActivatePedestal(tilePosition, ref FirewandController.available, ref SaveManager.currentSaveData.firewandUnlocked);
         if (tile == tilesData.bootsPedestalType)
-            ActivatePedestal(tilePosition, ref SpeedbootsController.available);
+            ActivatePedestal(tilePosition, ref SpeedbootsController.available, ref SaveManager.currentSaveData.speedbootsUnlocked);
         if (tile == tilesData.lyrePedestalType)
-            ActivatePedestal(tilePosition, ref LyreController.available);
+            ActivatePedestal(tilePosition, ref LyreController.available, ref SaveManager.currentSaveData.lyreUnlocked);
 
         foreach (ColorPair pair in colorPairs)
         {
