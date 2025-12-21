@@ -88,6 +88,16 @@ public class SaveManager : MonoBehaviour
                 floorData[GameManager.floor].maxFlowers.ToString();
         }
 
+        public int GetOverallFlowers()
+        {
+            int currentSum = 0;
+            foreach (FloorData floor in floorData)
+            {
+                currentSum += floor.flowers;
+            }
+            return currentSum;
+        }
+
         public string GetOverallFlowersString()
         {
             int currentSum = 0;

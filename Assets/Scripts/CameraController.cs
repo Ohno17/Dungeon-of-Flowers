@@ -1,14 +1,13 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class CameraController : MonoBehaviour
 {
     [SerializeField] private GridMover mover;
+    [SerializeField] private GridMover target;
 
-    void Awake()
+    void Start()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
-        GameManager.ChangeTilemapEvent += StartSetup;
     }
 
     void OnDestroy()
@@ -18,12 +17,7 @@ public class CameraController : MonoBehaviour
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
-        mover.SetPositionAtomic(newRoomPosition * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT));
-    }
-
-    void StartSetup(Tilemap tilemap, int direction)
-    {
-        mover.SetPositionAtomic(Vector3Int.zero);
-        GameManager.ChangeTilemapEvent -= StartSetup;
+        Vector3Int roomPosition = GameUtils.TileRoomPosition(target.gridPosition);
+        mover.SetPositionAtomic(roomPosition * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT));
     }
 }

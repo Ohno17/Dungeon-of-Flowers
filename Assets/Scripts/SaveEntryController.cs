@@ -19,7 +19,7 @@ public class SaveEntryController : MonoBehaviour
 
         TimeSpan span = TimeSpan.FromSeconds(data.playTime);
         nameInput.text = data.name;
-        playTimeText.text = string.Format("{0:00}:{1:00}:{2:00}", (int)span.TotalHours, span.Minutes, span.Seconds);
+        playTimeText.text = string.Format("{0:00}:{1:00}:{2:00}, {3} flowers", (int)span.TotalHours, span.Minutes, span.Seconds, data.GetOverallFlowers());
     }
 
     public void PlayGame()
@@ -29,6 +29,7 @@ public class SaveEntryController : MonoBehaviour
 
     public void RenameFileEnd()
     {
+        if (nameInput.text == data.name) return;
         if (nameInput.text.Length < 1)
         {
             nameInputErrorText.text = "Nothing entered!";
@@ -38,7 +39,7 @@ public class SaveEntryController : MonoBehaviour
         {
             nameInputErrorText.text = "Max length is 20 characters!";
             return;
-        }        
+        }
         if (SaveManager.DoesFileExist(nameInput.text))
         {
             nameInputErrorText.text = "Files cannot have the same name!";

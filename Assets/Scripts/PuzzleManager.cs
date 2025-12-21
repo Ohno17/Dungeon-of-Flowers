@@ -31,6 +31,13 @@ public class PuzzleManager : MonoBehaviour
         GameManager.ChangeTilemapEvent += ChangeTilemap;
     }
 
+    void Start()
+    {
+        FirewandController.available = SaveManager.currentSaveData.firewandUnlocked;
+        SpeedbootsController.available = SaveManager.currentSaveData.speedbootsUnlocked;
+        LyreController.available = SaveManager.currentSaveData.lyreUnlocked;
+    }
+
     void OnDestroy()
     {
         PlayerController.AfterMoveEvent -= AfterMove;
@@ -95,13 +102,13 @@ public class PuzzleManager : MonoBehaviour
         SaveManager.currentSaveData.AddFlowers(1);
     }
 
-    void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag, ref bool saveActivatedFlag)
+    void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
     {
         Instantiate(collectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
         SaveManager.currentSaveData.SetOverrideTile(tilePosition, tilesData.pedestalType);
         activatedFlag = true;
-        saveActivatedFlag = true;
+        GameManager.SaveGame();
     }
 
     void ActivateButton(Vector3Int tilePosition, Tile doorType, ref bool activatedFlag, ref Vector3Int doorPosition)
@@ -148,11 +155,11 @@ public class PuzzleManager : MonoBehaviour
             ActivateChest(tilePosition);
 
         if (tile == tilesData.wandPedestalType)
-            ActivatePedestal(tilePosition, ref FirewandController.available, ref SaveManager.currentSaveData.firewandUnlocked);
+            ActivatePedestal(tilePosition, ref FirewandController.available);
         if (tile == tilesData.bootsPedestalType)
-            ActivatePedestal(tilePosition, ref SpeedbootsController.available, ref SaveManager.currentSaveData.speedbootsUnlocked);
+            ActivatePedestal(tilePosition, ref SpeedbootsController.available);
         if (tile == tilesData.lyrePedestalType)
-            ActivatePedestal(tilePosition, ref LyreController.available, ref SaveManager.currentSaveData.lyreUnlocked);
+            ActivatePedestal(tilePosition, ref LyreController.available);
 
         foreach (ColorPair pair in colorPairs)
         {

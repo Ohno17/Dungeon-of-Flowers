@@ -42,12 +42,19 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (gameResetAction.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
+        
         sessionTime += Time.unscaledDeltaTime;
+        if (sessionTime > 30) SaveGame();
     }
 
     void OnDestroy()
     {
         PlayerController.AfterMoveEvent -= AfterMove;
+    }
+
+    void OnApplicationQuit()
+    {
+        SaveGame();
     }
 
     void AfterMove(object sender, Vector3Int newPosition)
@@ -57,8 +64,6 @@ public class GameManager : MonoBehaviour
         if (roomPosition != lastRoomPosition)
         {
             ChangeRoomEvent?.Invoke(this, roomPosition);
-            SaveManager.SaveData(sessionTime);
-            sessionTime = 0;
         }
     }
 
@@ -101,13 +106,18 @@ public class GameManager : MonoBehaviour
             ChangeRoomEvent?.Invoke(null, roomPosition);
 
             TransitionController.SetTarget(TransitionController.CLEAR);
-            SaveManager.SaveData(sessionTime);
-            sessionTime = 0;
+            SaveGame();
         };
     }
 
     public static void ChangeFloorBy(int dir)
     {
         ChangeFloor(floor + dir);
+    }
+
+    public static void SaveGame()
+    {
+        SaveManager.SaveData(sessionTime);
+        sessionTime = 0;
     }
 }
