@@ -1,37 +1,35 @@
-using System;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class FirewandController : MonoBehaviour, ITool
 {
     public static bool available = ToolManager.allUnlocked;
     public bool Available => available;
+    public static bool isActive = false;
 
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private float lineRendererFadeCoefficient = 2f;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     [SerializeField] private GameObject meltingParticleEffect;
-    [SerializeField] private InputAction toolDirectionAction;
-    [SerializeField] private InputAction toolActivateAction;
+    private InputSystem_Actions inputActions;
     private float lastUsedTime = 0;
     private bool held = false;
 
     void Start()
     {
-        toolDirectionAction.Enable();
-        toolActivateAction.Enable();
+        inputActions = new InputSystem_Actions();
+        inputActions.Enable();
     }
     
     void Update()
     {
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
 
-        if (toolActivateAction.IsPressed())
+        isActive = inputActions.Player.ToolActivate.IsPressed();
+        if (isActive)
         {
-            Vector3Int controlDirection = Vector3Int.FloorToInt(toolDirectionAction.ReadValue<Vector2>());
+            Vector3Int controlDirection = Vector3Int.FloorToInt(inputActions.Player.ToolDirection.ReadValue<Vector2>());
             
             if (controlDirection.magnitude > 0.1f)
             {

@@ -42,7 +42,7 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (gameResetAction.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
-        
+
         sessionTime += Time.unscaledDeltaTime;
         if (sessionTime > 30) SaveGame();
     }
@@ -87,13 +87,15 @@ public class GameManager : MonoBehaviour
             floor = newFloor;
         }
 
+        AsyncOperation loadSceneOperation = LoadFloor(dir);
         if (unloadSceneOperation != null)
-            unloadSceneOperation.completed += (operation) => LoadFloor(dir);
-        else
-            LoadFloor(dir);
+        {
+            loadSceneOperation.allowSceneActivation = false;
+            unloadSceneOperation.completed += (operation) => loadSceneOperation.allowSceneActivation = true;
+        }
     }
 
-    static void LoadFloor(int direction)
+    static AsyncOperation LoadFloor(int direction)
     {
         AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync("Floor" + (floor + 1), LoadSceneMode.Additive);
         loadSceneOperation.completed += (operation) =>
@@ -108,6 +110,7 @@ public class GameManager : MonoBehaviour
             TransitionController.SetTarget(TransitionController.CLEAR);
             SaveGame();
         };
+        return loadSceneOperation;
     }
 
     public static void ChangeFloorBy(int dir)

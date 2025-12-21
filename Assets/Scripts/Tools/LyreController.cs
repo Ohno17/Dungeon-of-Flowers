@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class LyreController : MonoBehaviour, ITool
@@ -26,9 +25,8 @@ public class LyreController : MonoBehaviour, ITool
         { Vector3Int.up, 6 },
         { Vector3Int.right + Vector3Int.up, 7 }
     };
-    [SerializeField] private InputAction toolDirectionAction;
-    [SerializeField] private InputAction toolActivateAction;
     [SerializeField] private GameObject openDoorEffect;
+    private InputSystem_Actions inputActions;
     private Vector3Int currentDirection;
     private List<int> lastPlayed = new();
 
@@ -36,20 +34,21 @@ public class LyreController : MonoBehaviour, ITool
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
-        toolDirectionAction.Enable();
-        toolActivateAction.Enable();
+        
+        inputActions = new InputSystem_Actions();
+        inputActions.Enable();
     }
 
     void Update()
     {
-        Vector2 controlDirection = toolDirectionAction.ReadValue<Vector2>();
+        Vector2 controlDirection = inputActions.Player.ToolDirection.ReadValue<Vector2>();
         if (Mathf.Abs(controlDirection.x) < 0.5f) controlDirection.x = 0;
         if (Mathf.Abs(controlDirection.y) < 0.5f) controlDirection.y = 0;
         currentDirection = new Vector3Int(Sign(controlDirection.x), Sign(controlDirection.y), 0);
 
         directional.SetDirection(currentDirection);
 
-        if (toolActivateAction.WasPressedThisFrame())
+        if (inputActions.Player.ToolActivate.WasPressedThisFrame())
         {
             Use(currentDirection);
         }

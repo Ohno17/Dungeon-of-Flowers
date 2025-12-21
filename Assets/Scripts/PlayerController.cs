@@ -1,6 +1,4 @@
-using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour
@@ -13,8 +11,7 @@ public class PlayerController : MonoBehaviour
     public float repeatRate = 0.13f;
     public GridMover mover;
 
-    [SerializeField] private InputAction playerMoveAction;
-    [SerializeField] private InputAction toolActivateAction;
+    private InputSystem_Actions inputActions;
     private float nextMoveTime = 0f;
     private bool isHolding = false;
     private Vector3Int currentMoveDirection = Vector3Int.zero; 
@@ -28,15 +25,15 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-        playerMoveAction.Enable();
-        toolActivateAction.Enable();
+        inputActions = new InputSystem_Actions();
+        inputActions.Enable();
     }
 
     void Update()
     {
         Vector3Int inputVector = Vector3Int.zero;
 
-        Vector2 controlDirection = playerMoveAction.ReadValue<Vector2>();
+        Vector2 controlDirection = inputActions.Player.Move.ReadValue<Vector2>();
         float h = controlDirection.x;
         float v = controlDirection.y;
 
@@ -45,9 +42,9 @@ public class PlayerController : MonoBehaviour
         else if (Mathf.Abs(v) > 0.2f)
             inputVector = new Vector3Int(0, Sign(v), 0) * moveDistance;
         
-        bool canMove = ToolManager.emptyHands || SpeedbootsController.isActive || !toolActivateAction.IsPressed();
+        bool canMove = ToolManager.emptyHands || SpeedbootsController.isActive || !FirewandController.isActive;
 
-        if (!SpeedbootsController.isActive && toolActivateAction.IsPressed() && !ToolManager.emptyHands) 
+        if (!SpeedbootsController.isActive && FirewandController.isActive && !ToolManager.emptyHands) 
             StopHold();
 
         if (canMove && inputVector != Vector3Int.zero)
@@ -86,7 +83,7 @@ public class PlayerController : MonoBehaviour
     {
         PlayerSpawnPosition spawnPositions = GameObject.FindWithTag(GameUtils.SPAWN_TAG).GetComponent<PlayerSpawnPosition>();
         Vector3Int spawnPos = direction >= 0 ? spawnPositions.enterPosition : spawnPositions.returnPosition;
-        
+
         Teleport(spawnPos);
         mover.initalPosition = spawnPos;
     }
