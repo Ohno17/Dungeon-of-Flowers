@@ -63,6 +63,7 @@ public class RoomParticlesController : MonoBehaviour
         system.Simulate(20, true, false);
         system.Play();
 
-        gameObject.transform.position = newPosition * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT, 1) + gameObject.transform.position.z * Vector3.forward;
+        Vector3Int newRoomPosition = GameUtils.TileRoomPosition(GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<GridMover>().gridPosition);
+        gameObject.transform.position = newRoomPosition * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT, 1) + gameObject.transform.position.z * Vector3.forward;
     }
 }

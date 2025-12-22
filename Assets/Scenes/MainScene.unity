@@ -424,47 +424,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpeedbootsController
   tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
-  toolActivateAction:
-    m_Name: Tool Activate
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 0417753a-6b1a-4781-adf9-1289adc37611
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 7881973c-2676-4290-8493-816cc0ed1197
-      m_Path: <Keyboard>/leftShift
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    - m_Name: 
-      m_Id: b7ffd123-20af-4f8f-b1b0-559c3c07272d
-      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button5
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 4123023d-9e35-4599-9a85-55a221885940
-      m_Path: <Gamepad>/leftShoulder
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 9e9f5447-fe53-45a2-aa38-f346e05f3a5e
-      m_Path: <Keyboard>/shift
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    m_Flags: 0
 --- !u!212 &122145672
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -1009,128 +968,6 @@ MonoBehaviour:
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
   source: {fileID: 923464431}
   directional: {fileID: 742028213}
-  toolDirectionAction:
-    m_Name: Tool Direction
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 179ba2c1-8dfa-44ea-8c68-f1b7f410809c
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: d3e34d6b-8d1b-4d30-9710-3f004fe59525
-      m_Path: <Joystick>/stick
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 0
-    - m_Name: 
-      m_Id: bb71652d-7de9-4de3-ba02-9413d3bc80cc
-      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/stick
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 0
-    - m_Name: 
-      m_Id: a44b3589-140e-4e41-bd08-98c29387399d
-      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/hat
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 0
-    - m_Name: 
-      m_Id: a9168886-74ad-4631-ace3-8868d233a586
-      m_Path: <Gamepad>/leftStick
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 0
-    - m_Name: Tool 2D Vector
-      m_Id: f4f976d4-1c42-4ea8-81eb-917ea404f4e9
-      m_Path: 2DVector
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 4
-    - m_Name: up
-      m_Id: 95f2d069-0b21-49b1-aec9-875d7d8d3563
-      m_Path: <Keyboard>/w
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 8
-    - m_Name: down
-      m_Id: 66c5d9ee-fc43-49b9-a1ad-0a592de40ca0
-      m_Path: <Keyboard>/s
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 8
-    - m_Name: left
-      m_Id: ee4b7a04-2107-4b6f-8b23-e1587ca1157e
-      m_Path: <Keyboard>/a
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 8
-    - m_Name: right
-      m_Id: f1dd3ff8-3b3a-4a5c-ad3c-c29bc9763eaf
-      m_Path: <Keyboard>/d
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Direction
-      m_Flags: 8
-    m_Flags: 0
-  toolActivateAction:
-    m_Name: Tool Activate
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: cc2f15c7-38bb-4bc7-9d8c-c1b15315cd3c
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 773eea22-c893-43af-9481-a3007fc01502
-      m_Path: <Keyboard>/leftShift
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 5a30bc72-7535-42ca-86c8-1fe57fd78be7
-      m_Path: <Keyboard>/shift
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    - m_Name: 
-      m_Id: fe1876a3-6522-4268-bb8c-f41c4dcc7ee0
-      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button5
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    - m_Name: 
-      m_Id: f0c5bd08-7de2-4730-a458-11b428e5e0ea
-      m_Path: <Gamepad>/leftShoulder
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Activate
-      m_Flags: 0
-    m_Flags: 0
   openDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
 --- !u!120 &742028212
 LineRenderer:
@@ -2011,7 +1848,7 @@ MonoBehaviour:
   lineRendererFadeCoefficient: 2
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
-  meltingParticleEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
+  meltingParticleEffect: {fileID: 5749822718584808050, guid: b5cef9e03e12ca6409a3ce93de192ab4, type: 3}
 --- !u!212 &1596632140
 SpriteRenderer:
   m_ObjectHideFlags: 0

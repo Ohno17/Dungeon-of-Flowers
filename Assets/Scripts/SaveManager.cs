@@ -121,6 +121,7 @@ public class SaveManager : MonoBehaviour
     [Header("Tile Serialization Pairs")]
     [SerializeField] private List<Tile> tiles;
     [SerializeField] private List<string> names;
+    private static bool completedSetup = false;
     private static Tile dotsTypeStatic;
     private static Tile flowerTypeStatic;
     private static readonly Dictionary<Tile, string> tileSerializedNamesStatic = new();
@@ -128,6 +129,8 @@ public class SaveManager : MonoBehaviour
 
     void Awake()
     {
+        if (completedSetup) Destroy(gameObject);
+
         dotsTypeStatic = dotsType;
         flowerTypeStatic = flowerType;
         for (int i = 0; i < tiles.Count(); i++)
@@ -136,7 +139,8 @@ public class SaveManager : MonoBehaviour
         }
         reverseTileSerializedNames = tileSerializedNamesStatic.ToDictionary((i) => i.Value, (i) => i.Key);
 
-        DontDestroyOnLoad(gameObject);
+        completedSetup = true;
+        Destroy(gameObject);
     }
 
     public static bool DoesFileExist(string name)

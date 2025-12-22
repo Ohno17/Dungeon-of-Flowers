@@ -31,9 +31,7 @@ public class BossController : MonoBehaviour
 
     void OnEnable()
     {
-        Profiler.BeginSample("swapping");
         GameManager.currentTilemap.SwapTile(tileToReplace, tileToReplaceWith);
-        Profiler.EndSample();
     }
 
     void Update()
