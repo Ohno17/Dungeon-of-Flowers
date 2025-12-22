@@ -19,6 +19,8 @@ public class MusicManager : MonoBehaviour
 
     void Start()
     {
+        bossMusic.LoadAudioData();
+        
         musicSource.clip = music;
         musicSource.loop = true;
         musicSource.Play();

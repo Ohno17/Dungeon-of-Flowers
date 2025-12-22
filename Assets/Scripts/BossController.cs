@@ -1,5 +1,7 @@
-using System;
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Profiling;
 using UnityEngine.Tilemaps;
 
 public class BossController : MonoBehaviour
@@ -29,7 +31,9 @@ public class BossController : MonoBehaviour
 
     void OnEnable()
     {
+        Profiler.BeginSample("swapping");
         GameManager.currentTilemap.SwapTile(tileToReplace, tileToReplaceWith);
+        Profiler.EndSample();
     }
 
     void Update()
