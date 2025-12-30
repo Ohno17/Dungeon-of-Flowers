@@ -59,11 +59,12 @@ public class GameManager : MonoBehaviour
     {
         PlayerController.AfterMoveEvent -= AfterMove;
         inputActions.Disable();
+        SaveGame();
     }
 
     void OnApplicationQuit()
     {
-        SaveGame();
+        if (sessionTime > 0) SaveGame();
     }
 
     void AfterMove(object sender, Vector3Int newPosition)
