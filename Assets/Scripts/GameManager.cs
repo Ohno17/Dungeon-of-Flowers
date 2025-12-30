@@ -42,6 +42,11 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (gameResetAction.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
+            SceneManager.LoadScene("MainMenu");
+        }
 
         sessionTime += Time.unscaledDeltaTime;
         if (sessionTime > 30) SaveGame();

@@ -8,6 +8,7 @@ public class CreateSaveController : MonoBehaviour
     [SerializeField] private TMP_Text errorText;
     public void CreateFile()
     {
+        inputField.text = inputField.text.Trim();
         if (inputField.text.Length < 1)
         {
             errorText.text = "Nothing entered!";

@@ -5,12 +5,13 @@ using UnityEngine.UI;
 
 public class SaveEntryController : MonoBehaviour
 {
+    [SerializeField] private CanvasGroup regularGroup;
+    [SerializeField] private CanvasGroup deleteGroup;
     [SerializeField] private TMP_InputField nameInput;
     [SerializeField] private TMP_Text nameInputErrorText;
     [SerializeField] private TMP_Text playTimeText;
     private MenuManager manager;
     private SaveManager.FileData data;
-    private string beforeEditName;
 
     public void SetData(MenuManager manager, SaveManager.FileData data)
     {
@@ -29,6 +30,8 @@ public class SaveEntryController : MonoBehaviour
 
     public void RenameFileEnd()
     {
+        nameInput.text = nameInput.text.Trim();
+
         if (nameInput.text == data.name) return;
         if (nameInput.text.Length < 1)
         {
@@ -50,6 +53,26 @@ public class SaveEntryController : MonoBehaviour
         string oldName = data.name;
         data.name = nameInput.text;
         manager.RenameFile(oldName, data);
+    }
+
+    public void OpenDeleteGroup()
+    {
+        regularGroup.alpha = 0;
+        regularGroup.blocksRaycasts = false;
+        regularGroup.interactable = false;
+        deleteGroup.alpha = 1;
+        deleteGroup.blocksRaycasts = true;
+        deleteGroup.interactable = true;
+    }
+
+    public void CloseDeleteGroup()
+    {
+        regularGroup.alpha = 1;
+        regularGroup.blocksRaycasts = true;
+        regularGroup.interactable = true;
+        deleteGroup.alpha = 0;
+        deleteGroup.blocksRaycasts = false;
+        deleteGroup.interactable = false;
     }
 
     public void DeleteFile()
