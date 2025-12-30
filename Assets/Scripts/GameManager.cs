@@ -36,6 +36,8 @@ public class GameManager : MonoBehaviour
     {
         PlayerController.AfterMoveEvent += AfterMove;
         roomPosition = Vector3Int.zero;
+
+        inputActions = new InputSystem_Actions();
         inputActions.Enable();
     }
 
