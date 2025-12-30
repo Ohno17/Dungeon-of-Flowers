@@ -42,7 +42,6 @@ public class MenuManager : MonoBehaviour
     {
         GameObject saveEntry = Instantiate(savePrefab, content);
         saveEntry.GetComponent<SaveEntryController>().SetData(this, data);
-        saveEntry.transform.SetAsFirstSibling();
     }
 
     IEnumerator SetSelectedAfterFrame(GameObject obj)
