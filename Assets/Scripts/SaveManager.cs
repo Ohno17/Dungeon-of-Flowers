@@ -129,7 +129,11 @@ public class SaveManager : MonoBehaviour
 
     void Awake()
     {
-        if (completedSetup) Destroy(gameObject);
+        if (completedSetup)
+        {
+            Destroy(gameObject);
+            return;
+        }
 
         dotsTypeStatic = dotsType;
         flowerTypeStatic = flowerType;

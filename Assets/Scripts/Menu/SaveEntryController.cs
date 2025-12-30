@@ -20,7 +20,13 @@ public class SaveEntryController : MonoBehaviour
 
         TimeSpan span = TimeSpan.FromSeconds(data.playTime);
         nameInput.text = data.name;
-        playTimeText.text = string.Format("{0:00}:{1:00}:{2:00}, {3} flowers", (int)span.TotalHours, span.Minutes, span.Seconds, data.GetOverallFlowers());
+        playTimeText.text = string.Format(
+            "{0:00}:{1:00}:{2:00}, {3} flowers",
+            (int)span.TotalHours,
+            span.Minutes,
+            span.Seconds,
+            data.GetOverallFlowers()
+        );
     }
 
     public void PlayGame()
