@@ -8,7 +8,7 @@ public class LyreController : MonoBehaviour, ITool
     public TilesScriptableObject tilesData;
     public VoiceScriptableObject voiceData;
 
-    public static bool available = ToolManager.allUnlocked;
+    public static bool available = false;
     public bool Available => available;
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
@@ -65,6 +65,11 @@ public class LyreController : MonoBehaviour, ITool
     {
         directional.Reset();
         PlayerController.moveDistance = 1;
+    }
+
+    void OnDestroy()
+    {
+        inputActions.Disable();
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)

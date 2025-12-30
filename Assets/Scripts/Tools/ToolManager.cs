@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 public class ToolManager : MonoBehaviour
 {
-    public static bool allUnlocked = false;
     public static bool emptyHands = true;
     [SerializeField] private List<GameObject> tools;
     [SerializeField] private InputAction toolZeroAction;
@@ -19,7 +18,6 @@ public class ToolManager : MonoBehaviour
         toolZeroAction.Enable();
         toolOneAction.Enable();
         toolTwoAction.Enable();
-        if (allUnlocked) Debug.LogError("allUnlocked was set to true!");
     }
 
     // Update is called once per frame

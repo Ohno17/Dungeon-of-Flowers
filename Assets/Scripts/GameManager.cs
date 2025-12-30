@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private InputAction gameResetAction;
     private Vector3Int lastRoomPosition;
+    private InputSystem_Actions inputActions;
     private static float sessionTime;
     private static GameManager instance;
 
@@ -35,14 +36,14 @@ public class GameManager : MonoBehaviour
     {
         PlayerController.AfterMoveEvent += AfterMove;
         roomPosition = Vector3Int.zero;
-        gameResetAction.Enable();
+        inputActions.Enable();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (gameResetAction.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (inputActions.Game.Reset.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
+        if (inputActions.Game.Pause.WasPressedThisFrame())
         {
             SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
             SceneManager.LoadScene("MainMenu");
@@ -55,6 +56,7 @@ public class GameManager : MonoBehaviour
     void OnDestroy()
     {
         PlayerController.AfterMoveEvent -= AfterMove;
+        inputActions.Disable();
     }
 
     void OnApplicationQuit()

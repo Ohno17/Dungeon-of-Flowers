@@ -6,7 +6,7 @@ public class SpeedbootsController : MonoBehaviour, ITool
 {
     public TilesScriptableObject tilesData;
 
-    public static bool available = ToolManager.allUnlocked;
+    public static bool available = false;
     public bool Available => available;
 
     public static int SPEEDY_MULTIPLIER = 2;
@@ -36,6 +36,11 @@ public class SpeedbootsController : MonoBehaviour, ITool
     void OnDisable()
     {
         isActive = false;
+    }
+
+    void OnDestroy()
+    {
+        inputActions.Disable();
     }
 
     public static bool CanSkip(Tile type)

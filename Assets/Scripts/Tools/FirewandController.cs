@@ -3,7 +3,7 @@ using UnityEngine.Tilemaps;
 
 public class FirewandController : MonoBehaviour, ITool
 {
-    public static bool available = ToolManager.allUnlocked;
+    public static bool available = false;
     public bool Available => available;
     public static bool isActive = false;
 
@@ -43,6 +43,11 @@ public class FirewandController : MonoBehaviour, ITool
             }
             else held = false;
         }
+    }
+
+    void OnDestroy()
+    {
+        inputActions.Disable();
     }
 
     void Use(Vector3Int direction)
