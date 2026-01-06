@@ -13,28 +13,29 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private Transform content;
     [SerializeField] private GameObject savePrefab;
     private AsyncOperation loadSceneOperation;
+    private bool hasLoadedSaves = false;
 
     void Start()
     {
         loadSceneOperation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("MainScene");
         loadSceneOperation.allowSceneActivation = false;
-        StartCoroutine(LoadAllSaves());
     }
 
-    IEnumerator LoadAllSaves()
+    void LoadAllSaves()
     {
-        string[] filePaths = Directory.GetFiles(Application.persistentDataPath);
+        string[] filePaths = Directory.GetFiles(Application.persistentDataPath, "*.json");
         foreach (string filePath in filePaths)
         {
-            Task<string> task = File.ReadAllTextAsync(filePath);
-
-            while (!task.IsCompleted)
-                yield return null;
-            if (task.IsFaulted)
-                throw task.Exception;
-
-            SaveManager.FileData data = JsonUtility.FromJson<SaveManager.FileData>(task.Result);
-            CreateSaveEntry(data);
+            try 
+            {
+                string json = File.ReadAllText(filePath);
+                SaveManager.FileData data = JsonUtility.FromJson<SaveManager.FileData>(json);
+                if (data != null) CreateSaveEntry(data);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"Failed to load {filePath}: {e.Message}");
+            }
         }
     }
 
@@ -58,6 +59,12 @@ public class MenuManager : MonoBehaviour
         playGroup.blocksRaycasts = true;
         bgGroup.interactable = false;
         bgGroup.blocksRaycasts = false;
+
+        if (!hasLoadedSaves)
+        {
+            LoadAllSaves();
+            hasLoadedSaves = true;
+        }
         StartCoroutine(SetSelectedAfterFrame(playFirstFocus));
     }
 
@@ -68,6 +75,7 @@ public class MenuManager : MonoBehaviour
         playGroup.blocksRaycasts = false;
         bgGroup.interactable = true;
         bgGroup.blocksRaycasts = true;
+
         EventSystem.current.SetSelectedGameObject(bgFirstFocus);
     }
 

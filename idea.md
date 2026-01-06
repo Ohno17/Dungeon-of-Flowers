@@ -3,7 +3,6 @@
 star -> next Up
 
 To thin abt:
-- fix save-load for web
 - add sound-music
 - pausing and pause menu (star)
 - settings menu (star)
