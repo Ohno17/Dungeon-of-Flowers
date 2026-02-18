@@ -188,6 +188,33 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""DashActivate"",
+                    ""type"": ""Button"",
+                    ""id"": ""9030ada3-72a8-497a-afd4-3b6a518b775a"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""EquipTool0"",
+                    ""type"": ""Button"",
+                    ""id"": ""69149461-b5d6-4255-b1e3-879e3df6a08c"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""EquipTool1"",
+                    ""type"": ""Button"",
+                    ""id"": ""67f27a18-2abc-48db-8631-6fdb43de08ad"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -490,17 +517,6 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""3542b67a-2d40-4082-8350-fdd901e45d00"",
-                    ""path"": ""<Keyboard>/shift"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": "";Keyboard&Mouse"",
-                    ""action"": ""ToolActivate"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""bbf1b702-98b7-41c3-8a90-27d41396006e"",
                     ""path"": ""<Gamepad>/leftShoulder"",
                     ""interactions"": """",
@@ -518,6 +534,39 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": "";Joystick"",
                     ""action"": ""ToolActivate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5e5d06b2-2674-4e2c-b12b-41c58d56d61f"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""DashActivate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""82a263dc-56cd-4a59-b157-cfa01dae4715"",
+                    ""path"": ""<Keyboard>/1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipTool0"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ff5556f0-1560-4106-a304-7d8ac1d89d7c"",
+                    ""path"": ""<Keyboard>/2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipTool1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1112,6 +1161,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_ToolDirection = m_Player.FindAction("ToolDirection", throwIfNotFound: true);
         m_Player_ToolActivate = m_Player.FindAction("ToolActivate", throwIfNotFound: true);
+        m_Player_DashActivate = m_Player.FindAction("DashActivate", throwIfNotFound: true);
+        m_Player_EquipTool0 = m_Player.FindAction("EquipTool0", throwIfNotFound: true);
+        m_Player_EquipTool1 = m_Player.FindAction("EquipTool1", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_Navigate = m_UI.FindAction("Navigate", throwIfNotFound: true);
@@ -1316,6 +1368,9 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_ToolDirection;
     private readonly InputAction m_Player_ToolActivate;
+    private readonly InputAction m_Player_DashActivate;
+    private readonly InputAction m_Player_EquipTool0;
+    private readonly InputAction m_Player_EquipTool1;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -1339,6 +1394,18 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/ToolActivate".
         /// </summary>
         public InputAction @ToolActivate => m_Wrapper.m_Player_ToolActivate;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/DashActivate".
+        /// </summary>
+        public InputAction @DashActivate => m_Wrapper.m_Player_DashActivate;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/EquipTool0".
+        /// </summary>
+        public InputAction @EquipTool0 => m_Wrapper.m_Player_EquipTool0;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/EquipTool1".
+        /// </summary>
+        public InputAction @EquipTool1 => m_Wrapper.m_Player_EquipTool1;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1374,6 +1441,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @ToolActivate.started += instance.OnToolActivate;
             @ToolActivate.performed += instance.OnToolActivate;
             @ToolActivate.canceled += instance.OnToolActivate;
+            @DashActivate.started += instance.OnDashActivate;
+            @DashActivate.performed += instance.OnDashActivate;
+            @DashActivate.canceled += instance.OnDashActivate;
+            @EquipTool0.started += instance.OnEquipTool0;
+            @EquipTool0.performed += instance.OnEquipTool0;
+            @EquipTool0.canceled += instance.OnEquipTool0;
+            @EquipTool1.started += instance.OnEquipTool1;
+            @EquipTool1.performed += instance.OnEquipTool1;
+            @EquipTool1.canceled += instance.OnEquipTool1;
         }
 
         /// <summary>
@@ -1394,6 +1470,15 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
             @ToolActivate.started -= instance.OnToolActivate;
             @ToolActivate.performed -= instance.OnToolActivate;
             @ToolActivate.canceled -= instance.OnToolActivate;
+            @DashActivate.started -= instance.OnDashActivate;
+            @DashActivate.performed -= instance.OnDashActivate;
+            @DashActivate.canceled -= instance.OnDashActivate;
+            @EquipTool0.started -= instance.OnEquipTool0;
+            @EquipTool0.performed -= instance.OnEquipTool0;
+            @EquipTool0.canceled -= instance.OnEquipTool0;
+            @EquipTool1.started -= instance.OnEquipTool1;
+            @EquipTool1.performed -= instance.OnEquipTool1;
+            @EquipTool1.canceled -= instance.OnEquipTool1;
         }
 
         /// <summary>
@@ -1737,6 +1822,27 @@ public partial class @InputSystem_Actions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnToolActivate(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "DashActivate" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDashActivate(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EquipTool0" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEquipTool0(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EquipTool1" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEquipTool1(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.

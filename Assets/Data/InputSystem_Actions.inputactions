@@ -102,6 +102,33 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "DashActivate",
+                    "type": "Button",
+                    "id": "9030ada3-72a8-497a-afd4-3b6a518b775a",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "EquipTool0",
+                    "type": "Button",
+                    "id": "69149461-b5d6-4255-b1e3-879e3df6a08c",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "EquipTool1",
+                    "type": "Button",
+                    "id": "67f27a18-2abc-48db-8631-6fdb43de08ad",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -404,17 +431,6 @@
                 },
                 {
                     "name": "",
-                    "id": "3542b67a-2d40-4082-8350-fdd901e45d00",
-                    "path": "<Keyboard>/shift",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "ToolActivate",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "bbf1b702-98b7-41c3-8a90-27d41396006e",
                     "path": "<Gamepad>/leftShoulder",
                     "interactions": "",
@@ -432,6 +448,39 @@
                     "processors": "",
                     "groups": ";Joystick",
                     "action": "ToolActivate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5e5d06b2-2674-4e2c-b12b-41c58d56d61f",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DashActivate",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "82a263dc-56cd-4a59-b157-cfa01dae4715",
+                    "path": "<Keyboard>/1",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "EquipTool0",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "ff5556f0-1560-4106-a304-7d8ac1d89d7c",
+                    "path": "<Keyboard>/2",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "EquipTool1",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

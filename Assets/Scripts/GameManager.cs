@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
@@ -15,6 +16,12 @@ public class GameManager : MonoBehaviour
 
     public static int floor = 0;
     public static Tilemap currentTilemap;
+    public static GameState state = GameState.GAME;
+    public enum GameState
+    {
+        GAME,
+        PAUSE
+    };
 
     [HideInInspector] private Vector3Int roomPosition;
 

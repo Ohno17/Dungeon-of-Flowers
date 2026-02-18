@@ -1547,6 +1547,9 @@ MonoBehaviour:
   resetDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
   flowerEffect: {fileID: 434630968217845115, guid: 52c4b5bace5f762468de672f54a6c0f8, type: 3}
   collectEffect: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
+  wandTool: {fileID: 1596632137}
+  speedbootsTool: {fileID: 122145670}
+  lyreTool: {fileID: 742028207}
 --- !u!114 &1321623985
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1561,8 +1564,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   tools:
   - {fileID: 1596632137}
-  - {fileID: 122145670}
   - {fileID: 742028207}
+  abilityTool: {fileID: 122145670}
   toolZeroAction:
     m_Name: Tool Zero
     m_Type: 0

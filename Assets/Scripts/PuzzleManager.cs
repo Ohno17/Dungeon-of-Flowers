@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -21,6 +22,10 @@ public class PuzzleManager : MonoBehaviour
     [SerializeField] private GameObject resetDoorEffect;
     [SerializeField] private GameObject flowerEffect;
     [SerializeField] private GameObject collectEffect;
+    [Header("Tools")]
+    [SerializeField] private GameObject wandTool;
+    [SerializeField] private GameObject speedbootsTool;
+    [SerializeField] private GameObject lyreTool;
 
     void Awake()
     {
@@ -29,10 +34,7 @@ public class PuzzleManager : MonoBehaviour
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeTilemapEvent += ChangeTilemap;
-    }
 
-    void Start()
-    {
         FirewandController.available = SaveManager.currentSaveData.firewandUnlocked;
         SpeedbootsController.available = SaveManager.currentSaveData.speedbootsUnlocked;
         LyreController.available = SaveManager.currentSaveData.lyreUnlocked;
@@ -102,12 +104,12 @@ public class PuzzleManager : MonoBehaviour
         SaveManager.currentSaveData.AddFlowers(1);
     }
 
-    void ActivatePedestal(Vector3Int tilePosition, ref bool activatedFlag)
+    void ActivatePedestal(Vector3Int tilePosition, ITool tool)
     {
         Instantiate(collectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
         SaveManager.currentSaveData.SetOverrideTile(tilePosition, tilesData.pedestalType);
-        activatedFlag = true;
+        tool.Available = true;
         GameManager.SaveGame();
     }
 
@@ -155,11 +157,11 @@ public class PuzzleManager : MonoBehaviour
             ActivateChest(tilePosition);
 
         if (tile == tilesData.wandPedestalType)
-            ActivatePedestal(tilePosition, ref FirewandController.available);
+            ActivatePedestal(tilePosition, wandTool.GetComponent<ITool>());
         if (tile == tilesData.bootsPedestalType)
-            ActivatePedestal(tilePosition, ref SpeedbootsController.available);
+            ActivatePedestal(tilePosition, speedbootsTool.GetComponent<ITool>());
         if (tile == tilesData.lyrePedestalType)
-            ActivatePedestal(tilePosition, ref LyreController.available);
+            ActivatePedestal(tilePosition, lyreTool.GetComponent<ITool>());
 
         foreach (ColorPair pair in colorPairs)
         {

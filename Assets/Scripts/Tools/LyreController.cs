@@ -9,7 +9,7 @@ public class LyreController : MonoBehaviour, ITool
     public VoiceScriptableObject voiceData;
 
     public static bool available = false;
-    public bool Available => available;
+    public bool Available { get; set; }
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
     [SerializeField] private AudioSource source;

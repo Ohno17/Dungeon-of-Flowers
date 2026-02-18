@@ -6,26 +6,31 @@ public class ToolManager : MonoBehaviour
 {
     public static bool emptyHands = true;
     [SerializeField] private List<GameObject> tools;
+    [SerializeField] private GameObject abilityTool;
     [SerializeField] private InputAction toolZeroAction;
     [SerializeField] private InputAction toolOneAction;
     [SerializeField] private InputAction toolTwoAction;
+    private InputSystem_Actions inputActions;
     private GameObject equipped;
     private ITool toolComponent;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        toolZeroAction.Enable();
-        toolOneAction.Enable();
-        toolTwoAction.Enable();
+        inputActions = new InputSystem_Actions();
+        inputActions.Enable();
+
+        if (abilityTool.GetComponent<ITool>().Available)
+        {
+            abilityTool.SetActive(true);
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (toolZeroAction.WasPressedThisFrame()) TryEquipTool(0);
-        if (toolOneAction.WasPressedThisFrame()) TryEquipTool(1);
-        if (toolTwoAction.WasPressedThisFrame()) TryEquipTool(2);
+        if (inputActions.Player.EquipTool0.WasPressedThisFrame()) TryEquipTool(0);
+        if (inputActions.Player.EquipTool1.WasPressedThisFrame()) TryEquipTool(1);
     }
 
     void TryEquipTool(int index)

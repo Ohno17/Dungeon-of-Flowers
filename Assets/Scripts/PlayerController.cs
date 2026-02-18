@@ -44,7 +44,7 @@ public class PlayerController : MonoBehaviour
         
         bool canMove = ToolManager.emptyHands || SpeedbootsController.isActive || !FirewandController.isActive;
 
-        if (!SpeedbootsController.isActive && FirewandController.isActive && !ToolManager.emptyHands) 
+        if (!canMove) 
             StopHold();
 
         if (canMove && inputVector != Vector3Int.zero)

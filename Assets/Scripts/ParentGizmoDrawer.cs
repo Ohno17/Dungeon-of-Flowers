@@ -10,6 +10,5 @@ public class ParentGizmoDrawer : MonoBehaviour
         {
             Gizmos.DrawWireSphere(gameObject.transform.GetChild(i).position, 1);
         }
-        
     }
 }
