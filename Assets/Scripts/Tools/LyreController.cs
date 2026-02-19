@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,9 +10,18 @@ public class LyreController : MonoBehaviour, ITool
     public VoiceScriptableObject voiceData;
 
     public static bool available = false;
-    public bool Available { get; set; }
+    public bool Available
+    {
+        get { return available; }
+        set
+        {
+            gameObject.SetActive(value);
+            available = value;
+        }
+    }
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
+    [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private AudioSource source;
     [SerializeField] private DirectionalNotesDisplay directional;
     private static readonly Dictionary<Vector3Int, int> lookupTable = new()
@@ -27,8 +37,10 @@ public class LyreController : MonoBehaviour, ITool
     };
     [SerializeField] private GameObject openDoorEffect;
     private InputSystem_Actions inputActions;
-    private Vector3Int currentDirection;
     private List<int> lastPlayed = new();
+    private Vector3Int currentDirection;
+    private float lastChangedNote = 0;
+    private bool didPlayNoteSinceChange = false;
 
     void Start()
     {
@@ -37,34 +49,43 @@ public class LyreController : MonoBehaviour, ITool
         
         inputActions = new InputSystem_Actions();
         inputActions.Enable();
+
+        spriteRenderer.enabled = false;
     }
 
     void Update()
     {
-        Vector2 controlDirection = inputActions.Player.ToolDirection.ReadValue<Vector2>();
+        bool currentlyActive = inputActions.Player.ActivateTool1.IsPressed();
+        spriteRenderer.enabled = currentlyActive;
+
+        if (!currentlyActive)
+        {
+            currentDirection = Vector3Int.zero;
+            return;
+        }
+        
+        // below skipped if not active
+        Vector2 controlDirection = inputActions.Player.Directional.ReadValue<Vector2>();
         if (Mathf.Abs(controlDirection.x) < 0.5f) controlDirection.x = 0;
         if (Mathf.Abs(controlDirection.y) < 0.5f) controlDirection.y = 0;
-        currentDirection = new Vector3Int(Sign(controlDirection.x), Sign(controlDirection.y), 0);
+        Vector3Int newDirection = new(Sign(controlDirection.x), Sign(controlDirection.y), 0);
 
-        directional.SetDirection(currentDirection);
+        if (newDirection != currentDirection)
+        {
+            didPlayNoteSinceChange = false;
+            lastChangedNote = Time.time;
+        }
+        currentDirection = newDirection;
+        
+        directional.SetDirection(currentDirection, Math.Min(2 * (Time.time - lastChangedNote), 1));
 
-        if (inputActions.Player.ToolActivate.WasPressedThisFrame())
+        if (Time.time  - lastChangedNote > 0.5f && !didPlayNoteSinceChange && currentDirection != Vector3Int.zero)
         {
             Use(currentDirection);
+            didPlayNoteSinceChange = true;
         }
 
         MusicManager.ShouldNotPlay();
-    }
-
-    void OnEnable()
-    {
-        PlayerController.moveDistance = 0;
-    }
-
-    void OnDisable()
-    {
-        directional.Reset();
-        PlayerController.moveDistance = 1;
     }
 
     void OnDestroy()

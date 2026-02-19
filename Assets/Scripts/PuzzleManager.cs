@@ -35,9 +35,9 @@ public class PuzzleManager : MonoBehaviour
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeTilemapEvent += ChangeTilemap;
 
-        FirewandController.available = SaveManager.currentSaveData.firewandUnlocked;
-        SpeedbootsController.available = SaveManager.currentSaveData.speedbootsUnlocked;
-        LyreController.available = SaveManager.currentSaveData.lyreUnlocked;
+        wandTool.GetComponent<ITool>().Available = SaveManager.currentSaveData.firewandUnlocked;
+        speedbootsTool.GetComponent<ITool>().Available = SaveManager.currentSaveData.speedbootsUnlocked;
+        lyreTool.GetComponent<ITool>().Available = SaveManager.currentSaveData.lyreUnlocked;
     }
 
     void OnDestroy()

@@ -966,6 +966,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LyreController
   tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
+  spriteRenderer: {fileID: 742028209}
   source: {fileID: 923464431}
   directional: {fileID: 742028213}
   openDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
@@ -1847,6 +1848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dba5daf5b9e537041aacc0fa4b8ce274, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirewandController
+  spriteRenderer: {fileID: 1596632140}
   lineRenderer: {fileID: 1596632141}
   lineRendererFadeCoefficient: 2
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}

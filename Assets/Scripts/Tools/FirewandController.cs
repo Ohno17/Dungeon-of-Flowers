@@ -4,45 +4,64 @@ using UnityEngine.Tilemaps;
 public class FirewandController : MonoBehaviour, ITool
 {
     public static bool available = false;
-    public bool Available { get; set; }
-    public static bool isActive = false;
+    public bool Available
+    {
+        get { return available; }
+        set
+        {
+            gameObject.SetActive(value);
+            available = value;
+        }
+    }
 
+    [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private float lineRendererFadeCoefficient = 2f;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     [SerializeField] private GameObject meltingParticleEffect;
     private InputSystem_Actions inputActions;
+    private Vector3Int lastDirection = Vector3Int.zero;
     private float lastUsedTime = 0;
-    private bool held = false;
 
     void Start()
     {
         inputActions = new InputSystem_Actions();
         inputActions.Enable();
+
+        spriteRenderer.enabled = false;
     }
     
     void Update()
     {
+        bool currentlyActive = inputActions.Player.ActivateTool0.IsPressed();
+
+        spriteRenderer.enabled = currentlyActive;
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
 
-        isActive = inputActions.Player.ToolActivate.IsPressed();
-        if (isActive)
+        if (!currentlyActive)
         {
-            Vector3Int controlDirection = Vector3Int.FloorToInt(inputActions.Player.ToolDirection.ReadValue<Vector2>());
-            
-            if (controlDirection.magnitude > 0.1f)
-            {
-                if (held) return;
-                held = true;
-                if (controlDirection.x != 0)
-                    controlDirection = new Vector3Int(controlDirection.x, 0, 0);
-                else if (controlDirection.y != 0)
-                    controlDirection = new Vector3Int(0, controlDirection.y, 0);
-                Use(controlDirection);
-            }
-            else held = false;
+            lastDirection = Vector3Int.zero;
+            return;
         }
+        
+        // below skipped if not active
+        Vector3Int controlDirection = Vector3Int.FloorToInt(inputActions.Player.Directional.ReadValue<Vector2>());
+        if (controlDirection.x != 0)
+            controlDirection = new Vector3Int(controlDirection.x, 0, 0);
+        else if (controlDirection.y != 0)
+            controlDirection = new Vector3Int(0, controlDirection.y, 0);
+
+        if (
+            controlDirection != Vector3.zero &&
+            controlDirection != lastDirection &&
+            inputActions.Player.ActivateTool0.IsPressed()
+        )
+        {
+            Use(controlDirection);
+        }
+        
+        lastDirection = controlDirection;
     }
 
     void OnDestroy()

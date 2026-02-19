@@ -7,6 +7,7 @@ public class PlayerController : MonoBehaviour
     public static event AfterMoveEventHandler AfterMoveEvent;
 
     public static int moveDistance = 1;
+    public static bool canMove = true;
     public float holdDelay = 0.5f;
     public float repeatRate = 0.13f;
     public GridMover mover;
@@ -31,9 +32,15 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        canMove = !(
+            GameManager.state == GameManager.GameState.PAUSE ||
+            inputActions.Player.ActivateTool0.IsPressed() ||
+            inputActions.Player.ActivateTool1.IsPressed()
+        );
+
         Vector3Int inputVector = Vector3Int.zero;
 
-        Vector2 controlDirection = inputActions.Player.Move.ReadValue<Vector2>();
+        Vector2 controlDirection = inputActions.Player.Directional.ReadValue<Vector2>();
         float h = controlDirection.x;
         float v = controlDirection.y;
 
@@ -41,10 +48,8 @@ public class PlayerController : MonoBehaviour
             inputVector = new Vector3Int(Sign(h), 0, 0) * moveDistance;
         else if (Mathf.Abs(v) > 0.2f)
             inputVector = new Vector3Int(0, Sign(v), 0) * moveDistance;
-        
-        bool canMove = ToolManager.emptyHands || SpeedbootsController.isActive || !FirewandController.isActive;
 
-        if (!canMove) 
+        if (!canMove)
             StopHold();
 
         if (canMove && inputVector != Vector3Int.zero)
@@ -89,7 +94,8 @@ public class PlayerController : MonoBehaviour
         mover.initalPosition = spawnPos;
     }
 
-    static int Sign(float number) {
+    static int Sign(float number)
+    {
         return number < 0 ? -1 : (number > 0 ? 1 : 0);
     }
 
@@ -113,6 +119,7 @@ public class PlayerController : MonoBehaviour
 
     bool TryMove(Vector3Int direction)
     {
+        if (!canMove) return false;
         if (direction.magnitude == 0) return true;
         
         Vector3Int newPosition = mover.gridPosition + direction;
