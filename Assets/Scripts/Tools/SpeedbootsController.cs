@@ -34,6 +34,8 @@ public class SpeedbootsController : MonoBehaviour, ITool
 
     void Update()
     {
+        if (GameManager.state == GameManager.GameState.PAUSE) return;
+        
         if (inputActions.Player.ActivateDash.IsPressed()) PlayerController.moveDistance = SPEEDY_MULTIPLIER;
         else PlayerController.moveDistance = 1;
     }

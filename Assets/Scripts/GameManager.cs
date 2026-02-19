@@ -54,8 +54,16 @@ public class GameManager : MonoBehaviour
         if (inputActions.Game.Reset.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {
-            SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
-            SceneManager.LoadScene("MainMenu");
+            if (state == GameState.GAME)
+            {
+                state = GameState.PAUSE;
+                Time.timeScale = 0;
+            }
+            else
+            {
+                state = GameState.GAME;
+                Time.timeScale = 1;
+            }
         }
 
         sessionTime += Time.unscaledDeltaTime;

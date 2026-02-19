@@ -24,6 +24,8 @@ public class GridMover : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.state == GameManager.GameState.PAUSE) return;
+        
         transform.position = Vector3.Lerp(transform.position - worldOffset, targetWorldPosition, lerpSpeed * Time.deltaTime) + worldOffset;
     }
 

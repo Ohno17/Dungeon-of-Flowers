@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -21,6 +22,7 @@ public class LyreController : MonoBehaviour, ITool
     }
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
+    [SerializeField] private float noteHoldSeconds = 0.35f;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private AudioSource source;
     [SerializeField] private DirectionalNotesDisplay directional;
@@ -55,14 +57,12 @@ public class LyreController : MonoBehaviour, ITool
 
     void Update()
     {
+        if (GameManager.state == GameManager.GameState.PAUSE) return;
+
         bool currentlyActive = inputActions.Player.ActivateTool1.IsPressed();
         spriteRenderer.enabled = currentlyActive;
 
-        if (!currentlyActive)
-        {
-            currentDirection = Vector3Int.zero;
-            return;
-        }
+        if (!currentlyActive) return;
         
         // below skipped if not active
         Vector2 controlDirection = inputActions.Player.Directional.ReadValue<Vector2>();
@@ -77,12 +77,15 @@ public class LyreController : MonoBehaviour, ITool
         }
         currentDirection = newDirection;
         
-        directional.SetDirection(currentDirection, Math.Min(2 * (Time.time - lastChangedNote), 1));
-
-        if (Time.time  - lastChangedNote > 0.5f && !didPlayNoteSinceChange && currentDirection != Vector3Int.zero)
+        if (currentDirection != Vector3Int.zero)
         {
-            Use(currentDirection);
-            didPlayNoteSinceChange = true;
+            directional.SetDirection(currentDirection, Math.Min((Time.time - lastChangedNote) / noteHoldSeconds, 1));
+            
+            if (Time.time  - lastChangedNote > noteHoldSeconds && !didPlayNoteSinceChange)
+            {
+                Use(currentDirection);
+                didPlayNoteSinceChange = true;
+            }
         }
 
         MusicManager.ShouldNotPlay();

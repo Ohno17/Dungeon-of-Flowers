@@ -34,6 +34,8 @@ public class FirewandController : MonoBehaviour, ITool
     
     void Update()
     {
+        if (GameManager.state == GameManager.GameState.PAUSE) return;
+        
         bool currentlyActive = inputActions.Player.ActivateTool0.IsPressed();
 
         spriteRenderer.enabled = currentlyActive;
@@ -44,7 +46,7 @@ public class FirewandController : MonoBehaviour, ITool
             lastDirection = Vector3Int.zero;
             return;
         }
-        
+
         // below skipped if not active
         Vector3Int controlDirection = Vector3Int.FloorToInt(inputActions.Player.Directional.ReadValue<Vector2>());
         if (controlDirection.x != 0)
