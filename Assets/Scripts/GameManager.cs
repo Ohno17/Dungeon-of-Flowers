@@ -35,7 +35,9 @@ public class GameManager : MonoBehaviour
     {
         instance = this;
         floor = SaveManager.currentSaveData.floor;
-        ChangeFloor(floor);
+
+        if (instance == null) Debug.LogError("GameManager not created fully.");
+        else ChangeFloor(floor);
     }
 
     // Start is called before the first frame update
@@ -46,6 +48,9 @@ public class GameManager : MonoBehaviour
 
         inputActions = new InputSystem_Actions();
         inputActions.Enable();
+
+        inputActions.UI.Disable();
+        inputActions.Player.Enable();
     }
 
     // Update is called once per frame
@@ -58,11 +63,15 @@ public class GameManager : MonoBehaviour
             {
                 state = GameState.PAUSE;
                 Time.timeScale = 0;
+                inputActions.UI.Enable();
+                inputActions.Player.Disable();
             }
             else
             {
                 state = GameState.GAME;
                 Time.timeScale = 1;
+                inputActions.UI.Disable();
+                inputActions.Player.Enable();
             }
         }
 
@@ -73,7 +82,7 @@ public class GameManager : MonoBehaviour
     void OnDestroy()
     {
         PlayerController.AfterMoveEvent -= AfterMove;
-        inputActions.Disable();
+        inputActions?.Disable();
         SaveGame();
     }
 

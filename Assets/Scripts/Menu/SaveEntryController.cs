@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -16,9 +17,16 @@ public class SaveEntryController : MonoBehaviour
     private MenuManager manager;
     private SaveManager.FileData data;
 
-    public GameObject getRegularFirstFocus()
+    public GameObject GetRegularFirstFocus()
     {
         return regularFirstFocus;
+    }
+
+    IEnumerator SetSelectedAfterFrame(GameObject obj)
+    {
+        yield return null;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(obj);
     }
 
     public void SetData(MenuManager manager, SaveManager.FileData data)
@@ -78,7 +86,7 @@ public class SaveEntryController : MonoBehaviour
         deleteGroup.blocksRaycasts = true;
         deleteGroup.interactable = true;
 
-        EventSystem.current.SetSelectedGameObject(regularFirstFocus);
+        StartCoroutine(SetSelectedAfterFrame(deleteFirstFocus));
     }
 
     public void CloseDeleteGroup()
@@ -90,7 +98,7 @@ public class SaveEntryController : MonoBehaviour
         deleteGroup.blocksRaycasts = false;
         deleteGroup.interactable = false;
 
-        EventSystem.current.SetSelectedGameObject(deleteFirstFocus);
+        StartCoroutine(SetSelectedAfterFrame(regularFirstFocus));
     }
 
     public void DeleteFile()

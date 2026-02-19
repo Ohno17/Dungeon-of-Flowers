@@ -72,7 +72,7 @@ public class PlayerController : MonoBehaviour
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
         GameManager.ChangeTilemapEvent -= ChangeTilemap;
-        inputActions.Disable();
+        inputActions?.Disable();
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)

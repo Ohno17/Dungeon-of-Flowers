@@ -11,7 +11,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private CanvasGroup playGroup;
     [SerializeField] private Transform content;
     [SerializeField] private GameObject savePrefab;
-    private GameObject playFirstFocus;
+    private GameObject playFirstSaveFocus;
     private AsyncOperation loadSceneOperation;
     private bool hasLoadedSaves = false;
 
@@ -45,8 +45,8 @@ public class MenuManager : MonoBehaviour
 
         SaveEntryController controller = saveEntry.GetComponent<SaveEntryController>();
         controller.SetData(this, data);
-        
-        if (playFirstFocus == null) playFirstFocus = controller.getRegularFirstFocus();
+
+        if (playFirstSaveFocus == null) playFirstSaveFocus = controller.GetRegularFirstFocus();
     }
 
     IEnumerator SetSelectedAfterFrame(GameObject obj)
@@ -69,7 +69,7 @@ public class MenuManager : MonoBehaviour
             LoadAllSaves();
             hasLoadedSaves = true;
         }
-        StartCoroutine(SetSelectedAfterFrame(playFirstFocus));
+        StartCoroutine(SetSelectedAfterFrame(playFirstSaveFocus));
     }
 
     public void CloseSaves()
@@ -83,10 +83,18 @@ public class MenuManager : MonoBehaviour
         EventSystem.current.SetSelectedGameObject(bgFirstFocus);
     }
 
+    private IEnumerator PlayGameAfterTransition()
+    {
+        while (!TransitionController.ReachedTarget())
+            yield return null;
+        loadSceneOperation.allowSceneActivation = true;
+    }
+
     public void PlayGame(SaveManager.FileData data)
     {
         SaveManager.currentSaveData = data;
-        loadSceneOperation.allowSceneActivation = true;
+        TransitionController.SetTarget(TransitionController.COVER);
+        StartCoroutine(PlayGameAfterTransition());
     }
 
     public void RenameFile(string oldName, SaveManager.FileData data)
@@ -99,7 +107,17 @@ public class MenuManager : MonoBehaviour
     public void DeleteFile(SaveManager.FileData data)
     {
         File.Delete(SaveManager.GetFilePath(data.name));
-        EventSystem.current.SetSelectedGameObject(playFirstFocus);
+
+        for (int i = 0; i < content.childCount; i++)
+        {
+            if (content.GetChild(i).TryGetComponent<SaveEntryController>(out var controller))
+            {
+                playFirstSaveFocus = controller.GetRegularFirstFocus();
+                break;
+            }
+        }
+
+        StartCoroutine(SetSelectedAfterFrame(playFirstSaveFocus));
     }
 
     public void QuitGame()

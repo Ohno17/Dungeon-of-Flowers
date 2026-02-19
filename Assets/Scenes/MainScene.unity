@@ -966,6 +966,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LyreController
   tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
   voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
+  noteHoldSeconds: 0.35
   spriteRenderer: {fileID: 742028209}
   source: {fileID: 923464431}
   directional: {fileID: 742028213}
@@ -1438,7 +1439,6 @@ GameObject:
   - component: {fileID: 1321623983}
   - component: {fileID: 1321623982}
   - component: {fileID: 1321623984}
-  - component: {fileID: 1321623985}
   - component: {fileID: 1321623986}
   - component: {fileID: 1321623987}
   - component: {fileID: 1321623988}
@@ -1551,121 +1551,6 @@ MonoBehaviour:
   wandTool: {fileID: 1596632137}
   speedbootsTool: {fileID: 122145670}
   lyreTool: {fileID: 742028207}
---- !u!114 &1321623985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1321623981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6421b7ae801bbea4b953c2eb99a882e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  tools:
-  - {fileID: 1596632137}
-  - {fileID: 742028207}
-  abilityTool: {fileID: 122145670}
-  toolZeroAction:
-    m_Name: Tool Zero
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 3ccf6963-831e-4243-b4bc-7e7e48c8bef0
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 26b7a549-9559-4257-952f-a62587f0a328
-      m_Path: <Keyboard>/#(1)
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Zero
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 26a00ef2-41c8-4b91-b50c-6cc0e0076f93
-      m_Path: <Gamepad>/buttonEast
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Zero
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 938a48a9-96fb-4f21-871c-698ae5d4dae8
-      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button3
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Zero
-      m_Flags: 0
-    m_Flags: 0
-  toolOneAction:
-    m_Name: Tool One
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: 0bc73453-a519-4828-87e0-cdc55658670b
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 8fd3df46-13bb-482e-a003-4f6dd50bd84a
-      m_Path: <Keyboard>/#(2)
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool One
-      m_Flags: 0
-    - m_Name: 
-      m_Id: ac153e9e-ca47-4c29-9358-6641330122c2
-      m_Path: <Gamepad>/buttonSouth
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool One
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 77b5b413-bf38-4e89-adca-a6559e01096a
-      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/button2
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool One
-      m_Flags: 0
-    m_Flags: 0
-  toolTwoAction:
-    m_Name: Tool Two
-    m_Type: 0
-    m_ExpectedControlType: 
-    m_Id: d95a9eb4-04df-49c3-a7da-c113f87e8fde
-    m_Processors: 
-    m_Interactions: 
-    m_SingletonActionBindings:
-    - m_Name: 
-      m_Id: 2ea9dcf3-1c08-48b1-b898-d50359837c78
-      m_Path: <Keyboard>/3
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Two
-      m_Flags: 0
-    - m_Name: 
-      m_Id: 97793509-aa14-49c8-931b-4fed69ce3b20
-      m_Path: <Gamepad>/buttonWest
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Two
-      m_Flags: 0
-    - m_Name: 
-      m_Id: fd74e835-d566-46f1-9d66-0310dbff49e7
-      m_Path: <HID::Bensussen Deutsch & Associates,Inc.(BDA) NSW Wired controller>/trigger
-      m_Interactions: 
-      m_Processors: 
-      m_Groups: 
-      m_Action: Tool Two
-      m_Flags: 0
-    m_Flags: 0
 --- !u!114 &1321623986
 MonoBehaviour:
   m_ObjectHideFlags: 0
