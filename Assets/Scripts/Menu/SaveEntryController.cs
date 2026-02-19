@@ -1,17 +1,25 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class SaveEntryController : MonoBehaviour
 {
     [SerializeField] private CanvasGroup regularGroup;
+    [SerializeField] private GameObject regularFirstFocus;
     [SerializeField] private CanvasGroup deleteGroup;
+    [SerializeField] private GameObject deleteFirstFocus;
     [SerializeField] private TMP_InputField nameInput;
     [SerializeField] private TMP_Text nameInputErrorText;
     [SerializeField] private TMP_Text playTimeText;
     private MenuManager manager;
     private SaveManager.FileData data;
+
+    public GameObject getRegularFirstFocus()
+    {
+        return regularFirstFocus;
+    }
 
     public void SetData(MenuManager manager, SaveManager.FileData data)
     {
@@ -69,6 +77,8 @@ public class SaveEntryController : MonoBehaviour
         deleteGroup.alpha = 1;
         deleteGroup.blocksRaycasts = true;
         deleteGroup.interactable = true;
+
+        EventSystem.current.SetSelectedGameObject(regularFirstFocus);
     }
 
     public void CloseDeleteGroup()
@@ -79,6 +89,8 @@ public class SaveEntryController : MonoBehaviour
         deleteGroup.alpha = 0;
         deleteGroup.blocksRaycasts = false;
         deleteGroup.interactable = false;
+
+        EventSystem.current.SetSelectedGameObject(deleteFirstFocus);
     }
 
     public void DeleteFile()

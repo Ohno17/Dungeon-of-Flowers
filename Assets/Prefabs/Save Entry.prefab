@@ -1523,7 +1523,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   regularGroup: {fileID: 1538902854497397402}
+  regularFirstFocus: {fileID: 4184054054523633071}
   deleteGroup: {fileID: 3838089773170123115}
+  deleteFirstFocus: {fileID: 8194806836121294427}
   nameInput: {fileID: 5622761658802555719}
   nameInputErrorText: {fileID: 3503209260471980184}
   playTimeText: {fileID: 139366003756059842}

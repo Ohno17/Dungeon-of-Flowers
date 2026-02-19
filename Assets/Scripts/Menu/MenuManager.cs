@@ -8,10 +8,10 @@ public class MenuManager : MonoBehaviour
 {
     [SerializeField] private GameObject bgFirstFocus;
     [SerializeField] private CanvasGroup bgGroup;
-    [SerializeField] private GameObject playFirstFocus;
     [SerializeField] private CanvasGroup playGroup;
     [SerializeField] private Transform content;
     [SerializeField] private GameObject savePrefab;
+    private GameObject playFirstFocus;
     private AsyncOperation loadSceneOperation;
     private bool hasLoadedSaves = false;
 
@@ -42,7 +42,11 @@ public class MenuManager : MonoBehaviour
     public void CreateSaveEntry(SaveManager.FileData data)
     {
         GameObject saveEntry = Instantiate(savePrefab, content);
-        saveEntry.GetComponent<SaveEntryController>().SetData(this, data);
+
+        SaveEntryController controller = saveEntry.GetComponent<SaveEntryController>();
+        controller.SetData(this, data);
+        
+        if (playFirstFocus == null) playFirstFocus = controller.getRegularFirstFocus();
     }
 
     IEnumerator SetSelectedAfterFrame(GameObject obj)
@@ -95,6 +99,7 @@ public class MenuManager : MonoBehaviour
     public void DeleteFile(SaveManager.FileData data)
     {
         File.Delete(SaveManager.GetFilePath(data.name));
+        EventSystem.current.SetSelectedGameObject(playFirstFocus);
     }
 
     public void QuitGame()

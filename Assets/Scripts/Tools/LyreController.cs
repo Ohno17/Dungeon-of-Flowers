@@ -62,7 +62,11 @@ public class LyreController : MonoBehaviour, ITool
         bool currentlyActive = inputActions.Player.ActivateTool1.IsPressed();
         spriteRenderer.enabled = currentlyActive;
 
-        if (!currentlyActive) return;
+        if (!currentlyActive)
+        {
+            directional.SetDirection(Vector3.zero);
+            return;
+        }
         
         // below skipped if not active
         Vector2 controlDirection = inputActions.Player.Directional.ReadValue<Vector2>();
@@ -79,8 +83,8 @@ public class LyreController : MonoBehaviour, ITool
         
         if (currentDirection != Vector3Int.zero)
         {
-            directional.SetDirection(currentDirection, Math.Min((Time.time - lastChangedNote) / noteHoldSeconds, 1));
-            
+            directional.SetDirection(currentDirection, Math.Max(float.Epsilon, Math.Min((Time.time - lastChangedNote) / (noteHoldSeconds), 1)));
+
             if (Time.time  - lastChangedNote > noteHoldSeconds && !didPlayNoteSinceChange)
             {
                 Use(currentDirection);

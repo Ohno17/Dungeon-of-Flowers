@@ -27,7 +27,7 @@ public class DirectionalNotesDisplay : MonoBehaviour
         wiggleAmount = Mathf.Lerp(wiggleAmount, 0, wiggleFrictionSpeed * Time.deltaTime);
 
         line.material.SetFloat("_Wiggle", wiggleAmount);
-        line.material.SetFloat("_Alpha", currentPosition.magnitude / (radius * radiusMultiplier));
+        line.material.SetFloat("_Alpha", currentPosition.magnitude / radius);
 
         Vector3[] points = new Vector3[]
         {
@@ -39,7 +39,6 @@ public class DirectionalNotesDisplay : MonoBehaviour
 
     public void SetDirection(Vector3 direction)
     {
-        radiusMultiplier = 1;
         targetPosition = direction.normalized * (radius * radiusMultiplier);
     }
 
