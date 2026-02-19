@@ -3,18 +3,19 @@ using UnityEngine.UI;
 
 public class TransitionController : MonoBehaviour
 {
-    public static float COVER = 0f;
-    public static float CLEAR = 1f;
+    public const float COVER = 0f;
+    public const float CLEAR = 1f;
 
     [SerializeField] private float transitionLerpSpeed = 0.5f;
     [SerializeField] private Image image;
-    private static Material transitionMaterial;
-    private static float radiusTarget = CLEAR;
-    private static float radius = COVER;
-    
+    private Material transitionMaterial;
+    private float radiusTarget = CLEAR;
+    private float radius = COVER;
+
     void Start()
     {
         transitionMaterial = image.material;
+        transitionMaterial.SetFloat("_Radius", radius);
     }
 
     void Update()
@@ -23,13 +24,13 @@ public class TransitionController : MonoBehaviour
         radius = Mathf.Lerp(radius, radiusTarget, Time.deltaTime * transitionLerpSpeed);
     }
 
-    public static void SetTarget(float radiusTarget)
+    public void SetTarget(float radiusTarget)
     {
-        TransitionController.radiusTarget = radiusTarget;
+        this.radiusTarget = radiusTarget;
     }
 
-    public static bool ReachedTarget()
+    public bool ReachedTarget()
     {
-        return Mathf.Abs(radius - radiusTarget) < 0.001;
+        return Mathf.Abs(radius - radiusTarget) < 0.001f;
     }
 }

@@ -1462,6 +1462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 192069c2ddb96da4ba334462a26ac410, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  transitionController: {fileID: 1950176793}
   gameResetAction:
     m_Name: Game Reset
     m_Type: 0

@@ -42,7 +42,7 @@ public class SaveManager : MonoBehaviour
         public bool lyreUnlocked = false;
         public int floor = 0;
         public float playTime = 0;
-        public string name;
+        public string name = "New Save";
 
         void EnsureFloorData()
         {

@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
@@ -25,15 +26,18 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] private Vector3Int roomPosition;
 
+    [SerializeField] private TransitionController transitionController;
     [SerializeField] private InputAction gameResetAction;
-    private Vector3Int lastRoomPosition;
-    private InputSystem_Actions inputActions;
+    private static TransitionController transitionControllerStatic;
     private static float sessionTime;
     private static GameManager instance;
+    private Vector3Int lastRoomPosition;
+    private InputSystem_Actions inputActions;
 
     void Awake()
     {
         instance = this;
+        transitionControllerStatic = transitionController;
         floor = SaveManager.currentSaveData.floor;
 
         if (instance == null) Debug.LogError("GameManager not created fully.");
@@ -82,8 +86,13 @@ public class GameManager : MonoBehaviour
     void OnDestroy()
     {
         PlayerController.AfterMoveEvent -= AfterMove;
-        inputActions?.Disable();
-        SaveGame();
+
+        // exists only if fully loaded scene
+        if (inputActions != null)
+        {
+            inputActions?.Disable();
+            SaveGame();
+        }
     }
 
     void OnApplicationQuit()
@@ -103,13 +112,13 @@ public class GameManager : MonoBehaviour
 
     public static void ChangeFloor(int newFloor)
     {
-        TransitionController.SetTarget(TransitionController.COVER);
+        transitionControllerStatic.SetTarget(TransitionController.COVER);
         instance.StartCoroutine(WaitForTransitionToLoad(newFloor));
     }
 
     static IEnumerator WaitForTransitionToLoad(int newFloor)
     {
-        while (!TransitionController.ReachedTarget())
+        while (!transitionControllerStatic.ReachedTarget())
             yield return null;
 
         AsyncOperation unloadSceneOperation = null;
@@ -141,7 +150,7 @@ public class GameManager : MonoBehaviour
             Vector3Int roomPosition = GameUtils.TileRoomPosition(currentTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position));
             ChangeRoomEvent?.Invoke(null, roomPosition);
 
-            TransitionController.SetTarget(TransitionController.CLEAR);
+            transitionControllerStatic.SetTarget(TransitionController.CLEAR);
             SaveGame();
         };
         return loadSceneOperation;

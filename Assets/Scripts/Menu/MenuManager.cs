@@ -8,17 +8,23 @@ public class MenuManager : MonoBehaviour
 {
     [SerializeField] private GameObject bgFirstFocus;
     [SerializeField] private CanvasGroup bgGroup;
+    [SerializeField] public GameObject defaultPlayFirstSaveFocus;
     [SerializeField] private CanvasGroup playGroup;
     [SerializeField] private Transform content;
     [SerializeField] private GameObject savePrefab;
+    [SerializeField] private TransitionController transitionController;
     private GameObject playFirstSaveFocus;
     private AsyncOperation loadSceneOperation;
     private bool hasLoadedSaves = false;
 
     void Start()
     {
+        playFirstSaveFocus = defaultPlayFirstSaveFocus;
+
         loadSceneOperation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("MainScene");
         loadSceneOperation.allowSceneActivation = false;
+
+        StartCoroutine(SetSelectedAfterFrames(bgFirstFocus));
     }
 
     void LoadAllSaves()
@@ -42,6 +48,7 @@ public class MenuManager : MonoBehaviour
     public void CreateSaveEntry(SaveManager.FileData data)
     {
         GameObject saveEntry = Instantiate(savePrefab, content);
+        saveEntry.transform.SetSiblingIndex(1);
 
         SaveEntryController controller = saveEntry.GetComponent<SaveEntryController>();
         controller.SetData(this, data);
@@ -49,10 +56,11 @@ public class MenuManager : MonoBehaviour
         if (playFirstSaveFocus == null) playFirstSaveFocus = controller.GetRegularFirstFocus();
     }
 
-    IEnumerator SetSelectedAfterFrame(GameObject obj)
+    IEnumerator SetSelectedAfterFrames(GameObject obj)
     {
         yield return null;
         EventSystem.current.SetSelectedGameObject(null);
+        yield return null;
         EventSystem.current.SetSelectedGameObject(obj);
     }
     
@@ -69,7 +77,7 @@ public class MenuManager : MonoBehaviour
             LoadAllSaves();
             hasLoadedSaves = true;
         }
-        StartCoroutine(SetSelectedAfterFrame(playFirstSaveFocus));
+        StartCoroutine(SetSelectedAfterFrames(playFirstSaveFocus));
     }
 
     public void CloseSaves()
@@ -85,7 +93,7 @@ public class MenuManager : MonoBehaviour
 
     private IEnumerator PlayGameAfterTransition()
     {
-        while (!TransitionController.ReachedTarget())
+        while (!transitionController.ReachedTarget())
             yield return null;
         loadSceneOperation.allowSceneActivation = true;
     }
@@ -93,7 +101,7 @@ public class MenuManager : MonoBehaviour
     public void PlayGame(SaveManager.FileData data)
     {
         SaveManager.currentSaveData = data;
-        TransitionController.SetTarget(TransitionController.COVER);
+        transitionController.SetTarget(TransitionController.COVER);
         StartCoroutine(PlayGameAfterTransition());
     }
 
@@ -104,20 +112,28 @@ public class MenuManager : MonoBehaviour
         File.WriteAllText(newPath, JsonUtility.ToJson(data));
     }
 
-    public void DeleteFile(SaveManager.FileData data)
+    IEnumerator ScanSaveEntriesForFirstSelectable()
     {
-        File.Delete(SaveManager.GetFilePath(data.name));
+        playFirstSaveFocus = defaultPlayFirstSaveFocus;
+
+        yield return null;
 
         for (int i = 0; i < content.childCount; i++)
         {
-            if (content.GetChild(i).TryGetComponent<SaveEntryController>(out var controller))
+            if (content.GetChild(i).TryGetComponent<SaveEntryController>(out SaveEntryController controller))
             {
                 playFirstSaveFocus = controller.GetRegularFirstFocus();
                 break;
             }
         }
 
-        StartCoroutine(SetSelectedAfterFrame(playFirstSaveFocus));
+        EventSystem.current.SetSelectedGameObject(playFirstSaveFocus);
+    }
+
+    public void DeleteFile(SaveManager.FileData data)
+    {
+        File.Delete(SaveManager.GetFilePath(data.name));
+        StartCoroutine(ScanSaveEntriesForFirstSelectable());
     }
 
     public void QuitGame()
