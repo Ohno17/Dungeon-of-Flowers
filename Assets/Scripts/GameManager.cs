@@ -26,9 +26,8 @@ public class GameManager : MonoBehaviour
 
     [HideInInspector] private Vector3Int roomPosition;
 
-    [SerializeField] private TransitionController transitionController;
+    [SerializeField] private PauseMenuManager pauseMenu;
     [SerializeField] private InputAction gameResetAction;
-    private static TransitionController transitionControllerStatic;
     private static float sessionTime;
     private static GameManager instance;
     private Vector3Int lastRoomPosition;
@@ -37,7 +36,6 @@ public class GameManager : MonoBehaviour
     void Awake()
     {
         instance = this;
-        transitionControllerStatic = transitionController;
         floor = SaveManager.currentSaveData.floor;
 
         if (instance == null) Debug.LogError("GameManager not created fully.");
@@ -55,6 +53,8 @@ public class GameManager : MonoBehaviour
 
         inputActions.UI.Disable();
         inputActions.Player.Enable();
+
+        Cursor.visible = false;
     }
 
     // Update is called once per frame
@@ -67,15 +67,13 @@ public class GameManager : MonoBehaviour
             {
                 state = GameState.PAUSE;
                 Time.timeScale = 0;
-                inputActions.UI.Enable();
-                inputActions.Player.Disable();
+                pauseMenu.OpenPauseMenu();
             }
             else
             {
                 state = GameState.GAME;
                 Time.timeScale = 1;
-                inputActions.UI.Disable();
-                inputActions.Player.Enable();
+                pauseMenu.ClosePauseMenu();
             }
         }
 
@@ -112,13 +110,13 @@ public class GameManager : MonoBehaviour
 
     public static void ChangeFloor(int newFloor)
     {
-        transitionControllerStatic.SetTarget(TransitionController.COVER);
+        TransitionController.SetTarget(TransitionController.COVER);
         instance.StartCoroutine(WaitForTransitionToLoad(newFloor));
     }
 
     static IEnumerator WaitForTransitionToLoad(int newFloor)
     {
-        while (!transitionControllerStatic.ReachedTarget())
+        while (!TransitionController.ReachedTarget())
             yield return null;
 
         AsyncOperation unloadSceneOperation = null;
@@ -134,7 +132,11 @@ public class GameManager : MonoBehaviour
         if (unloadSceneOperation != null)
         {
             loadSceneOperation.allowSceneActivation = false;
-            unloadSceneOperation.completed += (operation) => loadSceneOperation.allowSceneActivation = true;
+            unloadSceneOperation.completed += (operation) =>
+            {
+                loadSceneOperation.allowSceneActivation = true;
+                TransitionController.SetTarget(TransitionController.CLEAR);
+            };
         }
     }
 
@@ -150,7 +152,7 @@ public class GameManager : MonoBehaviour
             Vector3Int roomPosition = GameUtils.TileRoomPosition(currentTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position));
             ChangeRoomEvent?.Invoke(null, roomPosition);
 
-            transitionControllerStatic.SetTarget(TransitionController.CLEAR);
+            TransitionController.SetTarget(TransitionController.CLEAR);
             SaveGame();
         };
         return loadSceneOperation;
@@ -165,5 +167,11 @@ public class GameManager : MonoBehaviour
     {
         SaveManager.SaveData(sessionTime);
         sessionTime = 0;
+    }
+
+    public static void MainMenu()
+    {
+        SaveGame();
+        SceneManager.LoadScene("MainMenu");
     }
 }

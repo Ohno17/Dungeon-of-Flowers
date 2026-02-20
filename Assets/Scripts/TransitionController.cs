@@ -6,30 +6,35 @@ public class TransitionController : MonoBehaviour
     public const float COVER = 0f;
     public const float CLEAR = 1f;
 
-    [SerializeField] private float transitionLerpSpeed = 0.5f;
-    [SerializeField] private Image image;
-    private Material transitionMaterial;
-    private float radiusTarget = CLEAR;
-    private float radius = COVER;
+    [SerializeField] private Image transitionImage;
+    private static readonly float transitionLerpSpeed = 13f;
+    private static Material transitionMaterial;
+    private static float radiusTarget = COVER;
+    private static float radius = COVER;
 
-    void Start()
+    public void Awake()
     {
-        transitionMaterial = image.material;
-        transitionMaterial.SetFloat("_Radius", radius);
+        DontDestroyOnLoad(gameObject);
     }
 
-    void Update()
+    public void Start()
+    {
+        if (transitionMaterial != null) Destroy(gameObject); // means it already happened
+        transitionMaterial = transitionImage.material;
+    }
+
+    public void Update()
     {
         transitionMaterial.SetFloat("_Radius", radius);
         radius = Mathf.Lerp(radius, radiusTarget, Time.deltaTime * transitionLerpSpeed);
     }
 
-    public void SetTarget(float radiusTarget)
+    public static void SetTarget(float target)
     {
-        this.radiusTarget = radiusTarget;
+        radiusTarget = target;
     }
 
-    public bool ReachedTarget()
+    public static bool ReachedTarget()
     {
         return Mathf.Abs(radius - radiusTarget) < 0.001f;
     }

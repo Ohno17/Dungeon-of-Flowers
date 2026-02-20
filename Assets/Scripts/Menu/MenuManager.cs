@@ -12,7 +12,6 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private CanvasGroup playGroup;
     [SerializeField] private Transform content;
     [SerializeField] private GameObject savePrefab;
-    [SerializeField] private TransitionController transitionController;
     private GameObject playFirstSaveFocus;
     private AsyncOperation loadSceneOperation;
     private bool hasLoadedSaves = false;
@@ -23,6 +22,8 @@ public class MenuManager : MonoBehaviour
 
         loadSceneOperation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("MainScene");
         loadSceneOperation.allowSceneActivation = false;
+
+        TransitionController.SetTarget(TransitionController.CLEAR);
 
         StartCoroutine(SetSelectedAfterFrames(bgFirstFocus));
     }
@@ -93,7 +94,7 @@ public class MenuManager : MonoBehaviour
 
     private IEnumerator PlayGameAfterTransition()
     {
-        while (!transitionController.ReachedTarget())
+        while (!TransitionController.ReachedTarget())
             yield return null;
         loadSceneOperation.allowSceneActivation = true;
     }
@@ -101,7 +102,7 @@ public class MenuManager : MonoBehaviour
     public void PlayGame(SaveManager.FileData data)
     {
         SaveManager.currentSaveData = data;
-        transitionController.SetTarget(TransitionController.COVER);
+        TransitionController.SetTarget(TransitionController.COVER);
         StartCoroutine(PlayGameAfterTransition());
     }
 

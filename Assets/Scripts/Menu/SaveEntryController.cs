@@ -22,10 +22,11 @@ public class SaveEntryController : MonoBehaviour
         return regularFirstFocus;
     }
 
-    IEnumerator SetSelectedAfterFrame(GameObject obj)
+    IEnumerator SetSelectedAfterFrames(GameObject obj)
     {
         yield return null;
         EventSystem.current.SetSelectedGameObject(null);
+        yield return null;
         EventSystem.current.SetSelectedGameObject(obj);
     }
 
@@ -86,7 +87,7 @@ public class SaveEntryController : MonoBehaviour
         deleteGroup.blocksRaycasts = true;
         deleteGroup.interactable = true;
 
-        StartCoroutine(SetSelectedAfterFrame(deleteFirstFocus));
+        StartCoroutine(SetSelectedAfterFrames(deleteFirstFocus));
     }
 
     public void CloseDeleteGroup()
@@ -98,7 +99,7 @@ public class SaveEntryController : MonoBehaviour
         deleteGroup.blocksRaycasts = false;
         deleteGroup.interactable = false;
 
-        StartCoroutine(SetSelectedAfterFrame(regularFirstFocus));
+        StartCoroutine(SetSelectedAfterFrames(regularFirstFocus));
     }
 
     public void DeleteFile()
