@@ -42,7 +42,7 @@ public class SpeedbootsController : MonoBehaviour, ITool
 
     void OnDestroy()
     {
-        inputActions.Disable();
+        inputActions?.Disable();
     }
 
     public static bool CanSkip(Tile type)

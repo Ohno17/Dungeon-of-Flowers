@@ -1585,7 +1585,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1276077475}
   m_HandleRect: {fileID: 1276077474}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -3324,7 +3324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
   bgFirstFocus: {fileID: 1797650123}
   bgGroup: {fileID: 573177230}
-  defaultPlayFirstSaveFocus: {fileID: 0}
+  defaultPlayFirstSaveFocus: {fileID: 80885470}
   playGroup: {fileID: 1769625198}
   content: {fileID: 1753433207}
   savePrefab: {fileID: 5678789349839510247, guid: 82e5776664dee2a4f93c22d7967f7d8a, type: 3}

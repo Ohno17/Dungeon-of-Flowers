@@ -97,7 +97,7 @@ public class LyreController : MonoBehaviour, ITool
 
     void OnDestroy()
     {
-        inputActions.Disable();
+        inputActions?.Disable();
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)

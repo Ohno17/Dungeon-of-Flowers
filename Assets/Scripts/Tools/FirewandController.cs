@@ -68,7 +68,7 @@ public class FirewandController : MonoBehaviour, ITool
 
     void OnDestroy()
     {
-        inputActions.Disable();
+        inputActions?.Disable();
     }
 
     void Use(Vector3Int direction)
