@@ -32,7 +32,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        canMove = !(
+        bool currentCanMove = canMove && !(
             GameManager.state == GameManager.GameState.PAUSE ||
             inputActions.Player.ActivateTool0.IsPressed() ||
             inputActions.Player.ActivateTool1.IsPressed()
@@ -49,10 +49,10 @@ public class PlayerController : MonoBehaviour
         else if (Mathf.Abs(v) > 0.2f)
             inputVector = new Vector3Int(0, Sign(v), 0) * moveDistance;
 
-        if (!canMove)
+        if (!currentCanMove)
             StopHold();
 
-        if (canMove && inputVector != Vector3Int.zero)
+        if (currentCanMove && inputVector != Vector3Int.zero)
         {
             if (inputVector != currentMoveDirection)
                 StartHold(inputVector);

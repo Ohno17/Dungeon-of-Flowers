@@ -1585,7 +1585,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1276077475}
   m_HandleRect: {fileID: 1276077474}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -2421,7 +2421,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 8e6380c2c4e7d094d91e0ca50d03fcf2, type: 3}
+  m_Resource: {fileID: 8300000, guid: c94bbd0a5027c3a4aaff189f277e5619, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

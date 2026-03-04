@@ -79,14 +79,17 @@ public class PuzzleManager : MonoBehaviour
 
     void ChangeTilemap(Tilemap newTilemap, int direction)
     {
-        GameManager.currentTilemap.CompressBounds();
-        int counter = 0;
-        foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
+        if (!SaveManager.currentSaveData.HasMaxFlowers())
         {
-            Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
-            if (tile == tilesData.chestType) counter++;
+            GameManager.currentTilemap.CompressBounds();
+            int counter = 0;
+            foreach (var pos in GameManager.currentTilemap.cellBounds.allPositionsWithin)
+            {
+                Tile tile = GameManager.currentTilemap.GetTile<Tile>(pos);
+                if (tile == tilesData.chestType) counter++;
+            }
+            SaveManager.currentSaveData.SetMaxFlowers(counter);
         }
-        SaveManager.currentSaveData.SetMaxFlowers(counter);
 
         foreach (ColorPair pair in colorPairs)
         {
@@ -141,7 +144,7 @@ public class PuzzleManager : MonoBehaviour
             }
         }
 
-        Debug.LogError("Button placed in room without door");
+        Debug.LogError("Button placed in room without door!");
     }
 
     public void TryActivateTile(Vector3Int tilePosition)

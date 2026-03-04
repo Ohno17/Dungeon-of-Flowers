@@ -32,7 +32,7 @@ public class SaveManager : MonoBehaviour
     {
         public TileOverridesData tileOverrides = new();
         public int flowers = 0;
-        public int maxFlowers = 0;
+        public int maxFlowers = -1;
     }
     [Serializable] public class FileData
     {
@@ -54,6 +54,12 @@ public class SaveManager : MonoBehaviour
         {
             EnsureFloorData();
             floorData[GameManager.floor].flowers += num;
+        }
+
+        public bool HasMaxFlowers()
+        {
+            EnsureFloorData();
+            return floorData[GameManager.floor].maxFlowers > -1;
         }
 
         public void SetMaxFlowers(int num)
@@ -165,13 +171,13 @@ public class SaveManager : MonoBehaviour
         return currentSaveData;
     }
 
-    public static void SaveData(float sessionTime)
+    public static void SaveData(float timeSinceLastSave)
     {
         currentSaveData.floor = GameManager.floor;
         currentSaveData.firewandUnlocked = FirewandController.available;
         currentSaveData.speedbootsUnlocked = SpeedbootsController.available;
         currentSaveData.lyreUnlocked = LyreController.available;
-        currentSaveData.playTime += sessionTime;
+        currentSaveData.playTime += timeSinceLastSave;
         
         string filePath = GetFilePath(currentSaveData.name);
         File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));

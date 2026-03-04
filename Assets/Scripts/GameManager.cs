@@ -8,6 +8,10 @@ using UnityEngine.Tilemaps;
 
 public class GameManager : MonoBehaviour
 {
+    private static readonly WaitForSeconds waitOneSecond = new(1);
+
+    public delegate void ChangeGameStateEventHandler(GameState oldState);
+    public static event ChangeGameStateEventHandler ChangeGameStateEvent;
     public delegate void ChangeRoomEventHandler(object sender, Vector3Int newRoomPosition);
     public static event ChangeRoomEventHandler ChangeRoomEvent;
     public delegate void PuzzleResetEventHandler(object sender);
@@ -35,6 +39,12 @@ public class GameManager : MonoBehaviour
 
     void Awake()
     {
+        if (instance != null) 
+        {
+            Destroy(this);
+            return;
+        }
+
         instance = this;
         floor = SaveManager.currentSaveData.floor;
 
@@ -63,9 +73,11 @@ public class GameManager : MonoBehaviour
         if (inputActions.Game.Reset.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {
+            GameState oldState = state;
             if (state == GameState.GAME)
             {
                 state = GameState.PAUSE;
+                
                 Time.timeScale = 0;
                 pauseMenu.OpenPauseMenu();
             }
@@ -75,6 +87,7 @@ public class GameManager : MonoBehaviour
                 Time.timeScale = 1;
                 pauseMenu.ClosePauseMenu();
             }
+            ChangeGameStateEvent?.Invoke(oldState);
         }
 
         sessionTime += Time.unscaledDeltaTime;
@@ -110,6 +123,7 @@ public class GameManager : MonoBehaviour
 
     public static void ChangeFloor(int newFloor)
     {
+        PlayerController.canMove = false;
         TransitionController.SetTarget(TransitionController.COVER);
         instance.StartCoroutine(WaitForTransitionToLoad(newFloor));
     }
@@ -123,7 +137,20 @@ public class GameManager : MonoBehaviour
         int dir = 0;
         if (floor != newFloor)
         {
-            unloadSceneOperation = SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
+            // Make sure only one floor is loaded at once.
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+            {
+                Scene scene = SceneManager.GetSceneAt(i);
+                if (scene.name != "MainScene")
+                {
+                    if (scene.name == ("Floor" + (floor + 1))) 
+                    {
+                        if (unloadSceneOperation == null) unloadSceneOperation = SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
+                        else SceneManager.UnloadSceneAsync(scene);
+                    }
+                    else SceneManager.UnloadSceneAsync(scene);
+                }
+            }
             dir = newFloor - floor;
             floor = newFloor;
         }
@@ -135,7 +162,6 @@ public class GameManager : MonoBehaviour
             unloadSceneOperation.completed += (operation) =>
             {
                 loadSceneOperation.allowSceneActivation = true;
-                TransitionController.SetTarget(TransitionController.CLEAR);
             };
         }
     }
@@ -152,6 +178,7 @@ public class GameManager : MonoBehaviour
             Vector3Int roomPosition = GameUtils.TileRoomPosition(currentTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position));
             ChangeRoomEvent?.Invoke(null, roomPosition);
 
+            PlayerController.canMove = true;
             TransitionController.SetTarget(TransitionController.CLEAR);
             SaveGame();
         };

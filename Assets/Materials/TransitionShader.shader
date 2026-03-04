@@ -58,7 +58,7 @@ Shader "Custom/TransitionShader"
             float4 frag (v2f i) : SV_Target
             {
                 float2 center = float2(0.5 * _AspectRatio, 0.5);
-                float distanceFromCenter = distance(float2(i.uv.x * _AspectRatio, i.uv.y), center);
+                float distanceFromCenter = distance(float2(i.uv.x * _AspectRatio, i.uv.y), center) * 0.95;
                 clip(distanceFromCenter - _Radius);
                 return _Color;
             }
