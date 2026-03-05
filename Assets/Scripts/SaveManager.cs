@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -9,7 +8,7 @@ public class SaveManager : MonoBehaviour
 {
     public static FileData currentSaveData = new();
     public static List<FileData> allSaveDatas = new();
-    [Serializable] public class TileOverridesData
+    [System.Serializable] public class TileOverridesData
     {
         public List<Vector3Int> positions = new();
         public List<string> tiles = new();
@@ -28,13 +27,13 @@ public class SaveManager : MonoBehaviour
             return pairs;
         }
     }
-    [Serializable] public class FloorData
+    [System.Serializable] public class FloorData
     {
         public TileOverridesData tileOverrides = new();
         public int flowers = 0;
         public int maxFlowers = -1;
     }
-    [Serializable] public class FileData
+    [System.Serializable] public class FileData
     {
         public List<FloorData> floorData = new();
         public bool firewandUnlocked = false;
