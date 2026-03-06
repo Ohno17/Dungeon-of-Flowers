@@ -119,7 +119,7 @@ public class LyreController : MonoBehaviour, ITool
         if (direction == Vector3Int.zero) return;
 
         lastPlayed.Add(lookupTable[direction]);
-        source.PlayOneShot(voiceData.voiceA[lookupTable[direction]]);
+        source.PlayOneShot(voiceData.voiceClips[lookupTable[direction]]);
         directional.StartWiggle(lookupTable[direction]);
 
         if (lastPlayed.Count > MAX_SEQUENCE_LENGTH)

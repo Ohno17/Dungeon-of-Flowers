@@ -16,10 +16,10 @@ public class GridMover : MonoBehaviour
     {
         if (GameManager.currentTilemap != null)
         {
-            ChangeTilemap(GameManager.currentTilemap, 0);
+            ChangeTilemap("");
         }
 
-        GameManager.ChangeTilemapEvent += ChangeTilemap;
+        GameManager.ChangeLevelEvent += ChangeTilemap;
     }
 
     void Update()
@@ -31,12 +31,12 @@ public class GridMover : MonoBehaviour
 
     void OnDestroy()
     {
-        GameManager.ChangeTilemapEvent -= ChangeTilemap;
+        GameManager.ChangeLevelEvent -= ChangeTilemap;
     }
 
-    void ChangeTilemap(Tilemap newTilemap, int direction)
+    void ChangeTilemap(string oldLevel)
     {
-        grid = newTilemap.layoutGrid;
+        grid = GameManager.currentTilemap.layoutGrid;
         SetPositionAtomic(grid.WorldToCell(transform.position));
         initalPosition = gridPosition;
     }

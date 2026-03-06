@@ -17,17 +17,17 @@ public class FloorInformationScriptableObject : ScriptableObject
                point.z >= min.z && point.z <= max.z;
         }
     }
-    [System.Serializable] public class SceneChangeZone
+    [System.Serializable] public class SceneChangeExit
     {
         public TileZone zone;
         public string scene;
     }
     [System.Serializable] public class SceneChangeSpawn
     {
-        public string previousScene;
-        public Vector3Int spawnPoint;
+        public string previous;
+        public Vector3Int point;
     }
-    public List<SceneChangeZone> changeZones;
-    public List<SceneChangeSpawn> enterPoints;
+    public List<SceneChangeExit> exits;
+    public List<SceneChangeSpawn> spawns;
     public TilesScriptableObject tileInformation;
 }

@@ -27,6 +27,7 @@ public class SingerController : PushableController
     void Start()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
+        
         gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero);
     }
 
@@ -44,7 +45,7 @@ public class SingerController : PushableController
                 currentNoteIndex = 0;
             }
             directional.StartWiggle(noteSequence[currentNoteIndex]);
-            source.PlayOneShot(voiceData.voiceA[noteSequence[currentNoteIndex]]);
+            source.PlayOneShot(voiceData.voiceClips[noteSequence[currentNoteIndex]]);
         }
 
         MusicManager.ShouldNotPlay();

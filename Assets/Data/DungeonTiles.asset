@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1972cd903a4a1a64abdda16d3c84a3ea, type: 3}
-  m_Name: TilesScriptableObject
+  m_Name: DungeonTiles
   m_EditorClassIdentifier: Assembly-CSharp::TilesScriptableObject
   skippableTiles:
   - {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}

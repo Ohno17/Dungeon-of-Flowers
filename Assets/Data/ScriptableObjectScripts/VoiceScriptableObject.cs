@@ -4,5 +4,5 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "VoiceScriptableObject", menuName = "Scriptable Objects/VoiceScriptableObject")]
 public class VoiceScriptableObject : ScriptableObject
 {
-    public List<AudioClip> voiceA; // Lyre
+    public List<AudioClip> voiceClips;
 }

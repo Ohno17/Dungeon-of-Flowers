@@ -21,7 +21,7 @@ public class PlayerController : MonoBehaviour
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
-        GameManager.ChangeTilemapEvent += ChangeTilemap;
+        GameManager.ChangeLevelEvent += ChangeTilemap;
     }
 
     void Start()
@@ -71,7 +71,7 @@ public class PlayerController : MonoBehaviour
     {
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
-        GameManager.ChangeTilemapEvent -= ChangeTilemap;
+        GameManager.ChangeLevelEvent -= ChangeTilemap;
         inputActions?.Disable();
     }
 
@@ -85,10 +85,13 @@ public class PlayerController : MonoBehaviour
         mover.ResetPosition();
     }
 
-    void ChangeTilemap(Tilemap newTilemap, int direction)
+    void ChangeTilemap(string oldLevel)
     {
-        PlayerSpawnPosition spawnPositions = GameObject.FindWithTag(GameUtils.SPAWN_TAG).GetComponent<PlayerSpawnPosition>();
-        Vector3Int spawnPos = direction >= 0 ? spawnPositions.enterPosition : spawnPositions.returnPosition;
+        Vector3Int spawnPos = Vector3Int.zero;
+        foreach (FloorInformationScriptableObject.SceneChangeSpawn spawn in GameManager.floorInformation.spawns)
+        {
+            if (spawn.previous == oldLevel) spawnPos = spawn.point;
+        }
 
         Teleport(spawnPos);
         mover.initalPosition = spawnPos;

@@ -29,56 +29,78 @@ public class SaveManager : MonoBehaviour
     }
     [System.Serializable] public class FloorData
     {
+        public string name;
         public TileOverridesData tileOverrides = new();
         public int flowers = 0;
         public int maxFlowers = -1;
     }
+    // Data should be initialized as if it was at the start of a game, as a default file will be created with these values
     [System.Serializable] public class FileData
     {
         public List<FloorData> floorData = new();
         public bool firewandUnlocked = false;
         public bool speedbootsUnlocked = false;
         public bool lyreUnlocked = false;
-        public int floor = 0;
+        public string level = "Floor1";
         public float playTime = 0;
         public string name = "New Save";
 
-        void EnsureFloorData()
+        bool HasFloorData()
         {
-            if (floorData.Count() - 1 < GameManager.floor)
-                floorData.Add(new());
+            foreach (FloorData data in floorData)
+            {
+                if (GameManager.level == data.name) return true;
+            }
+            return false;
+        }
+
+        FloorData EnsureFloorData()
+        {
+            foreach (FloorData data in floorData)
+            {
+                if (GameManager.level == data.name) return data;
+            }
+
+            FloorData newData = new()
+            {
+                name = GameManager.level
+            };
+
+            floorData.Add(newData);
+            return newData;
         }
 
         public void AddFlowers(int num)
         {
-            EnsureFloorData();
-            floorData[GameManager.floor].flowers += num;
+            FloorData data = EnsureFloorData();
+            data.flowers += num;
         }
 
         public bool HasMaxFlowers()
         {
-            EnsureFloorData();
-            return floorData[GameManager.floor].maxFlowers > -1;
+            FloorData data = EnsureFloorData();
+            return data.maxFlowers > -1;
         }
 
         public void SetMaxFlowers(int num)
         {
-            EnsureFloorData();
-            if (num >= floorData[GameManager.floor].maxFlowers)
-                floorData[GameManager.floor].maxFlowers = num;
+            FloorData data = EnsureFloorData();
+            if (num >= data.maxFlowers)
+                data.maxFlowers = num;
         }
 
         public void SetOverrideTile(Vector3Int position, Tile tile)
         {
-            EnsureFloorData();
-            floorData[GameManager.floor].tileOverrides.SetTileAtPosition(position, tile);
+            FloorData data = EnsureFloorData();
+            data.tileOverrides.SetTileAtPosition(position, tile);
         }
 
         public void ApplyOverrideTiles(Tilemap tilemap)
         {
-            if (floorData.Count() > GameManager.floor)
+            if (HasFloorData())
             {
-                foreach (KeyValuePair<Vector3Int, Tile> overrideTile in floorData[GameManager.floor].tileOverrides.ToPairs())
+                FloorData data = EnsureFloorData();
+                foreach (KeyValuePair<Vector3Int, Tile> overrideTile in data.tileOverrides.ToPairs())
                 {
                     tilemap.SetTile(overrideTile.Key, overrideTile.Value);
                 }
@@ -88,9 +110,8 @@ public class SaveManager : MonoBehaviour
 
         public string GetCurrentFlowersString()
         {
-            return floorData[GameManager.floor].flowers.ToString() +
-                "/" +
-                floorData[GameManager.floor].maxFlowers.ToString();
+            FloorData data = EnsureFloorData();
+            return data.flowers.ToString() + "/" + data.maxFlowers.ToString();
         }
 
         public int GetOverallFlowers()
@@ -117,7 +138,8 @@ public class SaveManager : MonoBehaviour
 
         public bool CompletedFloor()
         {
-            return floorData[GameManager.floor].flowers == floorData[GameManager.floor].maxFlowers;
+            FloorData data = EnsureFloorData();
+            return data.flowers == data.maxFlowers;
         }
     }
 
@@ -172,7 +194,7 @@ public class SaveManager : MonoBehaviour
 
     public static void SaveData(float timeSinceLastSave)
     {
-        currentSaveData.floor = GameManager.floor;
+        currentSaveData.level = GameManager.level;
         currentSaveData.firewandUnlocked = FirewandController.available;
         currentSaveData.speedbootsUnlocked = SpeedbootsController.available;
         currentSaveData.lyreUnlocked = LyreController.available;

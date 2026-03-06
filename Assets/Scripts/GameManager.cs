@@ -1,14 +1,12 @@
 using System.Collections;
-using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.SceneManagement;
 using UnityEngine.Tilemaps;
 
 public class GameManager : MonoBehaviour
 {
-    private static readonly WaitForSeconds waitOneSecond = new(1);
+    private static GameManager instance;
 
     public delegate void ChangeGameStateEventHandler(GameState oldState);
     public static event ChangeGameStateEventHandler ChangeGameStateEvent;
@@ -16,25 +14,26 @@ public class GameManager : MonoBehaviour
     public static event ChangeRoomEventHandler ChangeRoomEvent;
     public delegate void PuzzleResetEventHandler(object sender);
     public static event PuzzleResetEventHandler PuzzleResetEvent;
-    public delegate void ChangeTilemapEventHandler(Tilemap newTilemap, int direction);
-    public static event ChangeTilemapEventHandler ChangeTilemapEvent;
+    public delegate void ChangeLevelEventHandler(string oldLevel);
+    public static event ChangeLevelEventHandler ChangeLevelEvent;
 
-    public static int floor = 0;
+    // global static data
+    public static string level;
     public static Tilemap currentTilemap;
+    public static FloorInformationScriptableObject floorInformation;
     public static GameState state = GameState.GAME;
+    public static float sessionTime = 0;
     public enum GameState
     {
         GAME,
         PAUSE
     };
 
-    [HideInInspector] private Vector3Int roomPosition;
-
     [SerializeField] private PauseMenuManager pauseMenu;
     [SerializeField] private InputAction gameResetAction;
-    private static float sessionTime;
-    private static GameManager instance;
+    private static string lastLevel = "";
     private Vector3Int lastRoomPosition;
+    private Vector3Int roomPosition;
     private InputSystem_Actions inputActions;
 
     void Awake()
@@ -46,10 +45,10 @@ public class GameManager : MonoBehaviour
         }
 
         instance = this;
-        floor = SaveManager.currentSaveData.floor;
+        level = SaveManager.currentSaveData.level;
 
         if (instance == null) Debug.LogError("GameManager not created fully.");
-        else ChangeFloor(floor);
+        else ChangeFloor(level);
     }
 
     // Start is called before the first frame update
@@ -77,7 +76,6 @@ public class GameManager : MonoBehaviour
             if (state == GameState.GAME)
             {
                 state = GameState.PAUSE;
-                
                 Time.timeScale = 0;
                 pauseMenu.OpenPauseMenu();
             }
@@ -90,7 +88,7 @@ public class GameManager : MonoBehaviour
             ChangeGameStateEvent?.Invoke(oldState);
         }
 
-        sessionTime += Time.unscaledDeltaTime;
+        sessionTime += Time.deltaTime;
         if (sessionTime > 30) SaveGame();
     }
 
@@ -106,6 +104,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus)
+        {
+            state = GameState.PAUSE;
+            Time.timeScale = 0;
+            pauseMenu.OpenPauseMenu();
+        }
+    }
+
     void OnApplicationQuit()
     {
         if (sessionTime > 0) SaveGame();
@@ -113,6 +121,15 @@ public class GameManager : MonoBehaviour
 
     void AfterMove(object sender, Vector3Int newPosition)
     {
+        foreach (FloorInformationScriptableObject.SceneChangeExit exit in floorInformation.exits)
+        {
+            if (exit.zone.IsWithinBounds(newPosition))
+            {
+                ChangeFloor(exit.scene);
+                return;
+            }
+        }
+
         lastRoomPosition = roomPosition;
         roomPosition = GameUtils.TileRoomPosition(newPosition);
         if (roomPosition != lastRoomPosition)
@@ -121,41 +138,30 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public static void ChangeFloor(int newFloor)
+    public static void ChangeFloor(string name)
     {
         PlayerController.canMove = false;
-        TransitionController.SetTarget(TransitionController.COVER);
-        instance.StartCoroutine(WaitForTransitionToLoad(newFloor));
+        instance.StartCoroutine(BeginChangeLevel(name));
     }
 
-    static IEnumerator WaitForTransitionToLoad(int newFloor)
+    static IEnumerator BeginChangeLevel(string name)
     {
+        TransitionController.SetTarget(TransitionController.COVER);
+
         while (!TransitionController.ReachedTarget())
             yield return null;
 
         AsyncOperation unloadSceneOperation = null;
-        int dir = 0;
-        if (floor != newFloor)
+        if (level != name)
         {
-            // Make sure only one floor is loaded at once.
-            for (int i = 0; i < SceneManager.sceneCount; i++)
-            {
-                Scene scene = SceneManager.GetSceneAt(i);
-                if (scene.name != "MainScene")
-                {
-                    if (scene.name == ("Floor" + (floor + 1))) 
-                    {
-                        if (unloadSceneOperation == null) unloadSceneOperation = SceneManager.UnloadSceneAsync("Floor" + (floor + 1));
-                        else SceneManager.UnloadSceneAsync(scene);
-                    }
-                    else SceneManager.UnloadSceneAsync(scene);
-                }
-            }
-            dir = newFloor - floor;
-            floor = newFloor;
+            unloadSceneOperation = SceneManager.UnloadSceneAsync(level);
+            lastLevel = level;
+            level = name;
         }
 
-        AsyncOperation loadSceneOperation = LoadFloor(dir);
+        AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync(name, LoadSceneMode.Additive);
+        loadSceneOperation.completed += FinishChangeLevel;
+
         if (unloadSceneOperation != null)
         {
             loadSceneOperation.allowSceneActivation = false;
@@ -166,28 +172,30 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    static AsyncOperation LoadFloor(int direction)
+    static void FinishChangeLevel(AsyncOperation operation)
     {
-        AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync("Floor" + (floor + 1), LoadSceneMode.Additive);
-        loadSceneOperation.completed += (operation) =>
+        // Take care of new level information
+        FloorInformationHolder floorInfoHolder = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<FloorInformationHolder>();
+        floorInformation = floorInfoHolder.floorInformation;
+
+        currentTilemap = floorInfoHolder.tilemap;
+        SaveManager.currentSaveData.ApplyOverrideTiles(currentTilemap);
+
+        ChangeLevelEvent?.Invoke(lastLevel);
+
+        // Setup start room
+        Vector3Int roomPosition = Vector3Int.zero;
+        foreach (FloorInformationScriptableObject.SceneChangeSpawn spawn in floorInformation.spawns)
         {
-            currentTilemap = GameObject.FindGameObjectWithTag(GameUtils.TILEMAP_TAG).GetComponent<Tilemap>();
-            SaveManager.currentSaveData.ApplyOverrideTiles(currentTilemap);
-            ChangeTilemapEvent?.Invoke(currentTilemap, direction);
+            if (spawn.previous == lastLevel) roomPosition = GameUtils.TileRoomPosition(spawn.point);
+        }
+        // TODO: remove sender param from event
+        ChangeRoomEvent?.Invoke(instance, roomPosition);
 
-            Vector3Int roomPosition = GameUtils.TileRoomPosition(currentTilemap.layoutGrid.WorldToCell(GameObject.FindWithTag(GameUtils.SPAWN_TAG).transform.position));
-            ChangeRoomEvent?.Invoke(null, roomPosition);
-
-            PlayerController.canMove = true;
-            TransitionController.SetTarget(TransitionController.CLEAR);
-            SaveGame();
-        };
-        return loadSceneOperation;
-    }
-
-    public static void ChangeFloorBy(int dir)
-    {
-        ChangeFloor(floor + dir);
+        // Finish
+        PlayerController.canMove = true;
+        TransitionController.SetTarget(TransitionController.CLEAR);
+        SaveGame();
     }
 
     public static void SaveGame()
@@ -199,6 +207,6 @@ public class GameManager : MonoBehaviour
     public static void MainMenu()
     {
         SaveGame();
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene(GameUtils.MAIN_MENU_SCENE);
     }
 }

@@ -33,7 +33,7 @@ public class PuzzleManager : MonoBehaviour
         BoxController.AfterMoveEvent += AfterBoxMove;
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
-        GameManager.ChangeTilemapEvent += ChangeTilemap;
+        GameManager.ChangeLevelEvent += ChangeTilemap;
 
         wandTool.GetComponent<ITool>().Available = SaveManager.currentSaveData.firewandUnlocked;
         speedbootsTool.GetComponent<ITool>().Available = SaveManager.currentSaveData.speedbootsUnlocked;
@@ -46,7 +46,7 @@ public class PuzzleManager : MonoBehaviour
         BoxController.AfterMoveEvent -= AfterBoxMove;
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
-        GameManager.ChangeTilemapEvent -= ChangeTilemap;
+        GameManager.ChangeLevelEvent -= ChangeTilemap;
     }
 
     void AfterMove(object sender, Vector3Int newPosition)
@@ -77,7 +77,7 @@ public class PuzzleManager : MonoBehaviour
         }
     }
 
-    void ChangeTilemap(Tilemap newTilemap, int direction)
+    void ChangeTilemap(string oldLevel)
     {
         if (!SaveManager.currentSaveData.HasMaxFlowers())
         {
@@ -150,11 +150,6 @@ public class PuzzleManager : MonoBehaviour
     public void TryActivateTile(Vector3Int tilePosition)
     {
         Tile tile = GameManager.currentTilemap.GetTile<Tile>(tilePosition);
-
-        if (tile == tilesData.stairsUpType)
-            GameManager.ChangeFloorBy(1);
-        if (tile == tilesData.stairsDownType)
-            GameManager.ChangeFloorBy(-1);
 
         if (tile == tilesData.chestType)
             ActivateChest(tilePosition);

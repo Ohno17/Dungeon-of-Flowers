@@ -22,7 +22,7 @@ public class BoxController : PushableController
     {
         base.Awake();
         GameManager.ChangeRoomEvent += ChangeRoom;
-        GameManager.ChangeTilemapEvent += ChangeTilemap;
+        GameManager.ChangeLevelEvent += ChangeTilemap;
     }
 
     void Start()
@@ -62,7 +62,7 @@ public class BoxController : PushableController
     {
         base.OnDestroy();
         GameManager.ChangeRoomEvent -= ChangeRoom;
-        GameManager.ChangeTilemapEvent -= ChangeTilemap;
+        GameManager.ChangeLevelEvent -= ChangeTilemap;
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
@@ -74,7 +74,7 @@ public class BoxController : PushableController
         fireParticleSystem.Stop();
     }
 
-    void ChangeTilemap(Tilemap newTilemap, int direction)
+    void ChangeTilemap(string oldLevel)
     {
         if (!gameObject.activeSelf) return;
         BoxManager.ReleaseBox(gameObject);

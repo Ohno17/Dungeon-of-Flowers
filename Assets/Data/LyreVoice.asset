@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: bffe4cc8f5a6a404396879b1524067d7, type: 3}
-  m_Name: VoiceScriptableObject
+  m_Name: LyreVoice
   m_EditorClassIdentifier: Assembly-CSharp::VoiceScriptableObject
   voiceA:
   - {fileID: 8300000, guid: d270811de1c1a894eaae33de7228b264, type: 3}

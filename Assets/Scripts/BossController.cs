@@ -17,10 +17,10 @@ public class BossController : MonoBehaviour
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
-        GameManager.ChangeTilemapEvent += ChangeTilemap;
+        GameManager.ChangeLevelEvent += ChangeTilemap;
     }
 
-    private void ChangeTilemap(Tilemap newTilemap, int direction)
+    private void ChangeTilemap(string oldLevel)
     {
         BossManager.bossActive = false;
         gameObject.SetActive(false);
@@ -33,6 +33,8 @@ public class BossController : MonoBehaviour
 
     void Update()
     {
+        if (GameManager.state == GameManager.GameState.PAUSE) return;
+
         moveTimer += Time.deltaTime;
         bool shouldMoveFast = GameUtils.TileRoomPosition(mover.gridPosition) == GameUtils.TileRoomPosition(target.mover.gridPosition);
         bool shouldMoveSlow = Vector3Int.Distance(mover.gridPosition, target.mover.gridPosition) < 5;
@@ -55,6 +57,13 @@ public class BossController : MonoBehaviour
     void OnDisable()
     {
         GameManager.currentTilemap.SwapTile(tileToReplaceWith, tileToReplace);
+    }
+
+    void OnDestroy()
+    {
+        GameManager.ChangeRoomEvent -= ChangeRoom;
+        GameManager.PuzzleResetEvent -= PuzzleReset;
+        GameManager.ChangeLevelEvent -= ChangeTilemap;
     }
 
     private void PuzzleReset(object sender)
