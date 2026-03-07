@@ -38,5 +38,7 @@ MonoBehaviour:
   lyrePedestalType: {fileID: 11400000, guid: 95097f15f4a2c5040918eccb36213054, type: 2}
   pedestalType: {fileID: 11400000, guid: d1d50295857c79c42a589b918f9041ad, type: 2}
   notesType: {fileID: 11400000, guid: f2c75a9fbe8f8c54eb6b32fcda4f6871, type: 2}
-  stairsUpType: {fileID: 11400000, guid: a609894e10291e14a8176061777414a2, type: 2}
-  stairsDownType: {fileID: 11400000, guid: 87535f89e763b614585a24298cd598f1, type: 2}
+  meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
+  meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
+  decorationType: {fileID: 11400000, guid: a836052344b320b45bf47a9943c1c55d, type: 2}
+  decorationBloomedType: {fileID: 11400000, guid: a10a6c604a15e564d80120db03624cfe, type: 2}

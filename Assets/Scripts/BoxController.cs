@@ -9,18 +9,18 @@ public class BoxController : PushableController
     public static float SPREAD_TIME = 1;
 
     [Header("Box Fields")]
-    [SerializeField] private Tile meltedType;
-    [SerializeField] private Tile meltableTile;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private bool flammable = true;
     [SerializeField] private GameObject fireParticleEffect;
     [SerializeField] private ParticleSystem fireParticleSystem;
+    private TilesScriptableObject tilesInformation;
     private bool burning = false;
     private float burningTimer = 0;
 
     override protected void Awake()
     {
         base.Awake();
+
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.ChangeLevelEvent += ChangeTilemap;
     }
@@ -29,6 +29,8 @@ public class BoxController : PushableController
     {
         fireParticleSystem.Clear();
         fireParticleSystem.Stop();
+
+        tilesInformation = GameManager.floorInformation.tileInformation;
     }
 
     void Update()
@@ -61,6 +63,7 @@ public class BoxController : PushableController
     override protected void OnDestroy()
     {
         base.OnDestroy();
+
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.ChangeLevelEvent -= ChangeTilemap;
     }
@@ -89,10 +92,10 @@ public class BoxController : PushableController
     void TryMeltIce(Vector3Int direction)
     {
         Tile tile = (Tile)GameManager.currentTilemap.GetTile(mover.gridPosition + direction);
-        if (tile == meltableTile)
+        if (tile == tilesInformation.meltableTile)
         {
-            GameManager.currentTilemap.SetTile(mover.gridPosition + direction, meltedType);
-            SaveManager.currentSaveData.SetOverrideTile(mover.gridPosition + direction, meltedType);
+            GameManager.currentTilemap.SetTile(mover.gridPosition + direction, tilesInformation.meltedType);
+            SaveManager.currentSaveData.SetOverrideTile(mover.gridPosition + direction, tilesInformation.meltedType);
         }
     }
 

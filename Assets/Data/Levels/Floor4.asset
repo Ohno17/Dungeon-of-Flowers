@@ -10,15 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 471f2325826e27c4aade812b8874ead7, type: 3}
-  m_Name: 1WakeUp
+  m_Name: Floor4
   m_EditorClassIdentifier: Assembly-CSharp::FloorInformationScriptableObject
-  music: {fileID: 0}
+  music: {fileID: 8300000, guid: 109cefe66d291564682c27822209643e, type: 3}
   exits:
-  - zone:
-      min: {x: 17, y: -3, z: 0}
-      max: {x: 18, y: 2, z: 0}
-    scene: Floor2
+  - scene: Floor3
+    zone:
+      min: {x: -6, y: -2, z: 0}
+      max: {x: -6, y: -2, z: 0}
   spawns:
+  - previous: Floor3
+    point: {x: 0, y: -2, z: 0}
+  - previous: Floor3
+    point: {x: 0, y: -2, z: 0}
   - previous: 
-    point: {x: -4, y: 0, z: 0}
+    point: {x: 0, y: 0, z: 0}
   tileInformation: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}

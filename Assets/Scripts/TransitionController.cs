@@ -26,7 +26,7 @@ public class TransitionController : MonoBehaviour
     public void Update()
     {
         transitionMaterial.SetFloat("_Radius", radius);
-        radius = Mathf.Lerp(radius, radiusTarget, Time.deltaTime * transitionLerpSpeed);
+        radius = Mathf.Lerp(radius, radiusTarget, Time.unscaledDeltaTime * transitionLerpSpeed);
     }
 
     public static void SetTarget(float target)

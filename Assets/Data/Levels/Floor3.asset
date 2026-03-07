@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 471f2325826e27c4aade812b8874ead7, type: 3}
+  m_Name: Floor3
+  m_EditorClassIdentifier: Assembly-CSharp::FloorInformationScriptableObject
+  music: {fileID: 8300000, guid: 8e6380c2c4e7d094d91e0ca50d03fcf2, type: 3}
+  exits:
+  - scene: EntrancePuzzle
+    zone:
+      min: {x: 6, y: 2, z: 0}
+      max: {x: 6, y: 2, z: 0}
+  - scene: Floor4
+    zone:
+      min: {x: 57, y: -31, z: 0}
+      max: {x: 57, y: -31, z: 0}
+  spawns:
+  - previous: EntrancePuzzle
+    point: {x: 6, y: -2, z: 0}
+  - previous: Floor4
+    point: {x: 53, y: -33, z: 0}
+  - previous: 
+    point: {x: -1, y: -1, z: 0}
+  tileInformation: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}

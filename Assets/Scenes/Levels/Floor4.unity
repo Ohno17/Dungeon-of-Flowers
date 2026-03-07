@@ -182,6 +182,7 @@ GameObject:
   - component: {fileID: 898285921}
   - component: {fileID: 898285920}
   - component: {fileID: 898285919}
+  - component: {fileID: 898285922}
   m_Layer: 0
   m_Name: Tilemap
   m_TagString: MainTilemap
@@ -21422,6 +21423,20 @@ TilemapCollider2D:
   m_MaximumTileChangeCount: 1000
   m_ExtrusionFactor: 0
   m_UseDelaunayMesh: 0
+--- !u!114 &898285922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 898285914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f251d8f72815d8948a006dbd8ead0cc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FloorInformationHolder
+  floorInformation: {fileID: 11400000, guid: c717222f317bec34980a9d80c8befec4, type: 2}
+  tilemap: {fileID: 898285917}
 --- !u!1 &1034406090
 GameObject:
   m_ObjectHideFlags: 0
@@ -21561,54 +21576,6 @@ MonoBehaviour:
   notes: 060000000300000007000000
   roomPosition: {x: 0, y: 0, z: 0}
   done: 0
---- !u!1 &1451432424
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1451432425}
-  - component: {fileID: 1451432426}
-  m_Layer: 0
-  m_Name: Player Spawn
-  m_TagString: Respawn
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1451432425
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1451432424}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.5, y: 0.5, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1451432426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1451432424}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7a2b0098fd38636479569c0e376aa1ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawnPosition
-  enterPosition: {x: 0, y: -2, z: 0}
-  returnPosition: {x: 0, y: -2, z: 0}
-  grid: {fileID: 1034406091}
-  color: {r: 1, g: 0.9215687, b: 0.8039216, a: 1}
 --- !u!1 &1584019791
 GameObject:
   m_ObjectHideFlags: 0
@@ -31510,6 +31477,5 @@ SceneRoots:
   m_Roots:
   - {fileID: 1034406092}
   - {fileID: 1661258172}
-  - {fileID: 1451432425}
   - {fileID: 1299103143}
   - {fileID: 731827549}

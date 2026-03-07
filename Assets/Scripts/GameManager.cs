@@ -150,25 +150,23 @@ public class GameManager : MonoBehaviour
 
         while (!TransitionController.ReachedTarget())
             yield return null;
-
-        AsyncOperation unloadSceneOperation = null;
+        
         if (level != name)
         {
-            unloadSceneOperation = SceneManager.UnloadSceneAsync(level);
+            AsyncOperation unloadSceneOperation = SceneManager.UnloadSceneAsync(level);
+            unloadSceneOperation.completed += (operation) =>
+            {
+                AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync(name, LoadSceneMode.Additive);
+                loadSceneOperation.completed += FinishChangeLevel;  
+            };
+
             lastLevel = level;
             level = name;
         }
-
-        AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync(name, LoadSceneMode.Additive);
-        loadSceneOperation.completed += FinishChangeLevel;
-
-        if (unloadSceneOperation != null)
+        else
         {
-            loadSceneOperation.allowSceneActivation = false;
-            unloadSceneOperation.completed += (operation) =>
-            {
-                loadSceneOperation.allowSceneActivation = true;
-            };
+            AsyncOperation loadSceneOperation = SceneManager.LoadSceneAsync(name, LoadSceneMode.Additive);
+            loadSceneOperation.completed += FinishChangeLevel;
         }
     }
 
@@ -189,7 +187,6 @@ public class GameManager : MonoBehaviour
         {
             if (spawn.previous == lastLevel) roomPosition = GameUtils.TileRoomPosition(spawn.point);
         }
-        // TODO: remove sender param from event
         ChangeRoomEvent?.Invoke(instance, roomPosition);
 
         // Finish
@@ -207,6 +204,16 @@ public class GameManager : MonoBehaviour
     public static void MainMenu()
     {
         SaveGame();
+        instance.StartCoroutine(FinishMainMenu());
+    }
+
+    static IEnumerator FinishMainMenu()
+    {
+        TransitionController.SetTarget(TransitionController.COVER);
+
+        while (!TransitionController.ReachedTarget())
+            yield return null;
+        
         SceneManager.LoadScene(GameUtils.MAIN_MENU_SCENE);
     }
 }

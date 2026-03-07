@@ -15,4 +15,10 @@ public class TilesScriptableObject : ScriptableObject
     public Tile lyrePedestalType;
     public Tile pedestalType;
     public Tile notesType;
+
+    public Tile meltableTile;
+    public Tile meltedType;
+
+    public Tile decorationType;
+    public Tile decorationBloomedType;
 }

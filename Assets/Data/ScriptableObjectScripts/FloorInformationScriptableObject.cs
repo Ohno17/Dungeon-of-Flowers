@@ -19,8 +19,8 @@ public class FloorInformationScriptableObject : ScriptableObject
     }
     [System.Serializable] public class SceneChangeExit
     {
-        public TileZone zone;
         public string scene;
+        public TileZone zone;
     }
     [System.Serializable] public class SceneChangeSpawn
     {

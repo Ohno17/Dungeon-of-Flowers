@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bffe4cc8f5a6a404396879b1524067d7, type: 3}
   m_Name: LyreVoice
   m_EditorClassIdentifier: Assembly-CSharp::VoiceScriptableObject
-  voiceA:
+  voiceClips:
   - {fileID: 8300000, guid: d270811de1c1a894eaae33de7228b264, type: 3}
   - {fileID: 8300000, guid: 5ebc08497db5b7245804e6d901034b68, type: 3}
   - {fileID: 8300000, guid: df348f416f4a07544b01bf3a4552f3d0, type: 3}

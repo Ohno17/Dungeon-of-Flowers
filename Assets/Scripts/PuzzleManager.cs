@@ -5,8 +5,6 @@ using UnityEngine.Tilemaps;
 
 public class PuzzleManager : MonoBehaviour
 {
-    public TilesScriptableObject tilesData;
-
     [SerializeField] private ColorPair[] colorPairs;
     [System.Serializable] public class ColorPair
     {
@@ -26,6 +24,7 @@ public class PuzzleManager : MonoBehaviour
     [SerializeField] private GameObject wandTool;
     [SerializeField] private GameObject speedbootsTool;
     [SerializeField] private GameObject lyreTool;
+    private TilesScriptableObject tilesData;
 
     void Awake()
     {
@@ -79,6 +78,8 @@ public class PuzzleManager : MonoBehaviour
 
     void ChangeTilemap(string oldLevel)
     {
+        tilesData = GameManager.floorInformation.tileInformation;
+
         if (!SaveManager.currentSaveData.HasMaxFlowers())
         {
             GameManager.currentTilemap.CompressBounds();
@@ -149,6 +150,9 @@ public class PuzzleManager : MonoBehaviour
 
     public void TryActivateTile(Vector3Int tilePosition)
     {
+        // TODO: Why is this ever called while data is null to require this check?
+        if (tilesData == null) return;
+
         Tile tile = GameManager.currentTilemap.GetTile<Tile>(tilePosition);
 
         if (tile == tilesData.chestType)

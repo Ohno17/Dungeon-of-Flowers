@@ -44,7 +44,7 @@ public class FloorInformationHolder : MonoBehaviour
             foreach (var changeZone in floorInformation.exits)
             {
                 Vector3 center = DrawTileZoneGizmo(changeZone.zone);
-                Handles.Label(center, changeZone.scene, style);
+                Handles.Label(center + Vector3.back, changeZone.scene, style);
             }
         }
 
@@ -56,7 +56,7 @@ public class FloorInformationHolder : MonoBehaviour
             {
                 Vector3 worldPos = tilemap.GetCellCenterWorld(enterPoint.point);
                 Gizmos.DrawWireSphere(worldPos, 1);
-                Handles.Label(worldPos, enterPoint.previous, style);
+                Handles.Label(worldPos + Vector3.back, enterPoint.previous, style);
             }
         }
         

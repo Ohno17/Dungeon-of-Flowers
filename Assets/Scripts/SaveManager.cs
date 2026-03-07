@@ -41,7 +41,7 @@ public class SaveManager : MonoBehaviour
         public bool firewandUnlocked = false;
         public bool speedbootsUnlocked = false;
         public bool lyreUnlocked = false;
-        public string level = "Floor1";
+        public string level = GameUtils.FIRST_LEVEL_SCENE;
         public float playTime = 0;
         public string name = "New Save";
 
@@ -104,7 +104,7 @@ public class SaveManager : MonoBehaviour
                 {
                     tilemap.SetTile(overrideTile.Key, overrideTile.Value);
                 }
-                if (CompletedFloor()) tilemap.SwapTile(dotsTypeStatic, flowerTypeStatic);
+                if (CompletedFloor()) tilemap.SwapTile(GameManager.floorInformation.tileInformation.decorationType, GameManager.floorInformation.tileInformation.decorationBloomedType);
             }
         }
 
@@ -143,14 +143,10 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-    [SerializeField] private Tile dotsType;
-    [SerializeField] private Tile flowerType;
     [Header("Tile Serialization Pairs")]
     [SerializeField] private List<Tile> tiles;
     [SerializeField] private List<string> names;
     private static bool completedSetup = false;
-    private static Tile dotsTypeStatic;
-    private static Tile flowerTypeStatic;
     private static readonly Dictionary<Tile, string> tileSerializedNamesStatic = new();
     private static Dictionary<string, Tile> reverseTileSerializedNames;
 
@@ -162,8 +158,6 @@ public class SaveManager : MonoBehaviour
             return;
         }
 
-        dotsTypeStatic = dotsType;
-        flowerTypeStatic = flowerType;
         for (int i = 0; i < tiles.Count(); i++)
         {
             tileSerializedNamesStatic.Add(tiles[i], names[i]);

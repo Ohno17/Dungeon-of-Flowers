@@ -2,6 +2,7 @@ using UnityEngine;
 
 static class GameUtils
 {
+    public const string FIRST_LEVEL_SCENE = "WakeUp";
     public const string MAIN_MENU_SCENE = "MainMenu";
     public const string TILEMAP_TAG = "MainTilemap";
     public const string PLAYER_TAG = "Player";
