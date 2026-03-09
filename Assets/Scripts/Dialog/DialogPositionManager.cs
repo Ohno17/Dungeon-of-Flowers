@@ -10,6 +10,11 @@ public class DialogPositionManager : MonoBehaviour
         PlayerController.AfterMoveEvent += AfterMove;
     }
 
+    void OnDestroy()
+    {
+        PlayerController.AfterMoveEvent -= AfterMove;
+    }
+
     void AfterMove(object sender, Vector3Int newPosition)
     {
         if (lastTimeLooked)

@@ -87,12 +87,7 @@ public class PlayerController : MonoBehaviour
 
     void ChangeTilemap(string oldLevel)
     {
-        Vector3Int spawnPos = Vector3Int.zero;
-        foreach (FloorInformationScriptableObject.SceneChangeSpawn spawn in GameManager.floorInformation.spawns)
-        {
-            if (spawn.previous == oldLevel) spawnPos = spawn.point;
-        }
-
+        Vector3Int spawnPos = GameManager.floorInformation.GetSceneChangeSpawnPosition(oldLevel);
         Teleport(spawnPos);
         mover.initalPosition = spawnPos;
     }

@@ -30,4 +30,13 @@ public class FloorInformationScriptableObject : ScriptableObject
     public List<SceneChangeExit> exits;
     public List<SceneChangeSpawn> spawns;
     public TilesScriptableObject tileInformation;
+
+    public Vector3Int GetSceneChangeSpawnPosition(string previous)
+    {
+        foreach (SceneChangeSpawn spawn in spawns)
+        {
+            if (spawn.previous == previous) return spawn.point;
+        }
+        return Vector3Int.zero;
+    }
 }

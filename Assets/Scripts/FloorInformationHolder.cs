@@ -12,19 +12,11 @@ public class FloorInformationHolder : MonoBehaviour
     Vector3 DrawTileZoneGizmo(TileZone zone)
     {
         Gizmos.color = Color.red;
-        for (int x = zone.min.x; x <= zone.max.x; x++)
-        {
-            for (int y = zone.min.y; y <= zone.max.y; y++)
-            {
-                for (int z = zone.min.z; z <= zone.max.z; z++)
-                {
-                    Vector3 worldPos = tilemap.GetCellCenterWorld(new Vector3Int(x, y, z));
-                    Gizmos.DrawWireCube(worldPos, tilemap.cellSize);
-                }
-            }
-        }
+        Vector3 center = (tilemap.GetCellCenterWorld(zone.min) + tilemap.GetCellCenterWorld(zone.max)) / 2;
 
-        return (tilemap.GetCellCenterWorld(zone.min) + tilemap.GetCellCenterWorld(zone.max)) / 2;
+        Gizmos.DrawWireCube(center, new Vector3(zone.max.x - zone.min.x + 1, zone.max.y - zone.min.y + 1, 1));
+
+        return center;
     }
 
     void OnDrawGizmos()

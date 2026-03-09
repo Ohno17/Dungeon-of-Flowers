@@ -1016,7 +1016,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -321.10297, y: 0}
+  m_AnchoredPosition: {x: -240.44, y: 0}
   m_SizeDelta: {x: 280.6, y: 266.18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &466363862
@@ -1704,7 +1704,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 800, y: 600}
@@ -2032,8 +2032,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -321, y: 0}
-  m_SizeDelta: {x: 301.1, y: 0}
+  m_AnchoredPosition: {x: -240.44, y: 0}
+  m_SizeDelta: {x: 198.98, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &947881997
 MonoBehaviour:
@@ -2561,7 +2561,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7f53bd13fa1f7f429a9f0da2a221276, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
   colorPairs:
   - doorType: {fileID: 11400000, guid: 60fb63f26cc4be34ebe5978c598b4440, type: 2}
     buttonType: {fileID: 11400000, guid: 3f21c05f6c65b5d4b9c918b91a9dca78, type: 2}
@@ -2615,7 +2614,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c17e964f5bb96f94cb5d772d48a8003a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoxManager
-  tilesData: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}
   defaultPoolSize: 6
   maxPoolSize: 15
   boxPrefab: {fileID: 7982585771767615169, guid: 93dbb9b1517675a4dab79cf265f8bc05, type: 3}

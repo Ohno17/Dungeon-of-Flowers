@@ -61,9 +61,9 @@ public class GameManager : MonoBehaviour
         inputActions.Enable();
 
         inputActions.UI.Disable();
-        inputActions.Player.Enable();
 
         Cursor.visible = false;
+        state = GameState.GAME;
     }
 
     // Update is called once per frame
@@ -99,8 +99,11 @@ public class GameManager : MonoBehaviour
         // exists only if fully loaded scene
         if (inputActions != null)
         {
-            inputActions?.Disable();
+            inputActions.Disable();
             SaveGame();
+
+            inputActions.Dispose();
+            inputActions = null;
         }
     }
 
@@ -182,11 +185,7 @@ public class GameManager : MonoBehaviour
         ChangeLevelEvent?.Invoke(lastLevel);
 
         // Setup start room
-        Vector3Int roomPosition = Vector3Int.zero;
-        foreach (FloorInformationScriptableObject.SceneChangeSpawn spawn in floorInformation.spawns)
-        {
-            if (spawn.previous == lastLevel) roomPosition = GameUtils.TileRoomPosition(spawn.point);
-        }
+        Vector3Int roomPosition = floorInformation.GetSceneChangeSpawnPosition(lastLevel);
         ChangeRoomEvent?.Invoke(instance, roomPosition);
 
         // Finish

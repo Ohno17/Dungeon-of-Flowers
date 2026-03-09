@@ -1193,8 +1193,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8fbccd61eb137849b15ae44074322c0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveManager
-  dotsType: {fileID: 11400000, guid: a836052344b320b45bf47a9943c1c55d, type: 2}
-  flowerType: {fileID: 11400000, guid: a10a6c604a15e564d80120db03624cfe, type: 2}
   tiles:
   - {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}
   - {fileID: 11400000, guid: d1d50295857c79c42a589b918f9041ad, type: 2}
@@ -1585,7 +1583,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1276077475}
   m_HandleRect: {fileID: 1276077474}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -2154,10 +2152,10 @@ RectTransform:
   - {fileID: 960126898}
   m_Father: {fileID: 1753433207}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 98.04}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 474.9195, y: -49.02}
+  m_SizeDelta: {x: 949.839, y: 98.04}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1089179027
 MonoBehaviour:
