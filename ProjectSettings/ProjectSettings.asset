@@ -740,7 +740,7 @@ PlayerSettings:
   qnxGraphicConfPath: 
   apiCompatibilityLevel: 6
   captureStartupLogs: {}
-  activeInputHandler: 2
+  activeInputHandler: 1
   windowsGamepadBackendHint: 0
   cloudProjectId: 233b8546-6464-4003-9afc-2842a44f3636
   framebufferDepthMemorylessMode: 0

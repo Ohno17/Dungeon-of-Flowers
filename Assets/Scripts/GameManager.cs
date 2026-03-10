@@ -46,6 +46,10 @@ public class GameManager : MonoBehaviour
 
         instance = this;
         level = SaveManager.currentSaveData.level;
+        lastLevel = "";
+        sessionTime = 0;
+        currentTilemap = null;
+        floorInformation = null;
 
         if (instance == null) Debug.LogError("GameManager not created fully.");
         else ChangeFloor(level);
@@ -109,7 +113,7 @@ public class GameManager : MonoBehaviour
 
     void OnApplicationFocus(bool hasFocus)
     {
-        if (!hasFocus)
+        if (!hasFocus && state != GameState.PAUSE)
         {
             state = GameState.PAUSE;
             Time.timeScale = 0;

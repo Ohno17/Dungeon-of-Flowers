@@ -1,0 +1,16 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!200 &20000000
+ShaderVariantCollection:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ToolsShaders
+  m_Shaders:
+  - first: {fileID: 4800000, guid: d1328ad0084ddea4aa29b70ae3d485cf, type: 3}
+    second:
+      variants: []
+  - first: {fileID: 4800000, guid: 363b5babfcb1f174f8a1db6722321c48, type: 3}
+    second:
+      variants: []

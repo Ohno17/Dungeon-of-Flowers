@@ -1,4 +1,3 @@
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -23,7 +22,7 @@ public class TileMarkerGizmoDrawer : MonoBehaviour
             }
         }
 
-        Gizmos.color = Color.white;
+        Gizmos.color = Color.yellowNice;
         for (int x = min.x; x <= max.x; x++)
         {
             for (int y = min.y; y <= max.y; y++)
