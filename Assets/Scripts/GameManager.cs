@@ -18,6 +18,7 @@ public class GameManager : MonoBehaviour
     public static event ChangeLevelEventHandler ChangeLevelEvent;
 
     // global static data
+    public static InputSystem_Actions inputActions;
     public static string level;
     public static Tilemap currentTilemap;
     public static FloorInformationScriptableObject floorInformation;
@@ -34,25 +35,19 @@ public class GameManager : MonoBehaviour
     private static string lastLevel = "";
     private Vector3Int lastRoomPosition;
     private Vector3Int roomPosition;
-    private InputSystem_Actions inputActions;
 
     void Awake()
     {
-        if (instance != null) 
-        {
-            Destroy(this);
-            return;
-        }
-
         instance = this;
+
         level = SaveManager.currentSaveData.level;
         lastLevel = "";
         sessionTime = 0;
         currentTilemap = null;
         floorInformation = null;
+        state = GameState.GAME;
 
-        if (instance == null) Debug.LogError("GameManager not created fully.");
-        else ChangeFloor(level);
+        ChangeFloor(level);
     }
 
     // Start is called before the first frame update
@@ -64,10 +59,11 @@ public class GameManager : MonoBehaviour
         inputActions = new InputSystem_Actions();
         inputActions.Enable();
 
+        inputActions.Player.Enable();
         inputActions.UI.Disable();
 
+        Time.timeScale = 1;
         Cursor.visible = false;
-        state = GameState.GAME;
     }
 
     // Update is called once per frame
@@ -100,15 +96,17 @@ public class GameManager : MonoBehaviour
     {
         PlayerController.AfterMoveEvent -= AfterMove;
 
-        // exists only if fully loaded scene
+        // Make sure to not create write save when not fully initalized -> user quits from main menu: start() never called
         if (inputActions != null)
         {
-            inputActions.Disable();
             SaveGame();
 
+            inputActions.Disable();
             inputActions.Dispose();
             inputActions = null;
         }
+
+        instance = null;
     }
 
     void OnApplicationFocus(bool hasFocus)
@@ -217,6 +215,7 @@ public class GameManager : MonoBehaviour
         while (!TransitionController.ReachedTarget())
             yield return null;
         
+        Time.timeScale = 1;
         SceneManager.LoadScene(GameUtils.MAIN_MENU_SCENE);
     }
 }

@@ -20,15 +20,11 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     [SerializeField] private GameObject meltingParticleEffect;
-    private InputSystem_Actions inputActions;
     private Vector3Int lastDirection = Vector3Int.zero;
     private float lastUsedTime = 0;
 
     void Start()
     {
-        inputActions = new InputSystem_Actions();
-        inputActions.Enable();
-
         spriteRenderer.enabled = false;
     }
     
@@ -36,7 +32,7 @@ public class FirewandController : MonoBehaviour, ITool
     {
         if (GameManager.state == GameManager.GameState.PAUSE) return;
         
-        bool currentlyActive = inputActions.Player.ActivateTool0.IsPressed();
+        bool currentlyActive = GameManager.inputActions.Player.ActivateTool0.IsPressed();
 
         spriteRenderer.enabled = currentlyActive;
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
@@ -48,7 +44,7 @@ public class FirewandController : MonoBehaviour, ITool
         }
 
         // below skipped if not active
-        Vector3Int controlDirection = Vector3Int.FloorToInt(inputActions.Player.Directional.ReadValue<Vector2>());
+        Vector3Int controlDirection = Vector3Int.FloorToInt(GameManager.inputActions.Player.Directional.ReadValue<Vector2>());
         if (controlDirection.x != 0)
             controlDirection = new Vector3Int(controlDirection.x, 0, 0);
         else if (controlDirection.y != 0)
@@ -57,18 +53,13 @@ public class FirewandController : MonoBehaviour, ITool
         if (
             controlDirection != Vector3.zero &&
             controlDirection != lastDirection &&
-            inputActions.Player.ActivateTool0.IsPressed()
+            GameManager.inputActions.Player.ActivateTool0.IsPressed()
         )
         {
             Use(controlDirection);
         }
         
         lastDirection = controlDirection;
-    }
-
-    void OnDestroy()
-    {
-        inputActions?.Disable();
     }
 
     void Use(Vector3Int direction)

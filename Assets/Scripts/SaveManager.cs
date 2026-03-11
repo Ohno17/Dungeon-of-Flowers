@@ -34,9 +34,10 @@ public class SaveManager : MonoBehaviour
         public int flowers = 0;
         public int maxFlowers = -1;
     }
-    // Data should be initialized as if it was at the start of a game, as a default file will be created with these values
     [System.Serializable] public class FileData
     {
+        // Default values
+
         public List<FloorData> floorData = new();
         public bool firewandUnlocked = false;
         public bool speedbootsUnlocked = false;
@@ -180,7 +181,10 @@ public class SaveManager : MonoBehaviour
 
     public static FileData CreateData(string name)
     {
-        currentSaveData.name = name;
+        currentSaveData = new()
+        {
+            name = name
+        };
         string filePath = GetFilePath(name);
         File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
         return currentSaveData;

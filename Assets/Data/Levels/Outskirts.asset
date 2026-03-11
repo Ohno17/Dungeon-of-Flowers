@@ -18,15 +18,9 @@ MonoBehaviour:
     zone:
       min: {x: 6, y: 2, z: 0}
       max: {x: 6, y: 2, z: 0}
-  - scene: Floor4
-    zone:
-      min: {x: 57, y: -31, z: 0}
-      max: {x: 57, y: -31, z: 0}
   spawns:
   - previous: EntrancePuzzle
     point: {x: 6, y: -2, z: 0}
-  - previous: Floor4
-    point: {x: 53, y: -33, z: 0}
   - previous: 
     point: {x: -1, y: -1, z: 0}
   tileInformation: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}

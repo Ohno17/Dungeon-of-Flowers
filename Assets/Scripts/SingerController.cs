@@ -28,7 +28,7 @@ public class SingerController : PushableController
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         
-        gameObject.SetActive(GameUtils.TileRoomPosition(mover.gridPosition) == Vector3Int.zero);
+        gameObject.SetActive(false);
     }
 
     void Update()

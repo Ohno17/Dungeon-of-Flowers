@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -38,7 +37,6 @@ public class LyreController : MonoBehaviour, ITool
         { Vector3Int.right + Vector3Int.up, 7 }
     };
     [SerializeField] private GameObject openDoorEffect;
-    private InputSystem_Actions inputActions;
     private List<int> lastPlayed = new();
     private Vector3Int currentDirection;
     private float lastChangedNote = 0;
@@ -48,9 +46,6 @@ public class LyreController : MonoBehaviour, ITool
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
-        
-        inputActions = new InputSystem_Actions();
-        inputActions.Enable();
 
         spriteRenderer.enabled = false;
     }
@@ -59,7 +54,7 @@ public class LyreController : MonoBehaviour, ITool
     {
         if (GameManager.state == GameManager.GameState.PAUSE) return;
 
-        bool currentlyActive = inputActions.Player.ActivateTool1.IsPressed();
+        bool currentlyActive = GameManager.inputActions.Player.ActivateTool1.IsPressed();
         spriteRenderer.enabled = currentlyActive;
 
         if (!currentlyActive)
@@ -69,7 +64,7 @@ public class LyreController : MonoBehaviour, ITool
         }
         
         // below skipped if not active
-        Vector2 controlDirection = inputActions.Player.Directional.ReadValue<Vector2>();
+        Vector2 controlDirection = GameManager.inputActions.Player.Directional.ReadValue<Vector2>();
         if (Mathf.Abs(controlDirection.x) < 0.5f) controlDirection.x = 0;
         if (Mathf.Abs(controlDirection.y) < 0.5f) controlDirection.y = 0;
         Vector3Int newDirection = new(Sign(controlDirection.x), Sign(controlDirection.y), 0);
@@ -93,11 +88,6 @@ public class LyreController : MonoBehaviour, ITool
         }
 
         MusicManager.ShouldNotPlay();
-    }
-
-    void OnDestroy()
-    {
-        inputActions?.Disable();
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)

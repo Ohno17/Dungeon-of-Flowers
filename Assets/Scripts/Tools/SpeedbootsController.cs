@@ -18,7 +18,6 @@ public class SpeedbootsController : MonoBehaviour, ITool
     public static int SPEEDY_MULTIPLIER = 2;
 
     public static bool available = false;
-    private InputSystem_Actions inputActions;
     private static List<Tile> skippable;
     
     void Awake()
@@ -26,23 +25,12 @@ public class SpeedbootsController : MonoBehaviour, ITool
         skippable = tilesData.skippableTiles;
     }
 
-    void Start()
-    {
-        inputActions = new InputSystem_Actions();
-        inputActions.Enable();
-    }
-
     void Update()
     {
         if (GameManager.state == GameManager.GameState.PAUSE) return;
         
-        if (inputActions.Player.ActivateDash.IsPressed()) PlayerController.moveDistance = SPEEDY_MULTIPLIER;
+        if (GameManager.inputActions.Player.ActivateDash.IsPressed()) PlayerController.moveDistance = SPEEDY_MULTIPLIER;
         else PlayerController.moveDistance = 1;
-    }
-
-    void OnDestroy()
-    {
-        inputActions?.Disable();
     }
 
     public static bool CanSkip(Tile type)

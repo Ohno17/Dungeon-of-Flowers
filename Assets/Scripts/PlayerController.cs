@@ -12,7 +12,6 @@ public class PlayerController : MonoBehaviour
     public float repeatRate = 0.13f;
     public GridMover mover;
 
-    private InputSystem_Actions inputActions;
     private float nextMoveTime = 0f;
     private bool isHolding = false;
     private Vector3Int currentMoveDirection = Vector3Int.zero; 
@@ -24,23 +23,17 @@ public class PlayerController : MonoBehaviour
         GameManager.ChangeLevelEvent += ChangeTilemap;
     }
 
-    void Start()
-    {
-        inputActions = new InputSystem_Actions();
-        inputActions.Enable();
-    }
-
     void Update()
     {
         bool currentCanMove = canMove && !(
             GameManager.state == GameManager.GameState.PAUSE ||
-            inputActions.Player.ActivateTool0.IsPressed() ||
-            inputActions.Player.ActivateTool1.IsPressed()
+            GameManager.inputActions.Player.ActivateTool0.IsPressed() ||
+            GameManager.inputActions.Player.ActivateTool1.IsPressed()
         );
 
         Vector3Int inputVector = Vector3Int.zero;
 
-        Vector2 controlDirection = inputActions.Player.Directional.ReadValue<Vector2>();
+        Vector2 controlDirection = GameManager.inputActions.Player.Directional.ReadValue<Vector2>();
         float h = controlDirection.x;
         float v = controlDirection.y;
 
@@ -72,7 +65,6 @@ public class PlayerController : MonoBehaviour
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
         GameManager.ChangeLevelEvent -= ChangeTilemap;
-        inputActions?.Disable();
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)

@@ -3,7 +3,6 @@ using UnityEngine;
 public class MusicManager : MonoBehaviour
 {
     [SerializeField] private AudioSource musicSource;
-    [SerializeField] private AudioClip music;
     [SerializeField] private AudioClip bossMusic;
     [SerializeField] private float volumeLerpSpeed = 0.9f;
     [SerializeField] private float silenceDelay = 1f;
@@ -14,18 +13,52 @@ public class MusicManager : MonoBehaviour
     private static float lastCalledShouldPlayBossTime = 0f;
     private bool shouldResetMusic = false;
     private bool bossMusicActivated = false;
+    private AudioClip floorMusic;
 
     void Start()
     {
+        GameManager.ChangeLevelEvent += OnLevelChanged;
+
         bossMusic.LoadAudioData();
         
-        musicSource.clip = music;
+        if (GameManager.floorInformation != null)
+        {
+            InitializeMusic(GameManager.floorInformation.music);
+        }
+    }
+
+    void OnDestroy()
+    {
+        GameManager.ChangeLevelEvent -= OnLevelChanged;
+    }
+
+    private void OnLevelChanged(string oldLevel)
+    {
+        InitializeMusic(GameManager.floorInformation.music);
+    }
+
+    private void InitializeMusic(AudioClip newMusic)
+    {
+        floorMusic = newMusic;
+        musicSource.clip = floorMusic;
         musicSource.loop = true;
         musicSource.Play();
+        targetVolume = 1f;
+        bossMusicActivated = false;
+        shouldResetMusic = false;
     }
 
     void Update()
     {
+        if (floorMusic == null) return;
+
+        if (GameManager.state == GameManager.GameState.PAUSE)
+        {
+            musicSource.Pause();
+            return;
+        }
+        else musicSource.UnPause();
+
         currentVolume = Mathf.Lerp(currentVolume, targetVolume, volumeLerpSpeed * Time.deltaTime);
         musicSource.volume = currentVolume;
 
@@ -34,7 +67,7 @@ public class MusicManager : MonoBehaviour
             targetVolume = 1;
             if (shouldResetMusic)
             {
-                musicSource.clip = music;
+                musicSource.clip = floorMusic;
                 musicSource.Play();
                 shouldResetMusic = false;
                 bossMusicActivated = false;
