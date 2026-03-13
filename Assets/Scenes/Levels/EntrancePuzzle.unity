@@ -30137,7 +30137,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d30967d2f7f1a70439f77f659d5f9d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
-  text: Use [J] to use the Fire Wand
+  text: Use the Fire Wand with [[button:tool0]] to melt blue ice in your way.
   offset: {x: -3.5, y: -1.5, z: 0}
   gridPosition: {x: 0, y: 0, z: 0}
   alreadyRead: 0

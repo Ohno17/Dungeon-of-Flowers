@@ -192,7 +192,7 @@ public class GameManager : MonoBehaviour
 
         // Finish
         PlayerController.canMove = true;
-        TransitionController.SetTarget(TransitionController.CLEAR);
+        instance.StartCoroutine(RevealAfterFrame());
         SaveGame();
     }
 
@@ -217,5 +217,11 @@ public class GameManager : MonoBehaviour
         
         Time.timeScale = 1;
         SceneManager.LoadScene(GameUtils.MAIN_MENU_SCENE);
+    }
+
+    static IEnumerator RevealAfterFrame()
+    {
+        yield return null;
+        TransitionController.SetTarget(TransitionController.CLEAR);
     }
 }

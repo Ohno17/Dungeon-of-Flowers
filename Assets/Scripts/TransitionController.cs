@@ -7,20 +7,21 @@ public class TransitionController : MonoBehaviour
     public const float CLEAR = 1f;
 
     [SerializeField] private Image transitionImage;
-    private static readonly float transitionLerpSpeed = 13f;
+    private static readonly float transitionLerpSpeed = 11f;
     private static Material transitionMaterial;
     private static float radiusTarget = COVER;
     private static float radius = COVER;
 
     public void Awake()
     {
-        DontDestroyOnLoad(gameObject);
-    }
-
-    public void Start()
-    {
-        if (transitionMaterial != null) Destroy(gameObject); // means it already happened
+        if (transitionMaterial != null) // means it already 
+        {
+            Destroy(gameObject);
+            return;
+        }
         transitionMaterial = transitionImage.material;
+
+        DontDestroyOnLoad(gameObject);
     }
 
     public void Update()

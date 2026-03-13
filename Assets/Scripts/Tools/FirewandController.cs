@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -16,16 +17,21 @@ public class FirewandController : MonoBehaviour, ITool
 
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private ParticleSystem chargeParticle;
     [SerializeField] private float lineRendererFadeCoefficient = 2f;
+    [SerializeField] private float chargeTimeNeeded = 2f;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     [SerializeField] private GameObject meltingParticleEffect;
+    private ParticleSystem.EmissionModule emission;
     private Vector3Int lastDirection = Vector3Int.zero;
     private float lastUsedTime = 0;
+    private float chargeTime = 0;
 
     void Start()
     {
         spriteRenderer.enabled = false;
+        emission = chargeParticle.emission;
     }
     
     void Update()
@@ -36,12 +42,19 @@ public class FirewandController : MonoBehaviour, ITool
 
         spriteRenderer.enabled = currentlyActive;
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
+        lineRenderer.widthCurve.SetKeys(new ReadOnlySpan<Keyframe>(new Keyframe[] {new(0, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime))), new(1, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)))}));
 
         if (!currentlyActive)
         {
+            if (chargeParticle.isPlaying) chargeParticle.Stop();
+            chargeTime = 0;
             lastDirection = Vector3Int.zero;
             return;
         }
+        if (!chargeParticle.isPlaying) chargeParticle.Play();
+
+        if (Time.time - lastUsedTime > 0.5) chargeTime += Time.deltaTime;
+        emission.rateOverTime = new ParticleSystem.MinMaxCurve(10 + 60 * Math.Min(chargeTime / chargeTimeNeeded, 1));
 
         // below skipped if not active
         Vector3Int controlDirection = Vector3Int.FloorToInt(GameManager.inputActions.Player.Directional.ReadValue<Vector2>());
@@ -57,6 +70,7 @@ public class FirewandController : MonoBehaviour, ITool
         )
         {
             Use(controlDirection);
+            chargeTime = 0;
         }
         
         lastDirection = controlDirection;

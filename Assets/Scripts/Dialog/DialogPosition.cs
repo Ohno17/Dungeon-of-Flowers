@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Tilemaps;
 
 public class DialogPosition : MonoBehaviour
@@ -27,9 +28,9 @@ public class DialogPosition : MonoBehaviour
     string ProcessText(string text)
     {
         return text
-            .Replace("[button:tool0]", GameManager.inputActions.Player.ActivateTool0.name)
-            .Replace("[button:tool1]", GameManager.inputActions.Player.ActivateTool1.name)
-            .Replace("[button:dash]", GameManager.inputActions.Player.ActivateDash.name)
+            .Replace("[button:tool0]", GameManager.inputActions.Player.ActivateTool0.GetBindingDisplayString())
+            .Replace("[button:tool1]", GameManager.inputActions.Player.ActivateTool1.GetBindingDisplayString())
+            .Replace("[button:dash]", GameManager.inputActions.Player.ActivateDash.GetBindingDisplayString())
             .Replace("[flowers:floor]", SaveManager.currentSaveData.GetCurrentFlowersString())
             .Replace("[flowers:all]", SaveManager.currentSaveData.GetOverallFlowersString());
     }

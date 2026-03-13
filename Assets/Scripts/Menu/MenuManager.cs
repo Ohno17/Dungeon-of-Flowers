@@ -22,8 +22,7 @@ public class MenuManager : MonoBehaviour
         loadSceneOperation = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("MainScene");
         loadSceneOperation.allowSceneActivation = false;
 
-        TransitionController.SetTarget(TransitionController.CLEAR);
-
+        StartCoroutine(RevealAfterFrame());
         StartCoroutine(SetSelectedAfterFrames(bgFirstFocus));
     }
 
@@ -56,12 +55,18 @@ public class MenuManager : MonoBehaviour
         if (playFirstSaveFocus == null) playFirstSaveFocus = controller.GetRegularFirstFocus();
     }
 
-    IEnumerator SetSelectedAfterFrames(GameObject obj)
+    static IEnumerator SetSelectedAfterFrames(GameObject obj)
     {
         yield return null;
         EventSystem.current.SetSelectedGameObject(null);
         yield return null;
         EventSystem.current.SetSelectedGameObject(obj);
+    }
+
+    static IEnumerator RevealAfterFrame()
+    {
+        yield return null;
+        TransitionController.SetTarget(TransitionController.CLEAR);
     }
     
     public void OpenSaves()
