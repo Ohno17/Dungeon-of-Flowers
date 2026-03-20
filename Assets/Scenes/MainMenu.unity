@@ -1487,7 +1487,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1000
   m_TargetDisplay: 0
 --- !u!114 &851042818
 MonoBehaviour:
@@ -2419,7 +2419,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: c94bbd0a5027c3a4aaff189f277e5619, type: 3}
+  m_Resource: {fileID: 8300000, guid: 109cefe66d291564682c27822209643e, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -3587,6 +3587,6 @@ SceneRoots:
   - {fileID: 1111452432}
   - {fileID: 1587868242}
   - {fileID: 1351399075}
-  - {fileID: 635552944}
   - {fileID: 1781309257}
+  - {fileID: 635552944}
   - {fileID: 851042814}

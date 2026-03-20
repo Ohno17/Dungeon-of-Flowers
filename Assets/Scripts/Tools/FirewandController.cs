@@ -19,10 +19,11 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private ParticleSystem chargeParticle;
     [SerializeField] private float lineRendererFadeCoefficient = 2f;
-    [SerializeField] private float chargeTimeNeeded = 2f;
+    [SerializeField] private float chargeTimeNeeded = 0.5f;
     [SerializeField] private Tile meltedType;
     [SerializeField] private Tile meltableTile;
     [SerializeField] private GameObject meltingParticleEffect;
+    [SerializeField] private GameObject hitParticleEffect;
     private ParticleSystem.EmissionModule emission;
     private Vector3Int lastDirection = Vector3Int.zero;
     private float lastUsedTime = 0;
@@ -54,7 +55,8 @@ public class FirewandController : MonoBehaviour, ITool
         if (!chargeParticle.isPlaying) chargeParticle.Play();
 
         if (Time.time - lastUsedTime > 0.5) chargeTime += Time.deltaTime;
-        emission.rateOverTime = new ParticleSystem.MinMaxCurve(10 + 60 * Math.Min(chargeTime / chargeTimeNeeded, 1));
+        emission.rateOverTime = new ParticleSystem.MinMaxCurve(10 + 60 * Math.Min(chargeTime / 2, 1));
+        if (chargeTime < chargeTimeNeeded) return;
 
         // below skipped if not active
         Vector3Int controlDirection = Vector3Int.FloorToInt(GameManager.inputActions.Player.Directional.ReadValue<Vector2>());
@@ -91,6 +93,8 @@ public class FirewandController : MonoBehaviour, ITool
         lineRenderer.positionCount = points.Length;
         lineRenderer.SetPositions(points);
 
+        Instantiate(hitParticleEffect, new Vector3(hit.point.x, hit.point.y, -1), Quaternion.LookRotation(new Vector3(hit.normal.x, hit.normal.y, 0)));
+
         Vector3Int tilePosition = Vector3Int.FloorToInt((Vector3)hit.point + ((Vector3)direction / 2));
         Tile tile = (Tile)GameManager.currentTilemap.GetTile(tilePosition);
         
@@ -101,15 +105,9 @@ public class FirewandController : MonoBehaviour, ITool
             SaveManager.currentSaveData.SetOverrideTile(tilePosition, meltedType);
         }
 
-        foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
-        {
-            BoxController box = gameObject.GetComponent<BoxController>();
-            if (box == null) continue;
-            
-            if (box.mover.gridPosition == tilePosition)
-            {
-                box.SetBurning(true);
-            }
-        }
+        if (hit.transform.gameObject.TryGetComponent<BoxController>(out var box))
+            box.SetBurning(true);
+        else if (hit.transform.gameObject.TryGetComponent<EnemyController>(out var enemy))
+            enemy.Hit();
     }
 }

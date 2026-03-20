@@ -11,11 +11,8 @@ public class FloorInformationHolder : MonoBehaviour
     // gizmo draw tile zone as a grid of cubes. return the world pos center of the zone
     Vector3 DrawTileZoneGizmo(TileZone zone)
     {
-        Gizmos.color = Color.red;
         Vector3 center = (tilemap.GetCellCenterWorld(zone.min) + tilemap.GetCellCenterWorld(zone.max)) / 2;
-
         Gizmos.DrawWireCube(center, new Vector3(zone.max.x - zone.min.x + 1, zone.max.y - zone.min.y + 1, 1));
-
         return center;
     }
 
@@ -32,7 +29,7 @@ public class FloorInformationHolder : MonoBehaviour
 
         if (floorInformation.exits != null)
         {
-            Handles.color = Color.red;
+            Gizmos.color = Color.red;
             foreach (var changeZone in floorInformation.exits)
             {
                 Vector3 center = DrawTileZoneGizmo(changeZone.zone);
@@ -40,10 +37,19 @@ public class FloorInformationHolder : MonoBehaviour
             }
         }
 
+        if (floorInformation.triggers != null)
+        {
+            Gizmos.color = Color.cyan;
+            foreach (var trigger in floorInformation.triggers)
+            {
+                Vector3 center = DrawTileZoneGizmo(trigger.zone);
+                Handles.Label(center + Vector3.back, trigger.gameObjectName, style);
+            }
+        }
+
         if (floorInformation.spawns != null)
         {
             Gizmos.color = Color.green;
-            Handles.color = Color.green;
             foreach (var enterPoint in floorInformation.spawns)
             {
                 Vector3 worldPos = tilemap.GetCellCenterWorld(enterPoint.point);

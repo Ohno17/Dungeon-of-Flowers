@@ -108,9 +108,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   mover: {fileID: 1732775439810102460}
-  tilemap: {fileID: 0}
-  meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
-  meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
   spriteRenderer: {fileID: 963565304565186342}
   flammable: 1
   fireParticleEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
@@ -127,12 +124,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f011a470ce7d6848bb9a003d2abd7c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GridMover
-  grid: {fileID: 0}
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 15
   offset: {x: 0, y: 0, z: 0}
+  bigMoveEffect: {fileID: 4770260747656180597, guid: 9b761a016b32abc49acbbbfbd058fdd2, type: 3}
 --- !u!61 &2346292890711897266
 BoxCollider2D:
   m_ObjectHideFlags: 0

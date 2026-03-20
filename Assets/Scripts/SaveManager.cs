@@ -42,6 +42,10 @@ public class SaveManager : MonoBehaviour
         public bool firewandUnlocked = false;
         public bool speedbootsUnlocked = false;
         public bool lyreUnlocked = false;
+
+        public bool wakeUpCutscene = false;
+        public bool outskirtsFirstEnemyArena = false;
+
         public string level = GameUtils.FIRST_LEVEL_SCENE;
         public float playTime = 0;
         public string name = "New Save";

@@ -1,5 +1,5 @@
+using System;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 public class GridMover : MonoBehaviour
 {
@@ -9,6 +9,7 @@ public class GridMover : MonoBehaviour
     
     [SerializeField] private float lerpSpeed = 15f;
     [SerializeField] private Vector3 offset;
+    [SerializeField] private GameObject bigMoveEffect;
     private Vector3 targetWorldPosition;
     private Grid grid;
 
@@ -45,6 +46,11 @@ public class GridMover : MonoBehaviour
     {
         gridPosition += direction;
         targetWorldPosition = grid.GetCellCenterWorld(gridPosition) + offset;
+
+        if (bigMoveEffect != null && direction.sqrMagnitude >= 2)
+        {
+            Instantiate(bigMoveEffect, gameObject.transform.position + (direction / 2) + Vector3.back * 3, Quaternion.Euler(0, 0, 90 + Mathf.Rad2Deg * Mathf.Atan2(direction.y, direction.x)));
+        }
     }
 
     public void SetPosition(Vector3Int position)

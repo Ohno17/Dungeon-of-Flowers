@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class DialogPositionManager : MonoBehaviour
 {
-    [SerializeField] private DialogBubbleController dialogBubble;
+    public DialogBubbleController dialogBubble;
     private bool lastTimeLooked = false;
     
     void Start()

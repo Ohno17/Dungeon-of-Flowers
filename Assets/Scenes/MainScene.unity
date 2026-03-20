@@ -1169,6 +1169,7 @@ MonoBehaviour:
   worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 5
   offset: {x: -0.5, y: -0.5, z: -10}
+  bigMoveEffect: {fileID: 0}
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1736,7 +1737,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 999
   m_TargetDisplay: 0
 --- !u!224 &856159626
 RectTransform:
@@ -1901,6 +1902,7 @@ MonoBehaviour:
   worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 8
   offset: {x: 0, y: 0, z: -0.5}
+  bigMoveEffect: {fileID: 4770260747656180597, guid: 9b761a016b32abc49acbbbfbd058fdd2, type: 3}
 --- !u!82 &923464431
 AudioSource:
   m_ObjectHideFlags: 0
@@ -7327,7 +7329,7 @@ GameObject:
   - component: {fileID: 1321623988}
   m_Layer: 0
   m_Name: Level Managers
-  m_TagString: Untagged
+  m_TagString: GameController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
@@ -7608,6 +7610,7 @@ MonoBehaviour:
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
   meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
   meltingParticleEffect: {fileID: 5749822718584808050, guid: b5cef9e03e12ca6409a3ce93de192ab4, type: 3}
+  hitParticleEffect: {fileID: 1537205449393284107, guid: 2d6bbc2297d93cc4ca0949658f59e753, type: 3}
 --- !u!212 &1596632140
 SpriteRenderer:
   m_ObjectHideFlags: 0

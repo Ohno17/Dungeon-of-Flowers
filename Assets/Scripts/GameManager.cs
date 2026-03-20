@@ -96,7 +96,7 @@ public class GameManager : MonoBehaviour
     {
         PlayerController.AfterMoveEvent -= AfterMove;
 
-        // Make sure to not create write save when not fully initalized -> user quits from main menu: start() never called
+        // do not write save when not fully initalized -> user quits from main menu: start() never called
         if (inputActions != null)
         {
             SaveGame();
@@ -121,17 +121,25 @@ public class GameManager : MonoBehaviour
 
     void OnApplicationQuit()
     {
-        if (sessionTime > 0) SaveGame();
+        SaveGame();
     }
 
     void AfterMove(object sender, Vector3Int newPosition)
     {
-        foreach (FloorInformationScriptableObject.SceneChangeExit exit in floorInformation.exits)
+        foreach (var exit in floorInformation.exits)
         {
             if (exit.zone.IsWithinBounds(newPosition))
             {
                 ChangeFloor(exit.scene);
                 return;
+            }
+        }
+
+        foreach (var trigger in floorInformation.triggers)
+        {
+            if (trigger.zone.IsWithinBounds(newPosition))
+            {
+                StartCoroutine(GameObject.Find(trigger.gameObjectName).GetComponent<ITriggerable>().Trigger());
             }
         }
 
