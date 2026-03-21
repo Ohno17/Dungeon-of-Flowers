@@ -10,6 +10,7 @@ public class PlayerController : MonoBehaviour
     public static bool canMove = true;
     public float holdDelay = 0.5f;
     public float repeatRate = 0.13f;
+    public HealthController health;
     public GridMover mover;
 
     private float nextMoveTime = 0f;
@@ -21,6 +22,9 @@ public class PlayerController : MonoBehaviour
         GameManager.ChangeRoomEvent += ChangeRoom;
         GameManager.PuzzleResetEvent += PuzzleReset;
         GameManager.ChangeLevelEvent += ChangeTilemap;
+
+        health.DiedEvent += Died;
+        health.DamagedEvent += Damaged;
     }
 
     void Update()
@@ -65,6 +69,9 @@ public class PlayerController : MonoBehaviour
         GameManager.ChangeRoomEvent -= ChangeRoom;
         GameManager.PuzzleResetEvent -= PuzzleReset;
         GameManager.ChangeLevelEvent -= ChangeTilemap;
+
+        health.DiedEvent -= Died;
+        health.DamagedEvent -= Damaged;
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
@@ -82,6 +89,16 @@ public class PlayerController : MonoBehaviour
         Vector3Int spawnPos = GameManager.floorInformation.GetSceneChangeSpawnPosition(oldLevel);
         Teleport(spawnPos);
         mover.initalPosition = spawnPos;
+    }
+
+    void Damaged()
+    {
+        Debug.Log(health.Percentage);
+    }
+
+    void Died()
+    {
+        // TODO: Die
     }
 
     static int Sign(float number)

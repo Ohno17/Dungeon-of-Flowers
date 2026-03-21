@@ -26,7 +26,7 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
         Instantiate(spawnParticle, transform.position + new Vector3(-4, 0) + Vector3.back * 3, Quaternion.identity);
         yield return spawnDelay;
         enemy = Instantiate(enemyObject, transform.position + new Vector3(-4, 0), Quaternion.identity).GetComponent<EnemyController>();
-        enemy.DiedEvent += OnEnemyDefeat;
+        enemy.health.DiedEvent += OnEnemyDefeat;
         enemy.canMove = false;
         yield return spawnDelay;
 
@@ -53,7 +53,7 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
     void OnEnemyDefeat()
     {
         didDefeat = true;
-        enemy.DiedEvent -= OnEnemyDefeat;
+        enemy.health.DiedEvent -= OnEnemyDefeat;
     }
 
 }

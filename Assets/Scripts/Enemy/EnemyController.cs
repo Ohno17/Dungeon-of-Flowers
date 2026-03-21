@@ -3,13 +3,16 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    public delegate void DiedEventHandler();
-    public event DiedEventHandler DiedEvent;
-
     public bool canMove = true;
+    public HealthController health;
     public GridMover mover;
     [SerializeField] private PlayerController target;
     private float moveTimer = 0f;
+
+    void Awake()
+    {
+        health.DiedEvent += OnDied;
+    }
 
     void Start()
     {
@@ -30,16 +33,15 @@ public class EnemyController : MonoBehaviour
 
                 if (target.mover.gridPosition == mover.gridPosition)
                 {
-                    
+                    target.health.Damage(1);
                 }
             }
         }
     }
 
-    public void Hit()
+    public void OnDied()
     {
-        DiedEvent?.Invoke();
-        DiedEvent = null;
+        health.DiedEvent -= OnDied;
         Destroy(gameObject);
     }
 
