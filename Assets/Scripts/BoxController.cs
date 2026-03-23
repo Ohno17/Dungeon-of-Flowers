@@ -11,6 +11,7 @@ public class BoxController : PushableController
     [Header("Box Fields")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private bool flammable = true;
+    [SerializeField] private GameObject meltingParticleEffect;
     [SerializeField] private GameObject fireParticleEffect;
     [SerializeField] private ParticleSystem fireParticleSystem;
     private TilesScriptableObject tilesInformation;
@@ -91,11 +92,13 @@ public class BoxController : PushableController
 
     void TryMeltIce(Vector3Int direction)
     {
-        Tile tile = (Tile)GameManager.currentTilemap.GetTile(mover.gridPosition + direction);
+        Vector3Int tilePosition = mover.gridPosition + direction;
+        Tile tile = (Tile)GameManager.currentTilemap.GetTile(tilePosition);
         if (tile == tilesInformation.meltableTile)
         {
-            GameManager.currentTilemap.SetTile(mover.gridPosition + direction, tilesInformation.meltedType);
-            SaveManager.currentSaveData.SetOverrideTile(mover.gridPosition + direction, tilesInformation.meltedType);
+            Instantiate(meltingParticleEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+            GameManager.currentTilemap.SetTile(tilePosition, tilesInformation.meltedType);
+            SaveManager.currentSaveData.SetOverrideTile(tilePosition, tilesInformation.meltedType);
         }
     }
 

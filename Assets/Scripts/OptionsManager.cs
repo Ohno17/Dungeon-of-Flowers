@@ -1,0 +1,62 @@
+using System.IO;
+using UnityEngine;
+using UnityEngine.Audio;
+
+public class OptionsManager : MonoBehaviour
+{
+    public static OptionsData currentOptionsData = new();
+    [System.Serializable] public class OptionsData
+    {
+        public float masterVolume = 0;
+        public float musicVolume = 0;
+        public float fxVolume = 0;
+        public bool pauseOnUnfocus = true;
+        public string actionOverrides = "";
+    }
+    [SerializeField] private AudioMixer audioMixer;
+    private static bool completedSetup = false;
+    private static AudioMixer audioMixerStatic;
+    void Awake()
+    {
+        // Create inital file or read existing file
+        if (DoesFileExist())
+        {
+            string json = File.ReadAllText(GetOptionsFilePath());
+            currentOptionsData = JsonUtility.FromJson<OptionsData>(json);
+        }
+        else File.WriteAllText(GetOptionsFilePath(), JsonUtility.ToJson(currentOptionsData));
+
+        if (completedSetup) return;
+
+        audioMixerStatic = audioMixer;
+
+        completedSetup = true;
+    }
+
+    void Start()
+    {
+        ApplyVolumeOptions();
+    }
+
+    public static void ApplyVolumeOptions()
+    {
+        audioMixerStatic.SetFloat("MasterVolume", currentOptionsData.masterVolume);
+        audioMixerStatic.SetFloat("MusicVolume", currentOptionsData.musicVolume);
+        audioMixerStatic.SetFloat("FXVolume", currentOptionsData.fxVolume);
+    }
+
+    public static bool DoesFileExist()
+    {
+        return File.Exists(GetOptionsFilePath());
+    }
+
+    public static string GetOptionsFilePath()
+    {
+        return Path.Combine(Application.persistentDataPath, "options.json");
+    }
+
+    public static void SaveData()
+    {
+        File.WriteAllText(GetOptionsFilePath(), JsonUtility.ToJson(currentOptionsData));
+    }
+}

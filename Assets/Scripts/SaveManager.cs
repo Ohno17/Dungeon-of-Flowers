@@ -157,11 +157,9 @@ public class SaveManager : MonoBehaviour
 
     void Awake()
     {
-        if (completedSetup)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (completedSetup) return;
+
+        Directory.CreateDirectory(GetSaveFolderPath());
 
         for (int i = 0; i < tiles.Count(); i++)
         {
@@ -170,17 +168,21 @@ public class SaveManager : MonoBehaviour
         reverseTileSerializedNames = tileSerializedNamesStatic.ToDictionary((i) => i.Value, (i) => i.Key);
 
         completedSetup = true;
-        Destroy(gameObject);
     }
 
     public static bool DoesFileExist(string name)
     {
-        return File.Exists(GetFilePath(name));
+        return File.Exists(GetSaveFilePath(name));
     }
 
-    public static string GetFilePath(string name)
+    public static string GetSaveFolderPath()
     {
-        return Path.Combine(Application.persistentDataPath, name + ".json");
+        return Path.Combine(Application.persistentDataPath, "saves");
+    }
+
+    public static string GetSaveFilePath(string name)
+    {
+        return Path.Combine(GetSaveFolderPath(), name + ".json");
     }
 
     public static FileData CreateData(string name)
@@ -189,8 +191,7 @@ public class SaveManager : MonoBehaviour
         {
             name = name
         };
-        string filePath = GetFilePath(name);
-        File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
+        File.WriteAllText(GetSaveFilePath(name), JsonUtility.ToJson(currentSaveData));
         return currentSaveData;
     }
 
@@ -202,7 +203,7 @@ public class SaveManager : MonoBehaviour
         currentSaveData.lyreUnlocked = LyreController.available;
         currentSaveData.playTime += timeSinceLastSave;
         
-        string filePath = GetFilePath(currentSaveData.name);
+        string filePath = GetSaveFilePath(currentSaveData.name);
         File.WriteAllText(filePath, JsonUtility.ToJson(currentSaveData));
     }
 }

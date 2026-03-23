@@ -5,6 +5,8 @@ public class PlayerController : MonoBehaviour
 {
     public delegate void AfterMoveEventHandler(object sender, Vector3Int newPosition);
     public static event AfterMoveEventHandler AfterMoveEvent;
+    public delegate void DiedEventHandler();
+    public static event DiedEventHandler DiedEvent;
 
     public static int moveDistance = 1;
     public static bool canMove = true;
@@ -98,7 +100,9 @@ public class PlayerController : MonoBehaviour
 
     void Died()
     {
-        // TODO: Die
+        mover.ResetPosition();
+        health.points = health.maxPoints;
+        DiedEvent?.Invoke();
     }
 
     static int Sign(float number)

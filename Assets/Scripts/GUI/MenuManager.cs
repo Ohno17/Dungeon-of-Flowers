@@ -28,7 +28,7 @@ public class MenuManager : MonoBehaviour
 
     void LoadAllSaves()
     {
-        string[] filePaths = Directory.GetFiles(Application.persistentDataPath, "*.json");
+        string[] filePaths = Directory.GetFiles(SaveManager.GetSaveFolderPath(), "*.json");
         foreach (string filePath in filePaths)
         {
             try 
@@ -112,8 +112,8 @@ public class MenuManager : MonoBehaviour
 
     public void RenameFile(string oldName, SaveManager.FileData data)
     {
-        string newPath = SaveManager.GetFilePath(data.name);
-        File.Move(SaveManager.GetFilePath(oldName), newPath);
+        string newPath = SaveManager.GetSaveFilePath(data.name);
+        File.Move(SaveManager.GetSaveFilePath(oldName), newPath);
         File.WriteAllText(newPath, JsonUtility.ToJson(data));
     }
 
@@ -137,7 +137,7 @@ public class MenuManager : MonoBehaviour
 
     public void DeleteFile(SaveManager.FileData data)
     {
-        File.Delete(SaveManager.GetFilePath(data.name));
+        File.Delete(SaveManager.GetSaveFilePath(data.name));
         StartCoroutine(ScanSaveEntriesForFirstSelectable());
     }
 

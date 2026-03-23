@@ -110,6 +110,7 @@ MonoBehaviour:
   mover: {fileID: 1732775439810102460}
   spriteRenderer: {fileID: 963565304565186342}
   flammable: 1
+  meltingParticleEffect: {fileID: 5749822718584808050, guid: b5cef9e03e12ca6409a3ce93de192ab4, type: 3}
   fireParticleEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
   fireParticleSystem: {fileID: 7463178090073228227}
 --- !u!114 &1732775439810102460

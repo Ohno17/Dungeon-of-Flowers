@@ -57,6 +57,7 @@ public class GameManager : MonoBehaviour
         roomPosition = Vector3Int.zero;
 
         inputActions = new InputSystem_Actions();
+        inputActions.LoadBindingOverridesFromJson(OptionsManager.currentOptionsData.actionOverrides);
         inputActions.Enable();
 
         inputActions.Player.Enable();
@@ -115,6 +116,8 @@ public class GameManager : MonoBehaviour
 
     void OnApplicationFocus(bool hasFocus)
     {
+        if (!OptionsManager.currentOptionsData.pauseOnUnfocus) return;
+
         if (!hasFocus && state != GameState.PAUSE)
         {
             state = GameState.PAUSE;

@@ -15,11 +15,14 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
     [SerializeField] private Tilemap tilemap;
     private EnemyController enemy;
     private bool didDefeat = false;
+    private bool shouldReset = false;
    
     public IEnumerator Trigger()
     {
         if (SaveManager.currentSaveData.outskirtsFirstEnemyArena) yield break;
         SaveManager.currentSaveData.outskirtsFirstEnemyArena = true;
+
+        PlayerController.DiedEvent += OnPlayerDefeat;
 
         GameManager.inputActions.Player.Disable();
 
@@ -33,7 +36,15 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
         GameManager.inputActions.Player.Enable();
         enemy.canMove = true;
 
-        while (!didDefeat) yield return checkDelay;
+        while (!didDefeat)
+        {
+            yield return checkDelay;
+            if (shouldReset)
+            {
+                shouldReset = false;
+                yield break;
+            }
+        }
 
         Vector3Int upperTileLocation = tilemap.layoutGrid.WorldToCell(transform.position);
         Vector3Int lowerTileLocation = upperTileLocation + new Vector3Int(0, -1);
@@ -50,10 +61,23 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
         GameManager.inputActions.Player.Enable();
     }
 
+    void OnPlayerDefeat()
+    {
+        enemy.health.DiedEvent -= OnEnemyDefeat;
+        Destroy(enemy);
+
+        shouldReset = true;
+
+        SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
+        PlayerController.DiedEvent -= OnPlayerDefeat;
+    }
+
     void OnEnemyDefeat()
     {
         didDefeat = true;
+        
         enemy.health.DiedEvent -= OnEnemyDefeat;
+        PlayerController.DiedEvent -= OnPlayerDefeat;
     }
 
 }
