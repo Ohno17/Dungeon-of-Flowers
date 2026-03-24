@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -13,16 +12,25 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
     [SerializeField] private GameObject unlockParticle;
     [SerializeField] private GameObject spawnParticle;
     [SerializeField] private Tilemap tilemap;
+    [SerializeField] private Tile blockType;
+    [SerializeField] private TileZone previousDoor;
+    [SerializeField] private TileZone nextDoor;
     private EnemyController enemy;
-    private bool didDefeat = false;
-    private bool shouldReset = false;
-   
+
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        previousDoor.DrawGizmo(tilemap);
+        nextDoor.DrawGizmo(tilemap);
+    }
+
     public IEnumerator Trigger()
     {
         if (SaveManager.currentSaveData.outskirtsFirstEnemyArena) yield break;
         SaveManager.currentSaveData.outskirtsFirstEnemyArena = true;
 
         PlayerController.DiedEvent += OnPlayerDefeat;
+        GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().mover.initalPosition.x = previousDoor.min.x + 1; // make sure player not stuck in door
 
         GameManager.inputActions.Player.Disable();
 
@@ -33,40 +41,26 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
         enemy.canMove = false;
         yield return spawnDelay;
 
-        GameManager.inputActions.Player.Enable();
-        enemy.canMove = true;
-
-        while (!didDefeat)
+        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {
-            yield return checkDelay;
-            if (shouldReset)
-            {
-                shouldReset = false;
-                yield break;
-            }
+            tilemap.SetTile(tilePosition, blockType);
+            Instantiate(doorParticles, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         }
 
-        Vector3Int upperTileLocation = tilemap.layoutGrid.WorldToCell(transform.position);
-        Vector3Int lowerTileLocation = upperTileLocation + new Vector3Int(0, -1);
-
-        tilemap.SetTile(upperTileLocation, GameManager.floorInformation.tileInformation.blankType);
-        tilemap.SetTile(lowerTileLocation, GameManager.floorInformation.tileInformation.blankType);
-        SaveManager.currentSaveData.SetOverrideTile(upperTileLocation, GameManager.floorInformation.tileInformation.blankType);
-        SaveManager.currentSaveData.SetOverrideTile(lowerTileLocation, GameManager.floorInformation.tileInformation.blankType);
-
-        Instantiate(doorParticles, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(upperTileLocation) + Vector3.back * 3, Quaternion.identity);
-        Instantiate(doorParticles, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(lowerTileLocation) + Vector3.back * 3, Quaternion.identity);
-        Instantiate(unlockParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(lowerTileLocation) + Vector3.back * 3 + Vector3.up * 0.5f, Quaternion.identity);
-
         GameManager.inputActions.Player.Enable();
+        enemy.canMove = true;
     }
 
     void OnPlayerDefeat()
     {
         enemy.health.DiedEvent -= OnEnemyDefeat;
-        Destroy(enemy);
+        Destroy(enemy.gameObject);
 
-        shouldReset = true;
+        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            Instantiate(doorParticles, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
 
         SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
         PlayerController.DiedEvent -= OnPlayerDefeat;
@@ -74,8 +68,19 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
 
     void OnEnemyDefeat()
     {
-        didDefeat = true;
-        
+        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            Instantiate(doorParticles, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
+        foreach (Vector3Int tilePosition in nextDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            SaveManager.currentSaveData.SetOverrideTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            Instantiate(doorParticles, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
+        Instantiate(unlockParticle, nextDoor.GetWorldCenterPoint(tilemap) + Vector3.back * 3, Quaternion.identity);
+
         enemy.health.DiedEvent -= OnEnemyDefeat;
         PlayerController.DiedEvent -= OnPlayerDefeat;
     }

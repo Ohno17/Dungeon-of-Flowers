@@ -754,7 +754,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
   text: Use the boots with [[button:dash]] to traverse spiky vines.
-  offset: {x: -3.12, y: 0, z: 0}
+  offset: {x: -4.59, y: 0.43, z: 0}
   gridPosition: {x: 0, y: 0, z: 0}
   alreadyRead: 0
   disableAfterRead: 0
@@ -792,6 +792,13 @@ MonoBehaviour:
   unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
   spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
   tilemap: {fileID: 1829663334}
+  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
+  previousDoor:
+    min: {x: 27, y: -1, z: 0}
+    max: {x: 27, y: 0, z: 0}
+  nextDoor:
+    min: {x: 44, y: -1, z: 0}
+    max: {x: 44, y: 0, z: 0}
 --- !u!4 &1384060395
 Transform:
   m_ObjectHideFlags: 0
@@ -32714,7 +32721,7 @@ MonoBehaviour:
   offset: {x: -3.12, y: 0, z: 0}
   gridPosition: {x: 0, y: 0, z: 0}
   alreadyRead: 0
-  disableAfterRead: 0
+  disableAfterRead: 1
 --- !u!1 &1986918081
 GameObject:
   m_ObjectHideFlags: 0

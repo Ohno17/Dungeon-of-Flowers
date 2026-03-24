@@ -20,11 +20,16 @@ public class HealthController : MonoBehaviour
     {
         points = maxPoints;
     }
+
+    public void SetPoints(int points)
+    {
+        this.points = points;
+        DamagedEvent?.Invoke();
+    }
     
     public void Damage(int points)
     {
-        this.points -= points;
-        DamagedEvent?.Invoke();
+        SetPoints(this.points - points);
         if (this.points <= 0) DiedEvent?.Invoke();
     }
 }

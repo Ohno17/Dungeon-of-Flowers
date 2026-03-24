@@ -1,8 +1,11 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour
 {
+    private static readonly WaitForSeconds deathDelay = new(0.5f);
+
     public delegate void AfterMoveEventHandler(object sender, Vector3Int newPosition);
     public static event AfterMoveEventHandler AfterMoveEvent;
     public delegate void DiedEventHandler();
@@ -100,9 +103,21 @@ public class PlayerController : MonoBehaviour
 
     void Died()
     {
+        StartCoroutine(FinishDied());
+    }
+
+    IEnumerator FinishDied()
+    {
+        Time.timeScale = 0;
+        yield return deathDelay;
+        TransitionController.SetTarget(TransitionController.COVER);
+        while (!TransitionController.ReachedTarget())
+            yield return null;
+        Time.timeScale = 1;
         mover.ResetPosition();
-        health.points = health.maxPoints;
+        health.SetPoints(health.maxPoints);
         DiedEvent?.Invoke();
+        TransitionController.SetTarget(TransitionController.CLEAR);
     }
 
     static int Sign(float number)

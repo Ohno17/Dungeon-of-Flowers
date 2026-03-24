@@ -1,20 +1,11 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Tilemaps;
-using static FloorInformationScriptableObject;
 
 public class FloorInformationHolder : MonoBehaviour
 {
     public FloorInformationScriptableObject floorInformation;
     public Tilemap tilemap;
-
-    // gizmo draw tile zone as a grid of cubes. return the world pos center of the zone
-    Vector3 DrawTileZoneGizmo(TileZone zone)
-    {
-        Vector3 center = (tilemap.GetCellCenterWorld(zone.min) + tilemap.GetCellCenterWorld(zone.max)) / 2;
-        Gizmos.DrawWireCube(center, new Vector3(zone.max.x - zone.min.x + 1, zone.max.y - zone.min.y + 1, 1));
-        return center;
-    }
 
     void OnDrawGizmos()
     {
@@ -32,7 +23,8 @@ public class FloorInformationHolder : MonoBehaviour
             Gizmos.color = Color.red;
             foreach (var changeZone in floorInformation.exits)
             {
-                Vector3 center = DrawTileZoneGizmo(changeZone.zone);
+                changeZone.zone.DrawGizmo(tilemap);
+                Vector3 center = changeZone.zone.GetWorldCenterPoint(tilemap);
                 Handles.Label(center + Vector3.back, changeZone.scene, style);
             }
         }
@@ -42,7 +34,8 @@ public class FloorInformationHolder : MonoBehaviour
             Gizmos.color = Color.cyan;
             foreach (var trigger in floorInformation.triggers)
             {
-                Vector3 center = DrawTileZoneGizmo(trigger.zone);
+                trigger.zone.DrawGizmo(tilemap);
+                Vector3 center = trigger.zone.GetWorldCenterPoint(tilemap);
                 Handles.Label(center + Vector3.back, trigger.gameObjectName, style);
             }
         }

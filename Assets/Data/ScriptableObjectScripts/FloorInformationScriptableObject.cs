@@ -5,18 +5,6 @@ using UnityEngine;
 public class FloorInformationScriptableObject : ScriptableObject
 {
     public AudioClip music;
-    [System.Serializable] public class TileZone
-    {
-        public Vector3Int min;
-        public Vector3Int max;
-
-        public bool IsWithinBounds(Vector3Int point)
-        {
-            return point.x >= min.x && point.x <= max.x &&
-               point.y >= min.y && point.y <= max.y &&
-               point.z >= min.z && point.z <= max.z;
-        }
-    }
     [System.Serializable] public class SceneChangeExit
     {
         public string scene;
