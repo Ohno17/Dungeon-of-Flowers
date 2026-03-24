@@ -45,6 +45,7 @@ public class SaveManager : MonoBehaviour
 
         public bool wakeUpCutscene = false;
         public bool outskirtsFirstEnemyArena = false;
+        public bool outskirtsSecondEnemyArena = false;
 
         public string level = GameUtils.FIRST_LEVEL_SCENE;
         public float playTime = 0;

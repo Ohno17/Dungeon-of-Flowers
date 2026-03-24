@@ -61,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: ca844f64d3c71164886929cbf02b3833, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -110,6 +110,7 @@ MonoBehaviour:
   health: {fileID: 4828851469793864424}
   mover: {fileID: 3030788784268479505}
   target: {fileID: 0}
+  hitParticles: {fileID: 4397281359733160498, guid: 76d2140684c258340b8001668242465c, type: 3}
 --- !u!114 &4828851469793864424
 MonoBehaviour:
   m_ObjectHideFlags: 0

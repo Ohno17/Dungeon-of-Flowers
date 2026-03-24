@@ -74,6 +74,7 @@ public class GameManager : MonoBehaviour
         {
             PuzzleResetEvent?.Invoke(this);
             SaveManager.currentSaveData.outskirtsFirstEnemyArena = false; // TODO: TESTING CODE
+            SaveManager.currentSaveData.outskirtsSecondEnemyArena = false; // TODO: TESTING CODE
         }
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {
@@ -87,7 +88,7 @@ public class GameManager : MonoBehaviour
             else
             {
                 state = GameState.GAME;
-                Time.timeScale = 1;
+                Time.timeScale = 1; // TODO: Using pause while dying can interrupt delay, does this matter?
                 pauseMenu.ClosePauseMenu();
             }
             ChangeGameStateEvent?.Invoke(oldState);

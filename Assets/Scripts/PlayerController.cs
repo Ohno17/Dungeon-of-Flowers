@@ -4,7 +4,7 @@ using UnityEngine.Tilemaps;
 
 public class PlayerController : MonoBehaviour
 {
-    private static readonly WaitForSeconds deathDelay = new(0.5f);
+    private static readonly WaitForSecondsRealtime deathDelay = new(0.5f);
 
     public delegate void AfterMoveEventHandler(object sender, Vector3Int newPosition);
     public static event AfterMoveEventHandler AfterMoveEvent;
@@ -96,9 +96,15 @@ public class PlayerController : MonoBehaviour
         mover.initalPosition = spawnPos;
     }
 
+    public void Hit()
+    {
+        // TODO: Send to lyre controller for parry
+        health.Damage(1);
+    }
+
     void Damaged()
     {
-        Debug.Log(health.Percentage);
+        // TODO: Hurt particles/ effect?
     }
 
     void Died()

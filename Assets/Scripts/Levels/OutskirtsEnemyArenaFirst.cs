@@ -16,7 +16,7 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
     [SerializeField] private TileZone previousDoor;
     [SerializeField] private TileZone nextDoor;
     private EnemyController enemy;
-
+    
     void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;
@@ -27,7 +27,7 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
     public IEnumerator Trigger()
     {
         if (SaveManager.currentSaveData.outskirtsFirstEnemyArena) yield break;
-        SaveManager.currentSaveData.outskirtsFirstEnemyArena = true;
+        if (enemy != null) yield break;
 
         PlayerController.DiedEvent += OnPlayerDefeat;
         GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().mover.initalPosition.x = previousDoor.min.x + 1; // make sure player not stuck in door
@@ -62,12 +62,13 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
             Instantiate(doorParticles, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         }
 
-        SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
         PlayerController.DiedEvent -= OnPlayerDefeat;
     }
 
     void OnEnemyDefeat()
     {
+        SaveManager.currentSaveData.outskirtsFirstEnemyArena = true;
+
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {
             tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);

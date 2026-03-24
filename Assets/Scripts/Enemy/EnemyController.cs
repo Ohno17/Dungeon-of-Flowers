@@ -1,4 +1,4 @@
-
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyController : MonoBehaviour
@@ -7,7 +7,9 @@ public class EnemyController : MonoBehaviour
     public HealthController health;
     public GridMover mover;
     [SerializeField] private PlayerController target;
+    [SerializeField] private GameObject hitParticles;
     private float moveTimer = 0f;
+    private Vector3Int lastMoveBack = Vector3Int.zero;
 
     void Awake()
     {
@@ -29,14 +31,39 @@ public class EnemyController : MonoBehaviour
             if (moveTimer >= 1)
             {
                 moveTimer = 0;
-                mover.Move(Sign(target.mover.gridPosition - mover.gridPosition));
+
+                Vector3Int direction = Sign(target.mover.gridPosition - mover.gridPosition);
+                if (target.mover.gridPosition == mover.gridPosition || Random.value > 0.75)
+                {
+                    direction = new Vector3Int(
+                        Random.Range(-1, 2), 
+                        Random.Range(-1, 2), 
+                        Random.Range(-1, 2)
+                    );
+                }
+
+                mover.Move(direction);
 
                 if (target.mover.gridPosition == mover.gridPosition)
                 {
-                    target.health.Damage(1);
+                    target.Hit();
+                    lastMoveBack = -direction;
                 }
             }
+
+            if (lastMoveBack != Vector3Int.zero && moveTimer >= 0.1)
+            {
+                moveTimer = 0;
+                mover.Move(lastMoveBack);
+                lastMoveBack = Vector3Int.zero;
+            }
         }
+    }
+
+    public void Hit()
+    {
+        health.Damage(1);
+        Instantiate(hitParticles, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 
     public void OnDied()

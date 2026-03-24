@@ -105,8 +105,12 @@ public class FirewandController : MonoBehaviour, ITool
             SaveManager.currentSaveData.SetOverrideTile(tilePosition, meltedType);
         }
 
+        if (hit.transform.gameObject.CompareTag(GameUtils.TILEMAP_TAG)) return;
+
         if (hit.transform.gameObject.TryGetComponent<BoxController>(out var box))
             box.SetBurning(true);
+        else if (hit.transform.gameObject.TryGetComponent<EnemyController>(out var enemy))
+            enemy.Hit();
         else if (hit.transform.gameObject.TryGetComponent<HealthController>(out var healthfulThing))
             healthfulThing.Damage(1);
     }
