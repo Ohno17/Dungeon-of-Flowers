@@ -31,6 +31,8 @@ public class OutskirtsEnemyArenaSecond : MonoBehaviour, ITriggerable
         if (SaveManager.currentSaveData.outskirtsSecondEnemyArena) yield break;
         if (enemyOne != null || enemyTwo != null) yield break;
 
+        defeated = 0;
+
         PlayerController.DiedEvent += OnPlayerDefeat;
         GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().mover.initalPosition.x = previousDoor.min.x - 1; // make sure player not stuck in door
 
@@ -77,7 +79,7 @@ public class OutskirtsEnemyArenaSecond : MonoBehaviour, ITriggerable
     void OnEnemyDefeat()
     {
         defeated += 1;
-        if (defeated != 2) return;
+        if (defeated < 2) return;
 
         SaveManager.currentSaveData.outskirtsSecondEnemyArena = true;
 

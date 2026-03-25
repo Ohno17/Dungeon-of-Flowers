@@ -7,9 +7,9 @@ public class OptionsManager : MonoBehaviour
     public static OptionsData currentOptionsData = new();
     [System.Serializable] public class OptionsData
     {
-        public float masterVolume = 0;
-        public float musicVolume = 0;
-        public float fxVolume = 0;
+        public float masterVolume = 0.8f;
+        public float musicVolume = 0.8f;
+        public float fxVolume = 0.8f;
         public bool pauseOnUnfocus = true;
         public string actionOverrides = "";
     }

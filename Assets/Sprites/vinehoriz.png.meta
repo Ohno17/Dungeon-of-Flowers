@@ -126,7 +126,7 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: 0
+      tessellationDetail: 0.083
       bones: []
       spriteID: 641c5e98f7ebdeaf0800000000000000
       internalID: -365426539763482298
