@@ -38,6 +38,7 @@ public class WakeUpCutsceneController : MonoBehaviour, ITriggerable
             if (GameManager.state == GameManager.GameState.PAUSE) yield return null;
 
             MusicManager.ShouldNotPlay();
+            PlayerHealthDisplay.Hide();
 
             blindImage.color = new Color(1f, 1f, 1f, Mathf.Lerp(1f, 0f, (Time.time - startTime) / 7));
             yield return null;

@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.Pool;
 using UnityEngine.Tilemaps;
@@ -10,12 +9,10 @@ public class BoxManager : MonoBehaviour
     [SerializeField] private GameObject boxPrefab;
     [SerializeField] private Tile boxType;
     private static ObjectPool<GameObject> boxPool;
-    private TilesScriptableObject tilesData;
 
     void Start()
     {
         GameManager.ChangeRoomEvent += ChangeRoom;
-        GameManager.ChangeLevelEvent += ChangeLevel;
 
         boxPool = new ObjectPool<GameObject>(
             CreatePooledBox,
@@ -77,11 +74,6 @@ public class BoxManager : MonoBehaviour
                 }
             }
         }
-    }
-
-    void ChangeLevel(string oldLevel)
-    {
-        tilesData = GameManager.floorInformation.tileInformation;
     }
 
     public static void ReleaseBox(GameObject box)

@@ -36,6 +36,12 @@ public class MenuManager : MonoBehaviour
             {
                 string json = File.ReadAllText(filePath);
                 SaveManager.FileData data = JsonUtility.FromJson<SaveManager.FileData>(json);
+
+                // Skip outdated files
+                // TODO: Migration
+                if (data.version < GameUtils.SAVE_FILE_VERSION) continue;
+                data.version = GameUtils.SAVE_FILE_VERSION;
+
                 if (data != null) CreateSaveEntry(data);
             }
             catch (System.Exception e)
@@ -126,7 +132,7 @@ public class MenuManager : MonoBehaviour
 
         for (int i = 0; i < content.childCount; i++)
         {
-            if (content.GetChild(i).TryGetComponent<SaveEntryController>(out SaveEntryController controller))
+            if (content.GetChild(i).TryGetComponent(out SaveEntryController controller))
             {
                 playFirstSaveFocus = controller.GetRegularFirstFocus();
                 break;

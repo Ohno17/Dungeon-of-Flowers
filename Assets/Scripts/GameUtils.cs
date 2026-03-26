@@ -2,6 +2,8 @@ using UnityEngine;
 
 static class GameUtils
 {
+    public const int SAVE_FILE_VERSION = 1;
+
     public const string FIRST_LEVEL_SCENE = "WakeUp";
     
     public const string MAIN_MENU_SCENE = "MainMenu";

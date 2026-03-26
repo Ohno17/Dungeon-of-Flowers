@@ -37,7 +37,7 @@ public class SaveManager : MonoBehaviour
     [System.Serializable] public class FileData
     {
         // Default values
-
+        public int version = -1;
         public List<FloorData> floorData = new();
         public bool firewandUnlocked = false;
         public bool speedbootsUnlocked = false;
@@ -198,6 +198,8 @@ public class SaveManager : MonoBehaviour
 
     public static void SaveData(float timeSinceLastSave)
     {
+        currentSaveData.version = GameUtils.SAVE_FILE_VERSION;
+        
         currentSaveData.level = GameManager.level;
         currentSaveData.firewandUnlocked = FirewandController.available;
         currentSaveData.speedbootsUnlocked = SpeedbootsController.available;

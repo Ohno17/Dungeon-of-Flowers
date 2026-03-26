@@ -155,11 +155,12 @@ public class PlayerController : MonoBehaviour
         if (direction.magnitude == 0) return true;
         
         Vector3Int newPosition = mover.gridPosition + direction;
-        Vector3Int skippedPosition = mover.gridPosition + (direction / SpeedbootsController.SPEEDY_MULTIPLIER);
         if (GameManager.currentTilemap.GetColliderType(newPosition) != Tile.ColliderType.None) return false;
 
+        Vector3Int skippedPosition = newPosition;
         if (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)
         {
+            skippedPosition = mover.gridPosition + (direction / SpeedbootsController.SPEEDY_MULTIPLIER);
             Tile tile = (Tile)GameManager.currentTilemap.GetTile(skippedPosition);
             if (!SpeedbootsController.CanSkip(tile)) return false;
         }
