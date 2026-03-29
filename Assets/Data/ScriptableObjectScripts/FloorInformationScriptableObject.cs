@@ -8,7 +8,7 @@ public class FloorInformationScriptableObject : ScriptableObject
     [System.Serializable] public class SceneChangeExit
     {
         public string scene;
-        public TileZone zone;
+        public Vector3IntZone zone;
     }
     [System.Serializable] public class SceneChangeSpawn
     {
@@ -18,11 +18,12 @@ public class FloorInformationScriptableObject : ScriptableObject
     [System.Serializable] public class TriggerZone
     {
         public string gameObjectName;
-        public TileZone zone;
+        public Vector3IntZone zone;
     }
     public List<SceneChangeExit> exits;
     public List<SceneChangeSpawn> spawns;
     public List<TriggerZone> triggers;
+    public List<Vector3IntZone> cameraZones;
     public TilesScriptableObject tileInformation;
 
     public Vector3Int GetSceneChangeSpawnPosition(string previous)

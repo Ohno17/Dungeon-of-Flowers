@@ -39,10 +39,14 @@ public class MusicManager : MonoBehaviour
 
     private void InitializeMusic(AudioClip newMusic)
     {
-        floorMusic = newMusic;
-        musicSource.clip = floorMusic;
-        musicSource.loop = true;
-        musicSource.Play();
+        if (floorMusic != newMusic)
+        {
+            floorMusic = newMusic;
+            musicSource.clip = floorMusic;
+            musicSource.loop = true;
+            musicSource.Play();
+        }
+
         targetVolume = 1f;
         bossMusicActivated = false;
         shouldResetMusic = false;

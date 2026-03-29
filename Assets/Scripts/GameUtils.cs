@@ -13,6 +13,7 @@ static class GameUtils
     public const string PUSHABLE_TAG = "Pushable";
     public const string DIALOG_TAG = "Dialog";
     public const string NOTE_TAG = "Note";
+    public static readonly Vector3Int ROOM_SIZE = new(ROOM_WIDTH, ROOM_HEIGHT, 1);
     public const int ROOM_WIDTH = 18;
     public const int ROOM_HEIGHT = 10;
 

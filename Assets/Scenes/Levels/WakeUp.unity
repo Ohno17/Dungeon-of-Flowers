@@ -5039,33 +5039,33 @@ Tilemap:
   - first: {x: 30, y: -1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 13
-      m_TileSpriteIndex: 13
+      m_TileIndex: 21
+      m_TileSpriteIndex: 16
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1073741825
   - first: {x: 31, y: -1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 13
-      m_TileSpriteIndex: 13
+      m_TileIndex: 21
+      m_TileSpriteIndex: 16
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1073741825
   - first: {x: 32, y: -1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 13
-      m_TileSpriteIndex: 13
+      m_TileIndex: 21
+      m_TileSpriteIndex: 16
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 2147483649
+      m_AllTileFlags: 1073741825
   - first: {x: 33, y: -1, z: 0}
     second:
       serializedVersion: 2
@@ -6529,13 +6529,13 @@ Tilemap:
   - first: {x: 35, y: 1, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 21
-      m_TileSpriteIndex: 16
+      m_TileIndex: 20
+      m_TileSpriteIndex: 14
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 36, y: 1, z: 0}
     second:
       serializedVersion: 2
@@ -7249,13 +7249,13 @@ Tilemap:
   - first: {x: 35, y: 2, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 21
-      m_TileSpriteIndex: 16
+      m_TileIndex: 20
+      m_TileSpriteIndex: 14
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 36, y: 2, z: 0}
     second:
       serializedVersion: 2
@@ -8814,8 +8814,8 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 210
     m_Data: {fileID: 11400000, guid: 854f746edcfb0124a894733d12224981, type: 2}
-  - m_RefCount: 3
-    m_Data: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
+  - m_RefCount: 0
+    m_Data: {fileID: 0}
   - m_RefCount: 47
     m_Data: {fileID: 11400000, guid: 38aa59a3b9e5f8e41a12643c5a759c4d, type: 2}
   - m_RefCount: 1
@@ -8828,9 +8828,9 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 33e624485a893924688360d2c26b8cdf, type: 2}
   - m_RefCount: 120
     m_Data: {fileID: 11400000, guid: 929866b0286857f4c96705f9a37fbd54, type: 2}
-  - m_RefCount: 0
-    m_Data: {fileID: 0}
   - m_RefCount: 2
+    m_Data: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
+  - m_RefCount: 3
     m_Data: {fileID: 11400000, guid: becc6a9911456e14a957a0f87e08fc2f, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 1f997ce6459cd434abb8c194ecd36a04, type: 2}
@@ -8861,13 +8861,13 @@ Tilemap:
     m_Data: {fileID: 0}
   - m_RefCount: 210
     m_Data: {fileID: 28464845838415293, guid: b0af258119842a347a8a4cfea91979ee, type: 3}
-  - m_RefCount: 3
-    m_Data: {fileID: 1399400740789361633, guid: ee0aae0374524ec4b88618d4deb500ea, type: 3}
   - m_RefCount: 0
     m_Data: {fileID: 0}
+  - m_RefCount: 2
+    m_Data: {fileID: -1021148050150514479, guid: 4e8224e66e6ccad4faf7158caeeebf71, type: 3}
   - m_RefCount: 423
     m_Data: {fileID: 1765212929707786273, guid: f8412899632ca0b428e446a3133ca058, type: 3}
-  - m_RefCount: 2
+  - m_RefCount: 3
     m_Data: {fileID: 8376296173822093088, guid: a55ef70f515999448ae50f5e022ef3c5, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: 7168540986364394743, guid: 72b0c36d0f8104948b8e592fc8b11228, type: 3}
@@ -9037,6 +9037,7 @@ MonoBehaviour:
   worldOffset: {x: 0, y: 0, z: 0}
   lerpSpeed: 15
   offset: {x: 0, y: 0, z: 0}
+  bigMoveEffect: {fileID: 0}
 --- !u!212 &818474393
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -9280,6 +9281,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
       propertyPath: activatedPlaces.Array.data[0].x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3964503108057636849, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: ShapeModule.m_Scale.x
+      value: 18
+      objectReference: {fileID: 0}
+    - target: {fileID: 3964503108057636849, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: ShapeModule.m_Position.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5615465403240558762, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}

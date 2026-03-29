@@ -13,15 +13,15 @@ public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
     [SerializeField] private GameObject spawnParticle;
     [SerializeField] private Tilemap tilemap;
     [SerializeField] private Tile blockType;
-    [SerializeField] private TileZone previousDoor;
-    [SerializeField] private TileZone nextDoor;
+    [SerializeField] private Vector3IntZone previousDoor;
+    [SerializeField] private Vector3IntZone nextDoor;
     private EnemyController enemy;
     
     void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;
-        previousDoor.DrawGizmo(tilemap);
-        nextDoor.DrawGizmo(tilemap);
+        previousDoor.DrawGizmoTile(tilemap);
+        nextDoor.DrawGizmoTile(tilemap);
     }
 
     public IEnumerator Trigger()

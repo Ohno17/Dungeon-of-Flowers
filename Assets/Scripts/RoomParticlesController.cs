@@ -59,10 +59,23 @@ public class RoomParticlesController : MonoBehaviour
         }
 
         ParticleSystem system = (activated ? activatedParticle : defaultParticle).GetComponent<ParticleSystem>();
+
+        ParticleSystem.ShapeModule shape = system.shape;
+        shape.scale = new Vector3(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT, 0);
+        foreach (var cameraZone in GameManager.floorInformation.cameraZones)
+        {
+            if (cameraZone.IsWithinBounds(newPosition))
+            {
+                gameObject.transform.position = GameUtils.ROOM_SIZE * (cameraZone.max + cameraZone.min) / 2 + gameObject.transform.position.z * Vector3.forward;
+                shape.scale = new Vector3(GameUtils.ROOM_WIDTH * cameraZone.GetWidth(), GameUtils.ROOM_HEIGHT * cameraZone.GetHeight(), 0);
+                return;
+            }
+        }
+    
         system.Simulate(20, true, false);
         system.Play();
 
         Vector3Int newRoomPosition = GameUtils.TileRoomPosition(GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<GridMover>().gridPosition);
-        gameObject.transform.position = newRoomPosition * new Vector3Int(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT, 1) + gameObject.transform.position.z * Vector3.forward;
+        gameObject.transform.position = newRoomPosition * GameUtils.ROOM_SIZE + gameObject.transform.position.z * Vector3.forward;
     }
 }

@@ -23,4 +23,8 @@ MonoBehaviour:
     point: {x: -23, y: 0, z: 0}
   - previous: EntrancePuzzle
     point: {x: 31, y: 4, z: 0}
+  triggers: []
+  cameraZones:
+  - min: {x: -1, y: 0, z: 0}
+    max: {x: 0, y: 0, z: 0}
   tileInformation: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}

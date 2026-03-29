@@ -2,10 +2,20 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-[System.Serializable] public class TileZone
+[System.Serializable] public class Vector3IntZone
 {
     public Vector3Int min;
     public Vector3Int max;
+
+    public int GetWidth()
+    {
+        return max.x - min.x + 1;
+    }
+
+    public int GetHeight()
+    {
+        return max.y - min.y + 1;
+    }
 
     public bool IsWithinBounds(Vector3Int point)
     {
@@ -27,13 +37,19 @@ using UnityEngine.Tilemaps;
         return (tilemap.GetCellCenterWorld(min) + tilemap.GetCellCenterWorld(max)) / 2;
     }
 
-    public void DrawGizmo(Tilemap tilemap)
+    public void DrawGizmoTile(Tilemap tilemap)
     {
         #if UNITY_EDITOR
-
         Vector3 center = GetWorldCenterPoint(tilemap);
-        Gizmos.DrawWireCube(center, new Vector3(max.x - min.x + 1, max.y - min.y + 1, 1));
+        Gizmos.DrawWireCube(center, new Vector3(GetWidth(), GetHeight()));
+        #endif
+    }
 
+    public void DrawGizmoRoom()
+    {
+        #if UNITY_EDITOR
+        Vector3 center =  GameUtils.ROOM_SIZE * (max + min) / 2;
+        Gizmos.DrawWireCube(center, new Vector3Int(GetWidth(), GetHeight(), 1) * GameUtils.ROOM_SIZE);
         #endif
     }
 }

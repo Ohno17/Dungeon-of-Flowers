@@ -23,7 +23,7 @@ public class FloorInformationHolder : MonoBehaviour
             Gizmos.color = Color.red;
             foreach (var changeZone in floorInformation.exits)
             {
-                changeZone.zone.DrawGizmo(tilemap);
+                changeZone.zone.DrawGizmoTile(tilemap);
                 Vector3 center = changeZone.zone.GetWorldCenterPoint(tilemap);
                 Handles.Label(center + Vector3.back, changeZone.scene, style);
             }
@@ -34,7 +34,7 @@ public class FloorInformationHolder : MonoBehaviour
             Gizmos.color = Color.cyan;
             foreach (var trigger in floorInformation.triggers)
             {
-                trigger.zone.DrawGizmo(tilemap);
+                trigger.zone.DrawGizmoTile(tilemap);
                 Vector3 center = trigger.zone.GetWorldCenterPoint(tilemap);
                 Handles.Label(center + Vector3.back, trigger.gameObjectName, style);
             }
@@ -48,6 +48,15 @@ public class FloorInformationHolder : MonoBehaviour
                 Vector3 worldPos = tilemap.GetCellCenterWorld(enterPoint.point);
                 Gizmos.DrawWireSphere(worldPos, 1);
                 Handles.Label(worldPos + Vector3.back, enterPoint.previous, style);
+            }
+        }
+
+        if (floorInformation.cameraZones != null)
+        {
+            Gizmos.color = Color.blue;
+            foreach (var cameraZone in floorInformation.cameraZones)
+            {
+                cameraZone.DrawGizmoRoom();
             }
         }
         
