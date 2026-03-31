@@ -1270,7 +1270,7 @@ MonoBehaviour:
   gridPosition: {x: 0, y: 0, z: 0}
   initalPosition: {x: 0, y: 0, z: 0}
   worldOffset: {x: 0, y: 0, z: 0}
-  lerpSpeed: 5
+  lerpSpeed: 4.5
   offset: {x: -0.5, y: -0.5, z: -10}
   bigMoveEffect: {fileID: 0}
 --- !u!114 &519420034
@@ -2022,7 +2022,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 4334783836991956000, guid: 5adbe44b05523a9419774e32614e5b35, type: 3}
-  m_Color: {r: 1, g: 0.34637764, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -2066,6 +2066,11 @@ MonoBehaviour:
   repeatRate: 0.1
   health: {fileID: 923464432}
   mover: {fileID: 923464430}
+  spriteRenderer: {fileID: 923464427}
+  normalSprite: {fileID: 4334783836991956000, guid: 5adbe44b05523a9419774e32614e5b35, type: 3}
+  deadSprite: {fileID: -8878501584568086072, guid: b5c32c06d29b3b64c92ee2090f0f599e, type: 3}
+  hitParticle: {fileID: 8734513638668584800, guid: 195ab421076eb9b48ab653d094fc01d3, type: 3}
+  deathParticle: {fileID: 5626319107719997833, guid: 59b98c1db03ce224ca9a7b5927d3ae61, type: 3}
 --- !u!114 &923464430
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8351,8 +8356,11 @@ MonoBehaviour:
   lineRendererFadeCoefficient: 2
   chargeTimeNeeded: 0.25
   meltedType: {fileID: 11400000, guid: 302aff15ace990447a35ea3533e713f7, type: 2}
-  meltableTile: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
+  meltableType: {fileID: 11400000, guid: b642a83501352ec48a5b53e177f89f0d, type: 2}
+  upgradedMeltedType: {fileID: 11400000, guid: 33f42198aa5bec9478f0bc1cb3ea7449, type: 2}
+  upgradedMeltableType: {fileID: 11400000, guid: becc6a9911456e14a957a0f87e08fc2f, type: 2}
   meltingParticleEffect: {fileID: 5749822718584808050, guid: b5cef9e03e12ca6409a3ce93de192ab4, type: 3}
+  upgradedMeltingParticleEffect: {fileID: 4397281359733160498, guid: 76d2140684c258340b8001668242465c, type: 3}
   hitParticleEffect: {fileID: 1537205449393284107, guid: 2d6bbc2297d93cc4ca0949658f59e753, type: 3}
 --- !u!212 &1596632140
 SpriteRenderer:

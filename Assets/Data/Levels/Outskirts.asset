@@ -26,7 +26,7 @@ MonoBehaviour:
   - previous: EntrancePuzzle
     point: {x: 6, y: 1, z: 0}
   - previous: GhostBoss
-    point: {x: -27, y: -1, z: 0}
+    point: {x: -24, y: 1, z: 0}
   - previous: 
     point: {x: -1, y: -1, z: 0}
   triggers:
@@ -38,4 +38,13 @@ MonoBehaviour:
     zone:
       min: {x: 41, y: -23, z: 0}
       max: {x: 42, y: -19, z: 0}
+  - gameObjectName: WandUpgrade
+    zone:
+      min: {x: 20, y: -62, z: 0}
+      max: {x: 22, y: -59, z: 0}
+  cameraZones:
+  - min: {x: -2, y: 0, z: 0}
+    max: {x: -1, y: 0, z: 0}
+  - min: {x: 1, y: -5, z: 0}
+    max: {x: 1, y: -4, z: 0}
   tileInformation: {fileID: 11400000, guid: 039c9eaedf782e245925ed77a3b74958, type: 2}

@@ -40,6 +40,7 @@ public class SaveManager : MonoBehaviour
         public int version = -1;
         public List<FloorData> floorData = new();
         public bool firewandUnlocked = false;
+        public bool firewandUpgraded = false;
         public bool speedbootsUnlocked = false;
         public bool lyreUnlocked = false;
 

@@ -21,8 +21,11 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private float lineRendererFadeCoefficient = 2f;
     [SerializeField] private float chargeTimeNeeded = 0.5f;
     [SerializeField] private Tile meltedType;
-    [SerializeField] private Tile meltableTile;
+    [SerializeField] private Tile meltableType;
+    [SerializeField] private Tile upgradedMeltedType;
+    [SerializeField] private Tile upgradedMeltableType;
     [SerializeField] private GameObject meltingParticleEffect;
+    [SerializeField] private GameObject upgradedMeltingParticleEffect;
     [SerializeField] private GameObject hitParticleEffect;
     private ParticleSystem.EmissionModule emission;
     private Vector3Int lastDirection = Vector3Int.zero;
@@ -98,11 +101,20 @@ public class FirewandController : MonoBehaviour, ITool
         Vector3Int tilePosition = Vector3Int.FloorToInt((Vector3)hit.point + ((Vector3)direction / 2));
         Tile tile = (Tile)GameManager.currentTilemap.GetTile(tilePosition);
         
-        if (tile == meltableTile)
+        if (tile == meltableType)
         {
             Instantiate(meltingParticleEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
             GameManager.currentTilemap.SetTile(tilePosition, meltedType);
             SaveManager.currentSaveData.SetOverrideTile(tilePosition, meltedType);
+        }
+
+        if (SaveManager.currentSaveData.firewandUpgraded)
+        {
+            if (tile == upgradedMeltableType)
+            {
+                Instantiate(upgradedMeltingParticleEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+                GameManager.currentTilemap.SetTile(tilePosition, upgradedMeltedType);
+            }
         }
 
         if (hit.transform.gameObject.CompareTag(GameUtils.TILEMAP_TAG)) return;

@@ -9,7 +9,7 @@ public class PlayerHealthDisplay : MonoBehaviour
     [SerializeField] private List<Image> bubbles;
     [SerializeField] private Sprite empty;
     [SerializeField] private Sprite filled;
-    private static float hideTime = 999;
+    private static float hideTime = 0;
 
     void Awake()
     {
@@ -19,7 +19,7 @@ public class PlayerHealthDisplay : MonoBehaviour
     
     void Update()
     {
-        float offsetTime = (Time.time - hideTime) - 1.5f;
+        float offsetTime = Time.time - hideTime - 1.5f;
         if (offsetTime < 1.5f)
         {
             rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, Mathf.SmoothStep(-24, 24, offsetTime / 1.5f));

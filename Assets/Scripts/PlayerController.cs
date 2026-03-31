@@ -17,9 +17,15 @@ public class PlayerController : MonoBehaviour
     public float repeatRate = 0.13f;
     public HealthController health;
     public GridMover mover;
-
+    
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Sprite normalSprite;
+    [SerializeField] private Sprite deadSprite;
+    [SerializeField] private GameObject hitParticle;
+    [SerializeField] private GameObject deathParticle;
     private float nextMoveTime = 0f;
     private bool isHolding = false;
+    private GameObject currentDeathParticle;
     private Vector3Int currentMoveDirection = Vector3Int.zero; 
 
     void Awake()
@@ -96,30 +102,39 @@ public class PlayerController : MonoBehaviour
         mover.initalPosition = spawnPos;
     }
 
-    public void Hit()
+    public void Hit(Vector3Int direction)
     {
         // TODO: Send to lyre controller for parry
         health.Damage(1);
+        if (health.points != 0) Instantiate(hitParticle, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 
     void Damaged()
     {
-        // TODO: Hurt particles/ effect?
+        // something
     }
 
     void Died()
     {
+        currentDeathParticle = Instantiate(deathParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+
+        Time.timeScale = 0;
+        spriteRenderer.sprite = deadSprite;
+
         StartCoroutine(FinishDied());
     }
 
     IEnumerator FinishDied()
     {
-        Time.timeScale = 0;
         yield return deathDelay;
         TransitionController.SetTarget(TransitionController.COVER);
         while (!TransitionController.ReachedTarget())
             yield return null;
+        
         Time.timeScale = 1;
+        spriteRenderer.sprite = normalSprite;
+        if (currentDeathParticle != null) Destroy(currentDeathParticle);
+
         mover.ResetPosition();
         health.SetPoints(health.maxPoints);
         DiedEvent?.Invoke();

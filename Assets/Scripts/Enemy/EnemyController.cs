@@ -46,8 +46,8 @@ public class EnemyController : MonoBehaviour
 
                 if (target.mover.gridPosition == mover.gridPosition)
                 {
-                    target.Hit();
                     lastMoveBack = -direction;
+                    target.Hit(lastMoveBack); // hit takes the direction FROM player TO this enemy
                 }
             }
 
