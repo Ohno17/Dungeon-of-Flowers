@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class DialogBubbleController : MonoBehaviour
 {
@@ -20,7 +21,7 @@ public class DialogBubbleController : MonoBehaviour
         lineRenderer.endWidth = 0;
         lineRenderer.positionCount = 2;
 
-        AtPosition(new Vector3(-2, -2, -50), new Vector3(0, 0, -50), "Initialize");
+        AtPosition(new Vector3(-2, -2, -50), new Vector3(0, 0, -50), "Initialize", false);
     }
 
     void Update()
@@ -49,9 +50,9 @@ public class DialogBubbleController : MonoBehaviour
         image.material.SetFloat("_Height", textSize.y);
     }
 
-    public void AtPosition(Vector3 speaker, Vector3 bubble, string dialogText)
+    public void AtPosition(Vector3 speaker, Vector3 bubble, string dialogText, bool process = true)
     {
-        text.SetText(dialogText);
+        text.SetText(process ? ProcessText(dialogText) : dialogText);
 
         speakerPosition = speaker;
         targetPosition = bubble;
@@ -74,5 +75,16 @@ public class DialogBubbleController : MonoBehaviour
     {
         targetPosition = speakerPosition;
         targetScale = Vector3.zero;
+    }
+
+    static string ProcessText(string text)
+    {
+        return text
+            .Replace("[button:tool0]", GameManager.inputActions.Player.ActivateTool0.GetBindingDisplayString())
+            .Replace("[button:tool1]", GameManager.inputActions.Player.ActivateTool1.GetBindingDisplayString())
+            .Replace("[button:dash]", GameManager.inputActions.Player.ActivateDash.GetBindingDisplayString())
+            .Replace("[button:submit]", GameManager.inputActions.UI.Submit.GetBindingDisplayString())
+            .Replace("[flowers:floor]", SaveManager.currentSaveData.GetCurrentFlowersString())
+            .Replace("[flowers:all]", SaveManager.currentSaveData.GetOverallFlowersString());
     }
 }

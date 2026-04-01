@@ -20,13 +20,13 @@ MonoBehaviour:
       max: {x: 6, y: 2, z: 0}
   - scene: GhostBoss
     zone:
-      min: {x: -29, y: -2, z: 0}
-      max: {x: -28, y: 1, z: 0}
+      min: {x: -47, y: -2, z: 0}
+      max: {x: -46, y: 1, z: 0}
   spawns:
   - previous: EntrancePuzzle
     point: {x: 6, y: 1, z: 0}
   - previous: GhostBoss
-    point: {x: -24, y: 1, z: 0}
+    point: {x: -44, y: -1, z: 0}
   - previous: 
     point: {x: -1, y: -1, z: 0}
   triggers:
