@@ -4,14 +4,11 @@ using UnityEngine;
 public class FirewandUpgrade : MonoBehaviour, ITriggerable
 {
     private static readonly WaitForSeconds delay = new(0.3f);
-
-    [SerializeField] private DialogBubbleController dialogBubbleController;
     [SerializeField] private GameObject ghost;
     private GridMover ghostMover;
     
     void Start()
     {
-        dialogBubbleController = FindAnyObjectByType<DialogBubbleController>();
         ghostMover = ghost.GetComponent<GridMover>();
         ghost.SetActive(false);
     }
@@ -33,6 +30,7 @@ public class FirewandUpgrade : MonoBehaviour, ITriggerable
         }
 
         Vector3 speakerPosition = ghost.transform.position + Vector3.back * 3;
+        DialogBubbleController dialogBubbleController = DialogBubbleController.Instance;
 
         dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "Do you remember me? <sprite=0>\n\n[[button:submit]]");
         while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;

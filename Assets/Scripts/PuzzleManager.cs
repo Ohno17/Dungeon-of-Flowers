@@ -14,6 +14,8 @@ public class PuzzleManager : MonoBehaviour
 
         public enum AllowedActivator {PLAYER, BOX}
     }
+    [SerializeField] private Tile resettableTile;
+    [SerializeField] private Tile originalTile;
     [SerializeField] private GameObject openDoorEffect;
     [SerializeField] private GameObject resetDoorEffect;
     [SerializeField] private GameObject flowerEffect;
@@ -63,6 +65,8 @@ public class PuzzleManager : MonoBehaviour
 
     void PuzzleReset(object sender)
     {
+        GameManager.currentTilemap.SwapTile(resettableTile, originalTile);
+
         foreach (ColorPair pair in colorPairs)
         {
             if (pair.activated)

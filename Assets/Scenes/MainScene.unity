@@ -8176,6 +8176,8 @@ MonoBehaviour:
     allowed: 1
     activated: 0
     currentPosition: {x: 0, y: 0, z: 0}
+  resettableTile: {fileID: 11400000, guid: 33f42198aa5bec9478f0bc1cb3ea7449, type: 2}
+  originalTile: {fileID: 11400000, guid: becc6a9911456e14a957a0f87e08fc2f, type: 2}
   openDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
   resetDoorEffect: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
   flowerEffect: {fileID: 434630968217845115, guid: 52c4b5bace5f762468de672f54a6c0f8, type: 3}

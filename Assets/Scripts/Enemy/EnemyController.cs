@@ -62,7 +62,7 @@ public class EnemyController : MonoBehaviour
 
     public void Hit()
     {
-        health.Damage(1);
+        health.Damage(SaveManager.currentSaveData.firewandUpgraded ? 2 : 1);
         Instantiate(hitParticles, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 

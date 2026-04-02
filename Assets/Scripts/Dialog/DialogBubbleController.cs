@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 public class DialogBubbleController : MonoBehaviour
 {
+    public static DialogBubbleController Instance { get; private set; }
     [SerializeField] private float floatSpeed = 0.35f;
     [SerializeField] private float scaleSpeed = 5f;
     [SerializeField] private float scaleMagnitudeThreshold = 0.001f;
@@ -18,6 +19,8 @@ public class DialogBubbleController : MonoBehaviour
 
     void Start()
     {
+        Instance = this;
+        
         lineRenderer.endWidth = 0;
         lineRenderer.positionCount = 2;
 
