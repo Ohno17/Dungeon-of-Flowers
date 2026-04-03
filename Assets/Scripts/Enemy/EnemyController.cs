@@ -48,7 +48,7 @@ public class EnemyController : MonoBehaviour
                 if (target.mover.gridPosition == mover.gridPosition)
                 {
                     lastMoveBack = -direction;
-                    target.Hit(lastMoveBack); // hit takes the direction FROM player TO this enemy
+                    target.Hit(this, lastMoveBack); // hit takes the direction FROM player TO this enemy
                 }
             }
 
@@ -72,6 +72,12 @@ public class EnemyController : MonoBehaviour
     {
         health.DiedEvent -= OnDied;
         Destroy(gameObject);
+    }
+
+    public void Parry()
+    {
+        moveTimer = 0;
+        Instantiate(hitParticles, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 
     Vector3Int Sign(Vector3Int vector)

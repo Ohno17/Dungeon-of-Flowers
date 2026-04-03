@@ -71,8 +71,10 @@ public class GameManager : MonoBehaviour
     void Update()
     {
         if (inputActions.Game.Reset.WasPressedThisFrame()) {PuzzleResetEvent?.Invoke(this);
-            SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
+            SaveManager.currentSaveData.outskirtsFirstEnemyArena = false; //TODO: Reoe
             SaveManager.currentSaveData.outskirtsSecondEnemyArena = false;
+            SaveManager.currentSaveData.outskirtsThirdEnemyArena = false;
+            SaveManager.currentSaveData.parryTutorial = false;
         }
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {

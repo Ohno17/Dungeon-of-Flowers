@@ -24,6 +24,8 @@ public class HealthController : MonoBehaviour
     public void SetPoints(int points)
     {
         this.points = points;
+        if (this.points < 0) this.points = 0;
+        if (this.points > maxPoints) this.points = maxPoints;
         DamagedEvent?.Invoke();
     }
     

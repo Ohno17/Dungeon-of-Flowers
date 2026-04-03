@@ -170,6 +170,6 @@ public class LyreController : MonoBehaviour, ITool
     public void Parry(Vector3Int direction)
     {
         Instantiate(parryParticles, transform.position + Vector3.back * 3, Quaternion.Euler(Mathf.Rad2Deg * Mathf.Atan2(direction.x, direction.y) - 90, 90, 90));
-        directional.SetDirectionAtomic(Vector3.zero);
+        directional.Reset();
     }
 }

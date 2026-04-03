@@ -100,6 +100,13 @@ public class PuzzleManager : MonoBehaviour
         }
     }
 
+    void ActivateHealth(Vector3Int tilePosition)
+    {
+        Instantiate(openDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        GameManager.currentTilemap.SetTile(tilePosition, tilesData.blankType);
+        GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().health.Damage(-2);
+    }
+
     void ActivateChest(Vector3Int tilePosition)
     {
         Vector3 effectPos = GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3;
@@ -159,6 +166,9 @@ public class PuzzleManager : MonoBehaviour
 
         if (tile == tilesData.chestType)
             ActivateChest(tilePosition);
+
+        if (tile == tilesData.healthType)
+            ActivateHealth(tilePosition);
 
         if (tile == tilesData.wandPedestalType)
             ActivatePedestal(tilePosition, wandTool.GetComponent<ITool>());

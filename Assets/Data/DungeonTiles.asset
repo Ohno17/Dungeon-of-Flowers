@@ -37,6 +37,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d7fc7bbe836bf0e49bc6a110a474a990, type: 2}
   blankType: {fileID: 11400000, guid: e58a46571af9c1845a772befd6b715ba, type: 2}
   chestType: {fileID: 11400000, guid: c3c39035940a7df40bb73fd75f5e6b40, type: 2}
+  healthType: {fileID: 11400000, guid: 9b91fb9f670623a4083f9cd608dacb44, type: 2}
   wandPedestalType: {fileID: 11400000, guid: b70f62276f2828d408bb7258c6d6ba9f, type: 2}
   bootsPedestalType: {fileID: 11400000, guid: 4b8a5c360d968ff4aa51fc5df707e657, type: 2}
   lyrePedestalType: {fileID: 11400000, guid: 95097f15f4a2c5040918eccb36213054, type: 2}

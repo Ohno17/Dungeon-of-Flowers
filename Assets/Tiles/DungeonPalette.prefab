@@ -42,6 +42,16 @@ Tilemap:
   m_GameObject: {fileID: 1939302719553748328}
   m_Enabled: 1
   m_Tiles:
+  - first: {x: -2, y: -3, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 38
+      m_TileSpriteIndex: 36
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   - first: {x: -1, y: -3, z: 0}
     second:
       serializedVersion: 2
@@ -51,7 +61,7 @@ Tilemap:
       m_TileColorIndex: 0
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1073741825
+      m_AllTileFlags: 2147483649
   - first: {x: 0, y: -3, z: 0}
     second:
       serializedVersion: 2
@@ -500,6 +510,8 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: c09a450c91265e34a813668eaf818cab, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 9b91fb9f670623a4083f9cd608dacb44, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 3
     m_Data: {fileID: 5496861096845606897, guid: d440fd59cc163354f949155cccdbc9e6, type: 3}
@@ -573,8 +585,10 @@ Tilemap:
     m_Data: {fileID: 8116355311843951326, guid: d2825805b87c6224d85b24d431d72a71, type: 3}
   - m_RefCount: 1
     m_Data: {fileID: -1021148050150514479, guid: 4e8224e66e6ccad4faf7158caeeebf71, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: 152013487320913863, guid: ce058346b8c60f54e82976c3e0372ae9, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 38
+  - m_RefCount: 39
     m_Data:
       e00: 1
       e01: 0
@@ -593,7 +607,7 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 37
+  - m_RefCount: 38
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   - m_RefCount: 1
     m_Data: {r: 0, g: 0, b: 0, a: 1}
@@ -721,7 +735,7 @@ Grid:
   m_CellGap: {x: 0, y: 0, z: 0}
   m_CellLayout: 0
   m_CellSwizzle: 0
---- !u!114 &1239822253940078634
+--- !u!114 &938087938432432815
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

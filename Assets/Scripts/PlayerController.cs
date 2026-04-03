@@ -29,10 +29,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject hitParticle;
     [SerializeField] private GameObject deathParticle;
     [SerializeField] private GameObject perfectParryParticles;
+    private WaitForSeconds halfParryTimeWait;
     private float nextMoveTime = 0f;
     private bool isHolding = false;
     private GameObject currentDeathParticle;
-    private Vector3Int currentMoveDirection = Vector3Int.zero;
+    private Vector3Int currentMoveDirection = Vector3Int.zero; 
+    private readonly List<Coroutine> pendingHits = new();
 
     void Awake()
     {
@@ -42,6 +44,9 @@ public class PlayerController : MonoBehaviour
 
         health.DiedEvent += Died;
         health.DamagedEvent += Damaged;
+
+        pendingHits.Clear();
+        halfParryTimeWait = new WaitForSeconds(parryTiming / 2);
     }
 
     void Update()
@@ -89,6 +94,8 @@ public class PlayerController : MonoBehaviour
 
         health.DiedEvent -= Died;
         health.DamagedEvent -= Damaged;
+
+        ClearHits();
     }
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
@@ -99,6 +106,7 @@ public class PlayerController : MonoBehaviour
     void PuzzleReset(object sender)
     {
         mover.ResetPosition();
+        ClearHits();
     }
 
     void ChangeTilemap(string oldLevel)
@@ -106,21 +114,39 @@ public class PlayerController : MonoBehaviour
         Vector3Int spawnPos = GameManager.floorInformation.GetSceneChangeSpawnPosition(oldLevel);
         Teleport(spawnPos);
         mover.initalPosition = spawnPos;
+        ClearHits();
     }
 
-    public void Hit(Vector3Int direction)
+    void ClearHits()
     {
-        if (Math.Abs(Time.time - lyre.lastUsedTime) < parryTiming && direction == lyre.lastUsedDirection)
+        foreach (Coroutine coroutine in pendingHits)
+            StopCoroutine(coroutine);
+        pendingHits.Clear();
+    }
+
+    public void Hit(EnemyController sender, Vector3Int direction)
+    {
+        pendingHits.Add(StartCoroutine(FinishHit(sender, direction)));
+    }
+
+    public IEnumerator FinishHit(EnemyController sender, Vector3Int direction)
+    {
+        float hitTime = Time.time;
+        yield return halfParryTimeWait;
+
+        if (Math.Abs(hitTime - lyre.lastUsedTime) < (parryTiming / 2) && direction == lyre.lastUsedDirection)
         {
-            if (Math.Abs(Time.time - lyre.lastUsedTime) < perfectParryTiming)
+            if (Math.Abs(hitTime - lyre.lastUsedTime) < (perfectParryTiming / 2))
             {
                 Instantiate(perfectParryParticles, transform.position + Vector3.back * 3, Quaternion.identity);
-                if (health.points < health.maxPoints) health.Damage(-1);
+                health.Damage(-1);
             }
             lyre.lastUsedTime = -1;
+
+            sender.Parry();
             lyre.Parry(lyre.lastUsedDirection);
 
-            return;
+            yield break;
         }
 
         health.Damage(1);
