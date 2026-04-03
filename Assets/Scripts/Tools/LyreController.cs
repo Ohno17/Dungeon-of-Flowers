@@ -9,6 +9,10 @@ public class LyreController : MonoBehaviour, ITool
     public TilesScriptableObject tilesData;
     public VoiceScriptableObject voiceData;
 
+    
+    public float lastUsedTime = -1;
+    public Vector3Int lastUsedDirection = Vector3Int.zero;
+
     public static bool available = false;
     public bool Available
     {
@@ -21,7 +25,7 @@ public class LyreController : MonoBehaviour, ITool
     }
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
-    [SerializeField] private float noteHoldSeconds = 0.35f;
+    [SerializeField] private float noteHoldSeconds = 0.1f;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private AudioSource source;
     [SerializeField] private DirectionalNotesDisplay directional;
@@ -37,6 +41,7 @@ public class LyreController : MonoBehaviour, ITool
         { Vector3Int.right + Vector3Int.up, 7 }
     };
     [SerializeField] private GameObject openDoorEffect;
+    [SerializeField] private GameObject parryParticles;
     private List<int> lastPlayed = new();
     private Vector3Int currentDirection;
     private float lastChangedNote = 0;
@@ -48,6 +53,9 @@ public class LyreController : MonoBehaviour, ITool
         GameManager.PuzzleResetEvent += PuzzleReset;
 
         spriteRenderer.enabled = false;
+
+        lastUsedTime = -1;
+        lastUsedDirection = Vector3Int.zero;
     }
 
     void Update()
@@ -108,6 +116,9 @@ public class LyreController : MonoBehaviour, ITool
     {
         if (direction == Vector3Int.zero) return;
 
+        lastUsedTime = Time.time;
+        lastUsedDirection = direction;
+
         lastPlayed.Add(lookupTable[direction]);
         source.PlayOneShot(voiceData.voiceClips[lookupTable[direction]]);
         directional.StartWiggle(lookupTable[direction]);
@@ -154,5 +165,11 @@ public class LyreController : MonoBehaviour, ITool
                 }
             }
         }
+    }
+
+    public void Parry(Vector3Int direction)
+    {
+        Instantiate(parryParticles, transform.position + Vector3.back * 3, Quaternion.Euler(Mathf.Rad2Deg * Mathf.Atan2(direction.x, direction.y) - 90, 90, 90));
+        directional.SetDirectionAtomic(Vector3.zero);
     }
 }

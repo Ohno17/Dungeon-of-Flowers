@@ -70,7 +70,10 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (inputActions.Game.Reset.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
+        if (inputActions.Game.Reset.WasPressedThisFrame()) {PuzzleResetEvent?.Invoke(this);
+            SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
+            SaveManager.currentSaveData.outskirtsSecondEnemyArena = false;
+        }
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {
             GameState oldState = state;

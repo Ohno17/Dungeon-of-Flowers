@@ -110,6 +110,7 @@ MonoBehaviour:
   health: {fileID: 4828851469793864424}
   mover: {fileID: 3030788784268479505}
   target: {fileID: 0}
+  deathParticles: {fileID: 7517947468553283185, guid: 0a7eff890cc23624b89f6285bf2873f9, type: 3}
   hitParticles: {fileID: 4397281359733160498, guid: 76d2140684c258340b8001668242465c, type: 3}
 --- !u!114 &4828851469793864424
 MonoBehaviour:

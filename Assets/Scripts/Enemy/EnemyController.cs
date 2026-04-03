@@ -7,6 +7,7 @@ public class EnemyController : MonoBehaviour
     public HealthController health;
     public GridMover mover;
     [SerializeField] private PlayerController target;
+    [SerializeField] private GameObject deathParticles;
     [SerializeField] private GameObject hitParticles;
     private float moveTimer = 0f;
     private Vector3Int lastMoveBack = Vector3Int.zero;
@@ -38,7 +39,7 @@ public class EnemyController : MonoBehaviour
                     direction = new Vector3Int(
                         Random.Range(-1, 2), 
                         Random.Range(-1, 2), 
-                        Random.Range(-1, 2)
+                        0
                     );
                 }
 
@@ -63,7 +64,8 @@ public class EnemyController : MonoBehaviour
     public void Hit()
     {
         health.Damage(SaveManager.currentSaveData.firewandUpgraded ? 2 : 1);
-        Instantiate(hitParticles, transform.position + Vector3.back * 3, Quaternion.identity);
+        if (health.points <= 0) Instantiate(deathParticles, transform.position + Vector3.back * 3, Quaternion.identity);
+        else Instantiate(hitParticles, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 
     public void OnDied()

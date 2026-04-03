@@ -1,4 +1,6 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -13,20 +15,24 @@ public class PlayerController : MonoBehaviour
 
     public static int moveDistance = 1;
     public static bool canMove = true;
+    public float parryTiming = 0.5f;
+    public float perfectParryTiming = 0.25f;
     public float holdDelay = 0.5f;
     public float repeatRate = 0.13f;
     public HealthController health;
     public GridMover mover;
     
+    [SerializeField] private LyreController lyre;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Sprite normalSprite;
     [SerializeField] private Sprite deadSprite;
     [SerializeField] private GameObject hitParticle;
     [SerializeField] private GameObject deathParticle;
+    [SerializeField] private GameObject perfectParryParticles;
     private float nextMoveTime = 0f;
     private bool isHolding = false;
     private GameObject currentDeathParticle;
-    private Vector3Int currentMoveDirection = Vector3Int.zero; 
+    private Vector3Int currentMoveDirection = Vector3Int.zero;
 
     void Awake()
     {
@@ -104,7 +110,19 @@ public class PlayerController : MonoBehaviour
 
     public void Hit(Vector3Int direction)
     {
-        // TODO: Send to lyre controller for parry
+        if (Math.Abs(Time.time - lyre.lastUsedTime) < parryTiming && direction == lyre.lastUsedDirection)
+        {
+            if (Math.Abs(Time.time - lyre.lastUsedTime) < perfectParryTiming)
+            {
+                Instantiate(perfectParryParticles, transform.position + Vector3.back * 3, Quaternion.identity);
+                if (health.points < health.maxPoints) health.Damage(-1);
+            }
+            lyre.lastUsedTime = -1;
+            lyre.Parry(lyre.lastUsedDirection);
+
+            return;
+        }
+
         health.Damage(1);
         if (health.points != 0) Instantiate(hitParticle, transform.position + Vector3.back * 3, Quaternion.identity);
     }
