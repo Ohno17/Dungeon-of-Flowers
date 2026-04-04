@@ -77,6 +77,7 @@ public class GameManager : MonoBehaviour
             SaveManager.currentSaveData.outskirtsSecondEnemyArena = false;
             SaveManager.currentSaveData.outskirtsThirdEnemyArena = false;
             SaveManager.currentSaveData.parryTutorial = false;
+            SaveManager.currentSaveData.ghostBoss = false;
         }
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {

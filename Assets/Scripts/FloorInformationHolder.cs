@@ -51,12 +51,31 @@ public class FloorInformationHolder : MonoBehaviour
             }
         }
 
+        if (floorInformation.contiguousZones != null)
+        {
+            Gizmos.color = Color.orange;
+            foreach (var contiguousZone in floorInformation.contiguousZones)
+            {
+                contiguousZone.DrawGizmoRoom();
+            }
+        }
+
         if (floorInformation.cameraZones != null)
         {
             Gizmos.color = Color.blue;
             foreach (var cameraZone in floorInformation.cameraZones)
             {
                 cameraZone.DrawGizmoRoom();
+            }
+        }
+
+        if (floorInformation.zoomZones != null)
+        {
+            Gizmos.color = Color.lavenderBlush;
+            foreach (var zoomZone in floorInformation.zoomZones)
+            {
+                zoomZone.zone.DrawGizmoTile(tilemap);
+                Gizmos.DrawWireCube(zoomZone.position, new Vector3(zoomZone.halfVerticalSize * 2 * (16f/9f), zoomZone.halfVerticalSize * 2, 1));
             }
         }
         

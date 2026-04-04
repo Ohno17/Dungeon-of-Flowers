@@ -7,6 +7,7 @@ public class EnemyController : MonoBehaviour
 
     public bool canMove = true;
     public bool erraticMovement = true;
+    
     public HealthController health;
     public GridMover mover;
     public AudioSource audioSource;

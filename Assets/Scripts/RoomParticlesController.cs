@@ -62,12 +62,12 @@ public class RoomParticlesController : MonoBehaviour
 
         ParticleSystem.ShapeModule shape = system.shape;
         shape.scale = new Vector3(GameUtils.ROOM_WIDTH, GameUtils.ROOM_HEIGHT, 0);
-        foreach (var cameraZone in GameManager.floorInformation.cameraZones)
+        foreach (var contiguousZone in GameManager.floorInformation.contiguousZones)
         {
-            if (cameraZone.IsWithinBounds(newPosition))
+            if (contiguousZone.IsWithinBounds(newPosition))
             {
-                gameObject.transform.position = GameUtils.ROOM_SIZE * (cameraZone.max + cameraZone.min) / 2 + gameObject.transform.position.z * Vector3.forward;
-                shape.scale = new Vector3(GameUtils.ROOM_WIDTH * cameraZone.GetWidth(), GameUtils.ROOM_HEIGHT * cameraZone.GetHeight(), 0);
+                gameObject.transform.position = GameUtils.ROOM_SIZE * (contiguousZone.max + contiguousZone.min) / 2 + gameObject.transform.position.z * Vector3.forward;
+                shape.scale = new Vector3(GameUtils.ROOM_WIDTH * contiguousZone.GetWidth(), GameUtils.ROOM_HEIGHT * contiguousZone.GetHeight(), 0);
                 return;
             }
         }

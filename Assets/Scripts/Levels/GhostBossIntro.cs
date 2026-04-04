@@ -1,0 +1,127 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+
+public class GhostBossIntro : MonoBehaviour, ITriggerable
+{
+    private static readonly WaitForSeconds delay = new(0.3f);
+    private static readonly WaitForSeconds spawnDelay = new(3.5f);
+
+    [SerializeField] private GameObject realBossObject;
+    [SerializeField] private GameObject fakeBoss;
+    [SerializeField] private GameObject vanishParticle;
+    [SerializeField] private GameObject spawnParticle;
+    [SerializeField] private GameObject doorParticle;
+    [SerializeField] private GameObject unlockParticle;
+    [SerializeField] private Tilemap tilemap;
+    [SerializeField] private Tile blockType;
+    [SerializeField] private Vector3IntZone previousDoor;
+    [SerializeField] private Vector3IntZone nextDoor;
+    private BossEnemyController realBoss;
+    private bool didIntro = false;
+    
+    void OnDrawGizmos()
+    {
+        Gizmos.color = Color.yellow;
+        previousDoor.DrawGizmoTile(tilemap);
+        nextDoor.DrawGizmoTile(tilemap);
+    }
+
+    public IEnumerator Trigger()
+    {
+        if (SaveManager.currentSaveData.ghostBoss) yield break;
+        if (realBoss != null) yield break;
+
+        PlayerController.DiedEvent += OnPlayerDefeat;
+        GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().mover.initalPosition.x = previousDoor.min.x + 1; // make sure player not stuck in door
+
+        GameManager.inputActions.Player.Disable();
+        GameManager.inputActions.UI.Enable();
+
+        if (!didIntro)
+        {
+            didIntro = true;
+
+            Instantiate(spawnParticle, fakeBoss.transform.position + Vector3.back * 3, Quaternion.identity);
+            yield return spawnDelay;
+
+            Vector3 fakeBossPosition = fakeBoss.transform.position;
+            fakeBossPosition.z = Camera.main.transform.position.z;
+            CameraController.SetOverride(fakeBossPosition, 4);
+            fakeBoss.SetActive(true);
+
+            yield return spawnDelay;
+
+            Vector3 speakerPosition = fakeBoss.transform.position + Vector3.back * 3;
+            DialogBubbleController dialogBubbleController = DialogBubbleController.Instance;
+
+            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "Thinking about it for a while, I regret waking you up. <sprite=0>");
+            while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
+            dialogBubbleController.Hide();
+            yield return delay;
+
+            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "It's time to go back to sleep, old friend. <sprite=0>");
+            while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
+            dialogBubbleController.Hide();
+            yield return delay;
+
+            fakeBoss.SetActive(false);
+            Instantiate(vanishParticle, fakeBoss.transform.position + Vector3.back * 3, Quaternion.identity);
+            CameraController.ClearOverride();
+            yield return delay;
+        }
+
+        Instantiate(spawnParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+        yield return spawnDelay;
+        realBoss = Instantiate(realBossObject, transform.position, Quaternion.identity).GetComponent<BossEnemyController>();
+        realBoss.health.DiedEvent += OnEnemyDefeat;
+        realBoss.canMove = false;
+        yield return spawnDelay;
+
+        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, blockType);
+            Instantiate(doorParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
+
+        GameManager.inputActions.Player.Enable();
+        GameManager.inputActions.UI.Disable();
+        realBoss.canMove = true;
+    }
+
+    void OnPlayerDefeat()
+    {
+        realBoss.health.DiedEvent -= OnEnemyDefeat;
+        Destroy(realBoss.gameObject);
+
+        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            Instantiate(doorParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
+
+        PlayerController.DiedEvent -= OnPlayerDefeat;
+    }
+
+    void OnEnemyDefeat()
+    {
+        SaveManager.currentSaveData.ghostBoss = true;
+
+        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            Instantiate(doorParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
+        foreach (Vector3Int tilePosition in nextDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            SaveManager.currentSaveData.SetOverrideTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            Instantiate(doorParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
+        Instantiate(unlockParticle, nextDoor.GetWorldCenterPoint(tilemap) + Vector3.back * 3, Quaternion.identity);
+
+        realBoss.health.DiedEvent -= OnEnemyDefeat;
+        PlayerController.DiedEvent -= OnPlayerDefeat;
+    }
+
+}

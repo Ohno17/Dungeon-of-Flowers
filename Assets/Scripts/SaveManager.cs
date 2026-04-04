@@ -49,6 +49,8 @@ public class SaveManager : MonoBehaviour
         public bool outskirtsSecondEnemyArena = false;
         public bool outskirtsThirdEnemyArena = false;
         public bool parryTutorial = false;
+        public bool ghostBoss = false;
+
 
         public string level = GameUtils.FIRST_LEVEL_SCENE;
         public float playTime = 0;

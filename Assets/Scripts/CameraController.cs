@@ -2,15 +2,36 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    public static float lerpedZoom = 0;
+    public static bool overrideMode = false;
+    public static Vector3 overridePosition = Vector3.zero;
+    public static float overrideZoom = 0;
+
     [SerializeField] private GridMover mover;
     [SerializeField] private GridMover target;
-    private bool insideZone = false;
+    private bool insideCameraZone = false;
+    private bool insideZoomZone = false;
+    private Vector3 positionTarget = Vector3.zero;
+    private float halfHeightTarget = 0;
 
     void Start()
     {
+        ClearOverride();
+        
         GameManager.ChangeRoomEvent += ChangeRoom;
         PlayerController.AfterMoveEvent += AfterMove;
+    }
+
+    void Update()
+    {
+        mover.enabled = !insideZoomZone && !overrideMode;
+        if (overrideMode)
+        {
+            Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, overrideZoom, Time.deltaTime * 5);
+            Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, overridePosition, Time.deltaTime * 5);
+            return;
+        }
+        Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, insideZoomZone ? halfHeightTarget : 5, Time.deltaTime * 5);
+        if (insideZoomZone) Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, positionTarget, Time.deltaTime * 5);
     }
 
     void OnDestroy()
@@ -21,21 +42,36 @@ public class CameraController : MonoBehaviour
 
     void AfterMove(object sender, Vector3Int newPosition)
     {
+        foreach (var zoomZone in GameManager.floorInformation.zoomZones)
+        {
+            if (zoomZone.zone.IsWithinBounds(newPosition))
+            {
+                insideZoomZone = true;
+                positionTarget = zoomZone.position;
+                positionTarget.z = Camera.main.transform.position.z;
+                halfHeightTarget = zoomZone.halfVerticalSize;
+                return;
+            }
+        }
+        insideZoomZone = false;
+        halfHeightTarget = 5;
+        positionTarget = Vector3.zero;
+
         Vector3Int roomPosition = GameUtils.TileRoomPosition(newPosition);
         Vector3IntZone zone = new();
-        bool prevInsideZone = insideZone;
+        bool prevInsideZone = insideCameraZone;
 
-        insideZone = false;
+        insideCameraZone = false;
         foreach (var cameraZone in GameManager.floorInformation.cameraZones)
         {
             if (cameraZone.IsWithinBounds(roomPosition))
             {
-                insideZone = true;
+                insideCameraZone = true;
                 zone = cameraZone;
             }
         }
 
-        if (!insideZone) return;
+        if (!insideCameraZone) return;
         if (!prevInsideZone)
         {
             mover.SetPositionAtomic(roomPosition * GameUtils.ROOM_SIZE);
@@ -56,9 +92,22 @@ public class CameraController : MonoBehaviour
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
-        if (insideZone) return;
-
+        if (insideCameraZone || insideZoomZone) return;
         Vector3Int roomPosition = GameUtils.TileRoomPosition(target.gridPosition);
         mover.SetPositionAtomic(roomPosition * GameUtils.ROOM_SIZE);
+
+        Camera.main.orthographicSize = 5;
+    }
+
+    public static void SetOverride(Vector3 position, float halfHeight)
+    {
+        overridePosition = position;
+        overrideZoom = halfHeight;
+        overrideMode = true;
+    }
+
+    public static void ClearOverride()
+    {
+        overrideMode = false;
     }
 }
