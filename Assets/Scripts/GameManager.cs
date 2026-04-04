@@ -33,6 +33,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private PauseMenuManager pauseMenu;
     [SerializeField] private InputAction gameResetAction;
     private static string lastLevel = "";
+    private static string overrideEntrance = "";
+    private static bool usingOverrideEntrance = false;
     private Vector3Int lastRoomPosition;
     private Vector3Int roomPosition;
 
@@ -161,8 +163,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    public static void ChangeFloorWithEntrance(string name, string entrance)
+    {
+        overrideEntrance = entrance;
+        usingOverrideEntrance = true;
+        ChangeFloor(name);
+    }
+
     public static void ChangeFloor(string name)
     {
+        usingOverrideEntrance = false;
         PlayerController.canMove = false;
         instance.StartCoroutine(BeginChangeLevel(name));
     }
@@ -202,11 +212,13 @@ public class GameManager : MonoBehaviour
         currentTilemap = floorInfoHolder.tilemap;
         SaveManager.currentSaveData.ApplyOverrideTiles(currentTilemap);
 
-        ChangeLevelEvent?.Invoke(lastLevel);
+        ChangeLevelEvent?.Invoke(usingOverrideEntrance ? overrideEntrance : lastLevel);
 
         // Setup start room
-        Vector3Int roomPosition = floorInformation.GetSceneChangeSpawnPosition(lastLevel);
+        Vector3Int roomPosition = GameUtils.TileRoomPosition(floorInformation.GetSceneChangeSpawnPosition(usingOverrideEntrance ? overrideEntrance : lastLevel));
         ChangeRoomEvent?.Invoke(instance, roomPosition);
+
+        usingOverrideEntrance = false;
 
         // Finish
         PlayerController.canMove = true;

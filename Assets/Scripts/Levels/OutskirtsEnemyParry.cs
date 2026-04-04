@@ -33,11 +33,11 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
 
         GameManager.inputActions.Player.Disable();
 
-        DialogBubbleController.Instance.AtPosition(transform.position + Vector3.back * 3, transform.position + Vector3.right * 3 + Vector3.down * 2 + Vector3.back * 3, "Parry attacks by playing a note towards the attack just as it hits. Parries are the only way to break shields.");
+        DialogBubbleController.Instance.AtPosition(transform.position + Vector3.back * 3, transform.position + Vector3.right * 4 + Vector3.down * 3 + Vector3.back * 3, "Parry: play a note against the attack just as it hits. Perfect parries are the only way to break shields.");
 
-        Instantiate(spawnParticle, transform.position + new Vector3(4, -4) + Vector3.back * 3, Quaternion.identity);
+        Instantiate(spawnParticle, transform.position + new Vector3(8, -8) + Vector3.back * 3, Quaternion.identity);
         yield return spawnDelay;
-        enemy = Instantiate(enemyObject, transform.position + new Vector3(4, -4), Quaternion.identity).GetComponent<EnemyController>();
+        enemy = Instantiate(enemyObject, transform.position + new Vector3(8, -8), Quaternion.identity).GetComponent<EnemyController>();
         enemy.health.DiedEvent += OnEnemyDefeat;
         enemy.canMove = false;
         yield return spawnDelay;

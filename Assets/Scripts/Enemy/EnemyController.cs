@@ -9,6 +9,7 @@ public class EnemyController : MonoBehaviour
     public bool erraticMovement = true;
     public HealthController health;
     public GridMover mover;
+    public AudioSource audioSource;
     [SerializeField] protected PlayerController target;
     [SerializeField] private GameObject deathParticles;
     [SerializeField] private GameObject hitParticles;
@@ -23,7 +24,7 @@ public class EnemyController : MonoBehaviour
         target = GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>();
     }
 
-    public void Hit()
+    virtual public void Hit()
     {
         health.Damage(SaveManager.currentSaveData.firewandUpgraded ? 2 : 1);
         if (health.points <= 0) Instantiate(deathParticles, transform.position + Vector3.back * 3, Quaternion.identity);
