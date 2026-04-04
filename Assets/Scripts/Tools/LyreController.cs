@@ -29,6 +29,8 @@ public class LyreController : MonoBehaviour, ITool
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private AudioSource source;
     [SerializeField] private DirectionalNotesDisplay directional;
+    [SerializeField] private AudioClip parryAudioClip;
+    [SerializeField] private AudioClip perfectParryAudioClip;
     private static readonly Dictionary<Vector3Int, int> lookupTable = new()
     {
         { Vector3Int.right, 0 },
@@ -41,7 +43,6 @@ public class LyreController : MonoBehaviour, ITool
         { Vector3Int.right + Vector3Int.up, 7 }
     };
     [SerializeField] private GameObject openDoorEffect;
-    [SerializeField] private GameObject parryParticles;
     private List<int> lastPlayed = new();
     private Vector3Int currentDirection;
     private float lastChangedNote = 0;
@@ -167,9 +168,10 @@ public class LyreController : MonoBehaviour, ITool
         }
     }
 
-    public void Parry(Vector3Int direction)
+    public void Parry(bool perfect, Vector3Int direction)
     {
-        Instantiate(parryParticles, transform.position + Vector3.back * 3, Quaternion.Euler(Mathf.Rad2Deg * Mathf.Atan2(direction.x, direction.y) - 90, 90, 90));
+        source.Stop();
+        source.PlayOneShot(perfect ? perfectParryAudioClip : parryAudioClip);
         directional.Reset();
     }
 }

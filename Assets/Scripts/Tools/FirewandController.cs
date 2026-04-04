@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -27,6 +26,8 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private GameObject meltingParticleEffect;
     [SerializeField] private GameObject upgradedMeltingParticleEffect;
     [SerializeField] private GameObject hitParticleEffect;
+    [SerializeField] private AudioClip shootAudioClip;
+    [SerializeField] private AudioSource audioSource;
     private ParticleSystem.EmissionModule emission;
     private Vector3Int lastDirection = Vector3Int.zero;
     private float lastUsedTime = 0;
@@ -46,7 +47,7 @@ public class FirewandController : MonoBehaviour, ITool
 
         spriteRenderer.enabled = currentlyActive;
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
-        lineRenderer.widthCurve.SetKeys(new ReadOnlySpan<Keyframe>(new Keyframe[] {new(0, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime))), new(1, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)))}));
+        lineRenderer.widthCurve.SetKeys(new System.ReadOnlySpan<Keyframe>(new Keyframe[] {new(0, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime))), new(1, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)))}));
 
         if (!currentlyActive)
         {
@@ -58,7 +59,7 @@ public class FirewandController : MonoBehaviour, ITool
         if (!chargeParticle.isPlaying) chargeParticle.Play();
 
         if (Time.time - lastUsedTime > 0.5) chargeTime += Time.deltaTime;
-        emission.rateOverTime = new ParticleSystem.MinMaxCurve(10 + 60 * Math.Min(chargeTime / 2, 1));
+        emission.rateOverTime = new ParticleSystem.MinMaxCurve(10 + 60 * Mathf.Min(chargeTime / 2, 1));
         if (chargeTime < chargeTimeNeeded) return;
 
         // below skipped if not active
@@ -85,6 +86,9 @@ public class FirewandController : MonoBehaviour, ITool
     {
         RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);
         if (hit.collider == null) return;
+
+        audioSource.pitch = Random.Range(0.8f, 1.2f);
+        audioSource.PlayOneShot(shootAudioClip);
         
         lastUsedTime = Time.time;
 

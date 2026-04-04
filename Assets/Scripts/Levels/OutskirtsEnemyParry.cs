@@ -4,7 +4,6 @@ using UnityEngine.Tilemaps;
 
 public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
 {
-    private static readonly WaitForSeconds checkDelay = new(2f);
     private static readonly WaitForSeconds spawnDelay = new(3.5f);
 
     [SerializeField] private GameObject enemyObject;
@@ -26,7 +25,7 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
 
     public IEnumerator Trigger()
     {
-        if (SaveManager.currentSaveData.outskirtsFirstEnemyArena) yield break;
+        if (SaveManager.currentSaveData.parryTutorial) yield break;
         if (enemy != null) yield break;
 
         PlayerController.DiedEvent += OnPlayerDefeat;
@@ -34,12 +33,13 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
 
         GameManager.inputActions.Player.Disable();
 
-        Instantiate(spawnParticle, transform.position + new Vector3(-4, 0) + Vector3.back * 3, Quaternion.identity);
+        DialogBubbleController.Instance.AtPosition(transform.position + Vector3.back * 3, transform.position + Vector3.right * 3 + Vector3.down * 2 + Vector3.back * 3, "Parry attacks by playing a note towards the attack just as it hits. Parries are the only way to break shields.");
+
+        Instantiate(spawnParticle, transform.position + new Vector3(4, -4) + Vector3.back * 3, Quaternion.identity);
         yield return spawnDelay;
-        enemy = Instantiate(enemyObject, transform.position + new Vector3(-4, 0), Quaternion.identity).GetComponent<EnemyController>();
+        enemy = Instantiate(enemyObject, transform.position + new Vector3(4, -4), Quaternion.identity).GetComponent<EnemyController>();
         enemy.health.DiedEvent += OnEnemyDefeat;
         enemy.canMove = false;
-        
         yield return spawnDelay;
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
@@ -54,6 +54,8 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
 
     void OnPlayerDefeat()
     {
+        DialogBubbleController.Instance.Hide();
+
         enemy.health.DiedEvent -= OnEnemyDefeat;
         Destroy(enemy.gameObject);
 
@@ -68,7 +70,9 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
 
     void OnEnemyDefeat()
     {
-        SaveManager.currentSaveData.outskirtsFirstEnemyArena = true;
+        DialogBubbleController.Instance.Hide();
+
+        SaveManager.currentSaveData.parryTutorial = true;
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {

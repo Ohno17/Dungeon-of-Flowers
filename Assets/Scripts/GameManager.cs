@@ -94,6 +94,8 @@ public class GameManager : MonoBehaviour
             ChangeGameStateEvent?.Invoke(oldState);
         }
 
+        AudioListener.pause = state == GameState.PAUSE;
+
         sessionTime += Time.deltaTime;
         if (sessionTime > 30) SaveGame();
     }

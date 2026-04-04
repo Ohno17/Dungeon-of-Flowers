@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bffe4cc8f5a6a404396879b1524067d7, type: 3}
+  m_Name: SingVoice
+  m_EditorClassIdentifier: Assembly-CSharp::VoiceScriptableObject
+  voiceClips:
+  - {fileID: 8300000, guid: aeffa5ae9a66fcf4a938dfc6ed1c00a4, type: 3}
+  - {fileID: 8300000, guid: e09e26bb016a72c48bdfdf1c88b6c1e6, type: 3}
+  - {fileID: 8300000, guid: 8ab4392d5a6ee474bac3cf1e290c3a65, type: 3}
+  - {fileID: 8300000, guid: 56ebf121b1dc2474b9d8051d4e45d064, type: 3}
+  - {fileID: 8300000, guid: f2b8d0fa40f88544a8ba4d862df8fa02, type: 3}
+  - {fileID: 8300000, guid: a3104bd1e3a45784c89b343833ab1204, type: 3}
+  - {fileID: 8300000, guid: fb98f11cfcdf8ab4d87cbdcc6f0867d8, type: 3}
+  - {fileID: 8300000, guid: a00144cff731e484c8d4c311cf96828b, type: 3}

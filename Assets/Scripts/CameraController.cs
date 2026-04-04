@@ -1,8 +1,8 @@
-using System.Numerics;
 using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
+    public static float lerpedZoom = 0;
     [SerializeField] private GridMover mover;
     [SerializeField] private GridMover target;
     private bool insideZone = false;

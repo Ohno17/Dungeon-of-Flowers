@@ -29,6 +29,8 @@ public class WakeUpCutsceneController : MonoBehaviour, ITriggerable
         SaveManager.currentSaveData.wakeUpCutscene = true;
         GameManager.inputActions.Player.Disable();
 
+        MusicManager.notPlayVolume = 0f;
+
         Coroutine walk = StartCoroutine(WalkAway());
 
         float startTime = Time.time;
@@ -45,6 +47,8 @@ public class WakeUpCutsceneController : MonoBehaviour, ITriggerable
         }
 
         StopCoroutine(walk);
+
+        MusicManager.notPlayVolume = 0.3f;
 
         GameManager.inputActions.Player.Enable();
         Destroy(gameObject);

@@ -20,6 +20,11 @@ public class PuzzleManager : MonoBehaviour
     [SerializeField] private GameObject resetDoorEffect;
     [SerializeField] private GameObject flowerEffect;
     [SerializeField] private GameObject collectEffect;
+    [SerializeField] private AudioClip openDoorAudioClip;
+    [SerializeField] private AudioClip healthAudioClip;
+    [SerializeField] private AudioClip chestAudioClip;
+    [SerializeField] private AudioClip pedestalAudioClip;
+    [SerializeField] private AudioSource audioSource;
     [Header("Tools")]
     [SerializeField] private GameObject wandTool;
     [SerializeField] private GameObject speedbootsTool;
@@ -102,6 +107,7 @@ public class PuzzleManager : MonoBehaviour
 
     void ActivateHealth(Vector3Int tilePosition)
     {
+        audioSource.PlayOneShot(healthAudioClip);
         Instantiate(openDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.blankType);
         GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().health.Damage(-2);
@@ -109,6 +115,7 @@ public class PuzzleManager : MonoBehaviour
 
     void ActivateChest(Vector3Int tilePosition)
     {
+        audioSource.PlayOneShot(chestAudioClip);
         Vector3 effectPos = GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3;
         Instantiate(flowerEffect, effectPos, Quaternion.identity);
         Instantiate(collectEffect, effectPos, Quaternion.identity);
@@ -119,6 +126,7 @@ public class PuzzleManager : MonoBehaviour
 
     void ActivatePedestal(Vector3Int tilePosition, ITool tool)
     {
+        audioSource.PlayOneShot(pedestalAudioClip);
         Instantiate(collectEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         GameManager.currentTilemap.SetTile(tilePosition, tilesData.pedestalType);
         SaveManager.currentSaveData.SetOverrideTile(tilePosition, tilesData.pedestalType);
@@ -145,6 +153,7 @@ public class PuzzleManager : MonoBehaviour
 
                 if (tile == doorType)
                 {
+                    audioSource.PlayOneShot(openDoorAudioClip);
                     Instantiate(openDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
                     GameManager.currentTilemap.SetTile(pos, tilesData.blankType);
                     activatedFlag = true;

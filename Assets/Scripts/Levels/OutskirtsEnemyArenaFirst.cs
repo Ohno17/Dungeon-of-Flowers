@@ -4,7 +4,6 @@ using UnityEngine.Tilemaps;
 
 public class OutskirtsEnemyArenaFirst : MonoBehaviour, ITriggerable
 {
-    private static readonly WaitForSeconds checkDelay = new(2f);
     private static readonly WaitForSeconds spawnDelay = new(3.5f);
 
     [SerializeField] private GameObject enemyObject;

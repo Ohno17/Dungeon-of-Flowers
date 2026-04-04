@@ -275,7 +275,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 157297186}
-  voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
+  voiceData: {fileID: 11400000, guid: b3381c56a16696040b66e14de89b7372, type: 2}
   directional: {fileID: 157297188}
   secondsPerNote: 1
   source: {fileID: 157297189}
@@ -437,7 +437,7 @@ AudioSource:
   m_GameObject: {fileID: 157297182}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2382003474723549505, guid: 060a0fbea44d4ec479214ae14182bba9, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -860,7 +860,7 @@ AudioSource:
   m_GameObject: {fileID: 837795699}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -2382003474723549505, guid: 060a0fbea44d4ec479214ae14182bba9, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -1091,7 +1091,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SingerController
   mover: {fileID: 837795705}
-  voiceData: {fileID: 11400000, guid: ee3020213841dd74186d8a60261afb76, type: 2}
+  voiceData: {fileID: 11400000, guid: b3381c56a16696040b66e14de89b7372, type: 2}
   directional: {fileID: 837795703}
   secondsPerNote: 1
   source: {fileID: 837795701}

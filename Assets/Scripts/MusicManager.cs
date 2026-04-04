@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class MusicManager : MonoBehaviour
 {
+    public static float notPlayVolume = 0.3f;
+
     [SerializeField] private AudioSource musicSource;
     [SerializeField] private AudioClip bossMusic;
     [SerializeField] private float volumeLerpSpeed = 0.9f;
@@ -88,7 +90,7 @@ public class MusicManager : MonoBehaviour
 
     public static void ShouldNotPlay()
     {
-        targetVolume = 0;
+        targetVolume = notPlayVolume;
         lastCalledShouldNotPlayTime = Time.time;
     }
 

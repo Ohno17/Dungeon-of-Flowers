@@ -37,7 +37,7 @@ public class FirewandUpgrade : MonoBehaviour, ITriggerable
         dialogBubbleController.Hide();
         yield return delay;
 
-        dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "I imbued your fire-wand with the power to temporarily blast through the Rot. <sprite=0>");
+        dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "I imbued your fire-wand with the power to blast through the Rot. <sprite=0>");
         while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
         dialogBubbleController.Hide();
         yield return delay;

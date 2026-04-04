@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1529792847196317816}
   - component: {fileID: 427661573255042649}
-  - component: {fileID: 2258826347260452643}
+  - component: {fileID: 5007562896484291198}
   - component: {fileID: 4828851469793864424}
   - component: {fileID: 3030788784268479505}
   - component: {fileID: 3691645261531308813}
@@ -94,7 +94,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &2258826347260452643
+--- !u!114 &5007562896484291198
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -103,10 +103,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 6346422556530870546}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: feb5ba4e0f1906c43bfbb2f67a25f311, type: 3}
+  m_Script: {fileID: 11500000, guid: ac882e7c6aefcd24aa279908d9090747, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  m_EditorClassIdentifier: Assembly-CSharp::BasicEnemyController
   canMove: 1
+  erraticMovement: 1
   health: {fileID: 4828851469793864424}
   mover: {fileID: 3030788784268479505}
   target: {fileID: 0}

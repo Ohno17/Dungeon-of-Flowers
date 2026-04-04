@@ -1,16 +1,17 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
+    public delegate void AttackHandler();
+    protected event AttackHandler AttackEvent;
+
     public bool canMove = true;
+    public bool erraticMovement = true;
     public HealthController health;
     public GridMover mover;
-    [SerializeField] private PlayerController target;
+    [SerializeField] protected PlayerController target;
     [SerializeField] private GameObject deathParticles;
     [SerializeField] private GameObject hitParticles;
-    private float moveTimer = 0f;
-    private Vector3Int lastMoveBack = Vector3Int.zero;
 
     void Awake()
     {
@@ -20,45 +21,6 @@ public class EnemyController : MonoBehaviour
     void Start()
     {
         target = GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>();
-    }
-
-    void Update()
-    {
-        if (GameManager.state == GameManager.GameState.PAUSE) return;
-        
-        if (canMove)
-        {
-            moveTimer += Time.deltaTime;
-            if (moveTimer >= 1)
-            {
-                moveTimer = 0;
-
-                Vector3Int direction = Sign(target.mover.gridPosition - mover.gridPosition);
-                if (target.mover.gridPosition == mover.gridPosition || Random.value > 0.75)
-                {
-                    direction = new Vector3Int(
-                        Random.Range(-1, 2), 
-                        Random.Range(-1, 2), 
-                        0
-                    );
-                }
-
-                mover.Move(direction);
-
-                if (target.mover.gridPosition == mover.gridPosition)
-                {
-                    lastMoveBack = -direction;
-                    target.Hit(this, lastMoveBack); // hit takes the direction FROM player TO this enemy
-                }
-            }
-
-            if (lastMoveBack != Vector3Int.zero && moveTimer >= 0.1)
-            {
-                moveTimer = 0;
-                mover.Move(lastMoveBack);
-                lastMoveBack = Vector3Int.zero;
-            }
-        }
     }
 
     public void Hit()
@@ -74,18 +36,13 @@ public class EnemyController : MonoBehaviour
         Destroy(gameObject);
     }
 
-    public void Parry()
+    virtual protected void Attack()
     {
-        moveTimer = 0;
-        Instantiate(hitParticles, transform.position + Vector3.back * 3, Quaternion.identity);
+        AttackEvent?.Invoke();
     }
 
-    Vector3Int Sign(Vector3Int vector)
+    virtual public void Parry(bool perfect)
     {
-        return new Vector3Int(
-            vector.x == 0 ? 0 : (vector.x > 0 ? 1 : -1),
-            vector.y == 0 ? 0 : (vector.y > 0 ? 1 : -1),
-            vector.z == 0 ? 0 : (vector.z > 0 ? 1 : -1)
-        );
+        Instantiate(hitParticles, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 }
