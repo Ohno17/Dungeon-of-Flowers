@@ -72,7 +72,13 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (inputActions.Player.Reset.WasPressedThisFrame()) PuzzleResetEvent?.Invoke(this);
+        if (inputActions.Player.Reset.WasPressedThisFrame())
+        {
+            PuzzleResetEvent?.Invoke(this);
+            #if UNITY_EDITOR
+            SaveManager.currentSaveData.ghostBoss = false;
+            #endif
+        }
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {
             GameState oldState = state;

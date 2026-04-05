@@ -8,7 +8,6 @@ public class RoomParticlesController : MonoBehaviour
     [SerializeField] private List<Vector3Int> activatedPlaces;
     [SerializeField] private Color color = Color.purple;
 
-    private bool lastActivated;
     private bool activated = false;
 
     void Awake()
@@ -41,7 +40,6 @@ public class RoomParticlesController : MonoBehaviour
 
     void ChangeRoom(object sender, Vector3Int newPosition)
     {
-        lastActivated = activated;
         activated = false;
         foreach (Vector3Int pos in activatedPlaces)
         {
@@ -52,11 +50,8 @@ public class RoomParticlesController : MonoBehaviour
             }
         }
 
-        if (lastActivated != activated)
-        {
-            defaultParticle.SetActive(!activated);
-            activatedParticle.SetActive(activated);
-        }
+        defaultParticle.SetActive(!activated);
+        activatedParticle.SetActive(activated);
 
         ParticleSystem system = (activated ? activatedParticle : defaultParticle).GetComponent<ParticleSystem>();
 

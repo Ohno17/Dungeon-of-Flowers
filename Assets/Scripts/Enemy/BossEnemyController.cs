@@ -19,10 +19,16 @@ public class BossEnemyController : EnemyController
     }
     
     [Header("References")]
+    [SerializeField] private AudioClip laserShootSound;
+    [SerializeField] private AudioClip laserChargeSound;
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private GameObject chargeParticle;
+    [SerializeField] private AudioClip zoneDangerSound;
+    [SerializeField] private AudioClip zoneAttackSound;
     [SerializeField] private GameObject zoneDangerEffect;
     [SerializeField] private GameObject zoneAttackEffect;
+    [SerializeField] private AudioClip blastAttackSound;
+    [SerializeField] private AudioClip blastChargeSound;
     [SerializeField] private GameObject blast;
     [SerializeField] private Renderer blastRenderer;
     [SerializeField] private GameObject blastParticle;
@@ -71,8 +77,8 @@ public class BossEnemyController : EnemyController
         if (blasting)
         {
             float progress = (Time.time - startBlastTime) / blastSpeed;
-            blastRenderer.material.SetFloat("_Alpha", progress * progress);
-            blastRenderer.material.SetFloat("_Speed", progress * progress * progress / 50);
+            blastRenderer.material.SetFloat("_Alpha", 1 - (progress * progress));
+            blastRenderer.material.SetFloat("_Speed", progress * progress * progress / 80);
             blast.transform.localScale = Vector3.Lerp(Vector3.zero, Vector3.one * 5, progress);
         }
         
@@ -142,6 +148,7 @@ public class BossEnemyController : EnemyController
         if (moveTimer >= blastSpeed && blasting)
         {
             Instantiate(blastParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+            audioSource.PlayOneShot(blastAttackSound);
             if (health.points <= health.maxPoints * 0.5f) SetShield(true);
             if (Vector3.Distance(target.mover.gridPosition, mover.gridPosition) <= 2.5f)
             {
@@ -174,6 +181,7 @@ public class BossEnemyController : EnemyController
                 startBlastTime = Time.time;
                 blasting = true;
                 Instantiate(teleportParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+                audioSource.PlayOneShot(blastChargeSound);
             }
         }
     }
@@ -193,6 +201,7 @@ public class BossEnemyController : EnemyController
             
             DangerZoneController effect = Instantiate(zoneDangerEffect, Vector3.zero, Quaternion.identity).GetComponent<DangerZoneController>();
             effect.SetData(halvesZones[impendingHalf].zone, 0.5f);
+            audioSource.PlayOneShot(zoneDangerSound);
         }
         
         if (impendingHalf != -1)
@@ -206,6 +215,7 @@ public class BossEnemyController : EnemyController
                 ParticleSystem.ShapeModule shape = effect.shape;
                 shape.scale = new(halfZone.zone.GetWidth(), halfZone.zone.GetHeight(), 1);
                 effect.Play();
+                audioSource.PlayOneShot(zoneAttackSound);
                 
                 moveTimer = 0;
                 halvesDone++;
@@ -251,6 +261,7 @@ public class BossEnemyController : EnemyController
             {
                 DangerZoneController effect = Instantiate(zoneDangerEffect, Vector3.zero, Quaternion.identity).GetComponent<DangerZoneController>();
                 effect.SetData(laserZone.zone, 0.5f);
+                audioSource.PlayOneShot(zoneDangerSound);
                 lasersWarningDone = true;
                 moveTimer = 0;
             }
@@ -266,6 +277,7 @@ public class BossEnemyController : EnemyController
                 ParticleSystem.ShapeModule shape = effect2.shape;
                 shape.scale = new(laserZone.zone.GetWidth(), laserZone.zone.GetHeight(), 1);
                 effect2.Play();
+                audioSource.PlayOneShot(zoneAttackSound);
                 lasersZoneDone = true;
                 moveTimer = -1f;
             }
@@ -327,6 +339,7 @@ public class BossEnemyController : EnemyController
     void LaserStartCharge()
     {
         Instantiate(chargeParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+        audioSource.PlayOneShot(laserChargeSound);
         laserNeedCharge = true;
     }
 
@@ -337,6 +350,7 @@ public class BossEnemyController : EnemyController
         if (hit.collider == null) return;
 
         Instantiate(teleportParticle, new Vector3(hit.point.x, hit.point.y, -3), Quaternion.identity);
+        audioSource.PlayOneShot(laserShootSound);
 
         lastShoot = Time.time;
 

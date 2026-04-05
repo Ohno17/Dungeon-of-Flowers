@@ -321,10 +321,16 @@ MonoBehaviour:
       min: {x: -9, y: -2, z: 0}
       max: {x: 5, y: 11, z: 0}
     target: {x: -14, y: 5, z: 0}
+  laserShootSound: {fileID: 8300000, guid: 27a3ff2bb1f3f9940870a7f500cae27d, type: 3}
+  laserChargeSound: {fileID: 8300000, guid: eacac356502b5b14caf30022fb36272b, type: 3}
   lineRenderer: {fileID: 5709714246733204316}
   chargeParticle: {fileID: 4244701269080148666, guid: a5ab2a1a5689b29468c30960c01b8e39, type: 3}
+  zoneDangerSound: {fileID: 8300000, guid: 5b82a68370c61d945a9da2670db255a0, type: 3}
+  zoneAttackSound: {fileID: 8300000, guid: 4f90c3bb1e238fc42925bcbb222b6ca0, type: 3}
   zoneDangerEffect: {fileID: 2576844854747097423, guid: 68d573f5e123bdb4f9b267947affaeb3, type: 3}
   zoneAttackEffect: {fileID: 1881413049789880813, guid: 95ffd548f5060a240ad9704dc3ad56fb, type: 3}
+  blastAttackSound: {fileID: 8300000, guid: 27a3ff2bb1f3f9940870a7f500cae27d, type: 3}
+  blastChargeSound: {fileID: 8300000, guid: e10fef0bb54cfc64f84be4e2f3b0283d, type: 3}
   blast: {fileID: 3570255986944455628}
   blastRenderer: {fileID: 172744142707329515}
   blastParticle: {fileID: 5304418012751018863, guid: be4b1720c25630147842661f40f9afb4, type: 3}
