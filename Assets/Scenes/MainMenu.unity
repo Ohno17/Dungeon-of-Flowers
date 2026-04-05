@@ -3271,7 +3271,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1c40f08fc025944ca78286f912484c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuManager
-  optionsMenu: {fileID: 0}
   bgFirstFocus: {fileID: 1797650123}
   bgGroup: {fileID: 573177230}
   defaultPlayFirstSaveFocus: {fileID: 80885470}

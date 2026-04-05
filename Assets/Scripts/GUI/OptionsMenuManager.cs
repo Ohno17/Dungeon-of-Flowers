@@ -82,7 +82,6 @@ public class OptionsMenuManager : MonoBehaviour
         OptionsManager.currentOptionsData.musicVolume = value;
         audioMixer.SetFloat("MusicVolume", Mathf.Log10(Mathf.Max(0.0001f, value)) * 20);
         musicPercent.text = Math.Round(OptionsManager.currentOptionsData.musicVolume * 100) + "%";
-
     }
 
     public void HandleFX(float value)

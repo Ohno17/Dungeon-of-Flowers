@@ -30,6 +30,6 @@ public class DangerZoneController : MonoBehaviour
         this.timeToFinish = timeToFinish;
 
         transform.position = zone.GetWorldCenterPoint(GameManager.currentTilemap) + Vector3.back * 3;
-        transform.localScale = new(zone.max.x - zone.min.x, zone.max.y - zone.min.y, 1);
+        transform.localScale = new(zone.GetWidth(), zone.GetHeight(), 1);
     }
 }

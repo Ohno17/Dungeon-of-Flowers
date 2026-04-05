@@ -47,7 +47,6 @@ public class FirewandController : MonoBehaviour, ITool
 
         spriteRenderer.enabled = currentlyActive;
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)));
-        lineRenderer.widthCurve.SetKeys(new System.ReadOnlySpan<Keyframe>(new Keyframe[] {new(0, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime))), new(1, 1 - Mathf.Clamp01(lineRendererFadeCoefficient * (Time.time - lastUsedTime)))}));
 
         if (!currentlyActive)
         {

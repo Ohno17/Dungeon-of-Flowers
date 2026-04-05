@@ -1,3 +1,4 @@
+using System.Collections;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -39,10 +40,10 @@ public class OptionsManager : MonoBehaviour
     }
 
     public static void ApplyVolumeOptions()
-    {
-        audioMixerStatic.SetFloat("MasterVolume", currentOptionsData.masterVolume);
-        audioMixerStatic.SetFloat("MusicVolume", currentOptionsData.musicVolume);
-        audioMixerStatic.SetFloat("FXVolume", currentOptionsData.fxVolume);
+    {        
+        audioMixerStatic.SetFloat("MasterVolume", Mathf.Log10(Mathf.Max(0.0001f, currentOptionsData.masterVolume)) * 20);
+        audioMixerStatic.SetFloat("MusicVolume", Mathf.Log10(Mathf.Max(0.0001f, currentOptionsData.musicVolume)) * 20);
+        audioMixerStatic.SetFloat("FXVolume", Mathf.Log10(Mathf.Max(0.0001f, currentOptionsData.fxVolume)) * 20);
     }
 
     public static bool DoesFileExist()

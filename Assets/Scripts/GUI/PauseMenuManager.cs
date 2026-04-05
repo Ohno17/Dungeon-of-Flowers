@@ -5,6 +5,8 @@ using UnityEngine.EventSystems;
 public class PauseMenuManager : MonoBehaviour
 {
     [SerializeField] private GameObject pauseFirstFocus;
+    private bool wasPlayerEnabled = true;
+    private bool wasUIEnabled = false;
 
     IEnumerator SetSelectedAfterFrames(GameObject obj)
     {
@@ -21,6 +23,9 @@ public class PauseMenuManager : MonoBehaviour
 
     public void OpenPauseMenu()
     {
+        wasUIEnabled = GameManager.inputActions.UI.enabled;
+        wasPlayerEnabled = GameManager.inputActions.Player.enabled;
+
         gameObject.SetActive(true);
         GameManager.inputActions.UI.Enable();
         GameManager.inputActions.Player.Disable();
@@ -33,8 +38,8 @@ public class PauseMenuManager : MonoBehaviour
     public void ClosePauseMenu()
     {
         gameObject.SetActive(false);
-        GameManager.inputActions.UI.Disable();
-        GameManager.inputActions.Player.Enable();
+        if (!wasUIEnabled) GameManager.inputActions.UI.Disable();
+        if (wasPlayerEnabled) GameManager.inputActions.Player.Enable();
         
         Cursor.visible = false;
 

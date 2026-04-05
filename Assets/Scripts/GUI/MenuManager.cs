@@ -5,7 +5,6 @@ using UnityEngine.EventSystems;
 
 public class MenuManager : MonoBehaviour
 {
-    [SerializeField] private OptionsMenuManager optionsMenu;
     [SerializeField] private GameObject bgFirstFocus;
     [SerializeField] private CanvasGroup bgGroup;
     [SerializeField] public GameObject defaultPlayFirstSaveFocus;

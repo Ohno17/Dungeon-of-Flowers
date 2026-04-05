@@ -53,8 +53,8 @@ MonoBehaviour:
   contiguousZones:
   - min: {x: -2, y: 0, z: 0}
     max: {x: -1, y: 0, z: 0}
-  - min: {x: 1, y: -4, z: 0}
-    max: {x: 1, y: -3, z: 0}
+  - min: {x: 1, y: -5, z: 0}
+    max: {x: 1, y: -4, z: 0}
   cameraZones:
   - min: {x: -2, y: 0, z: 0}
     max: {x: -1, y: 0, z: 0}
