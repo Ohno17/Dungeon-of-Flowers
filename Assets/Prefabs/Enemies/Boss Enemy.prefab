@@ -298,6 +298,24 @@ MonoBehaviour:
   hitParticles: {fileID: 4397281359733160498, guid: 76d2140684c258340b8001668242465c, type: 3}
   hitDelay: -0.5
   blastSpeed: 0.75
+  halvesZones:
+  - zone:
+      min: {x: -24, y: -2, z: 0}
+      max: {x: 5, y: 4, z: 0}
+    target: {x: -10, y: 7, z: 0}
+  - zone:
+      min: {x: -24, y: 5, z: 0}
+      max: {x: 5, y: 11, z: 0}
+    target: {x: -10, y: 0, z: 0}
+  - zone:
+      min: {x: -24, y: -2, z: 0}
+      max: {x: -10, y: 11, z: 0}
+    target: {x: 0, y: 5, z: 0}
+  - zone:
+      min: {x: -9, y: -2, z: 0}
+      max: {x: 5, y: 11, z: 0}
+    target: {x: -14, y: 5, z: 0}
+  zoneDangerEffect: {fileID: 2576844854747097423, guid: 68d573f5e123bdb4f9b267947affaeb3, type: 3}
   blast: {fileID: 3570255986944455628}
   blastRenderer: {fileID: 172744142707329515}
   blastParticle: {fileID: 5304418012751018863, guid: be4b1720c25630147842661f40f9afb4, type: 3}

@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class BossEnemyController : EnemyController
@@ -8,8 +9,15 @@ public class BossEnemyController : EnemyController
     [Header("Values")]
     [SerializeField] private float hitDelay = -0.5f;
     [SerializeField] private float blastSpeed = 0.75f;
+    [SerializeField] private List<HalfZone> halvesZones;
+    [System.Serializable] private class HalfZone
+    {
+        public Vector3IntZone zone;
+        public Vector3Int target;
+    }
     
     [Header("References")]
+    [SerializeField] private GameObject zoneDangerEffect;
     [SerializeField] private GameObject blast;
     [SerializeField] private Renderer blastRenderer;
     [SerializeField] private GameObject blastParticle;
@@ -23,6 +31,8 @@ public class BossEnemyController : EnemyController
     private bool shieldActive = false;
     private bool blasting = false;
     private float startBlastTime = -1;
+    private int impendingHalf = -1;
+    private int halvesDone = 0;
     private MoveState state = MoveState.CHASE;
     enum MoveState
     {
@@ -32,7 +42,7 @@ public class BossEnemyController : EnemyController
         HALVES
     };
 
-    protected override void Attack()
+    public override void Start()
     {
         base.Start();
         timeLastState = Time.time;
@@ -49,7 +59,7 @@ public class BossEnemyController : EnemyController
         {
             float progress = (Time.time - startBlastTime) / blastSpeed;
             blastRenderer.material.SetFloat("_Alpha", progress * progress);
-            blastRenderer.material.SetFloat("_Speed", progress / 50);
+            blastRenderer.material.SetFloat("_Speed", progress * progress * progress / 50);
             blast.transform.localScale = Vector3.Lerp(Vector3.zero, Vector3.one * 5, progress);
         }
         
@@ -75,8 +85,7 @@ public class BossEnemyController : EnemyController
             // Make sure not doing one attack for long
             if (Time.time - timeLastState > 10f)
             {
-                timeLastState = Time.time;
-                state = GameUtils.GetRandomEnumValue<MoveState>();
+                ChangeState();
             }
         }
     }
@@ -120,6 +129,7 @@ public class BossEnemyController : EnemyController
         if (moveTimer >= blastSpeed && blasting)
         {
             Instantiate(blastParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+            if (health.points <= health.maxPoints * 0.5f) SetShield(true);
             if (Vector3.Distance(target.mover.gridPosition, mover.gridPosition) <= 2.5f)
             {
                 Attack();
@@ -150,37 +160,83 @@ public class BossEnemyController : EnemyController
                 moveTimer = 0;
                 startBlastTime = Time.time;
                 blasting = true;
+                Instantiate(teleportParticle, transform.position + Vector3.back * 3, Quaternion.identity);
             }
         }
     }
 
     void MoveLasers()
     {
+        // "Phase 2 attack" - skip if not below half
+        if (health.points > health.maxPoints * 0.5f)
+        {
+            ChangeState(MoveState.HALVES, false);
+            return;
+        }
+
         if (moveTimer >= 1.5f)
         {
             moveTimer = 0;
-            ChangeState(MoveState.BLAST, false);
+            ChangeState(MoveState.HALVES, false);
         }
     }
 
     void MoveHalves()
     {
-        ChangeState();
+        if (moveTimer >= 0.75f && impendingHalf == -1)
+        {
+            impendingHalf = Random.Range(0, health.points > health.maxPoints * 0.5f ? 2 : halvesZones.Count);
+            moveTimer = 0;
+            
+            DangerZoneController effect = Instantiate(zoneDangerEffect, Vector3.zero, Quaternion.identity).GetComponent<DangerZoneController>();
+            effect.SetData(halvesZones[impendingHalf].zone, 0.75f);
+        }
+        
+        if (impendingHalf != -1)
+        {
+            if (moveTimer >= 0.75f)
+            {
+                foreach (Vector3Int pos in halvesZones[impendingHalf].zone.GetPositions())
+                {
+                    if (target.mover.gridPosition == pos)
+                        target.Hit(this, Vector3Int.zero, 1);
+                    Instantiate(teleportParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
+                }
+                moveTimer = 0;
+                halvesDone++;
+                impendingHalf = -1;
+            }
+
+            // only first phase - boss moves to opposing side to attack
+            if (health.points > health.maxPoints * 0.5f && moveTimer >= 0.5f && halvesZones[impendingHalf].target != mover.gridPosition)
+            {
+                mover.Move(Sign(halvesZones[impendingHalf].target - mover.gridPosition));
+                moveTimer = 0.4f;
+            }
+        }
+
+        if (halvesDone > (health.points > health.maxPoints * 0.5f ? 3 : 4))
+            ChangeState();
     }
 
     void InitalizeState()
     {
         lastMoveBack = Vector3Int.zero;
         blasting = false;
+        impendingHalf = -1;
+        halvesDone = 0;
 
         switch (state)
         {
             case MoveState.CHASE:
             case MoveState.BLAST:
+                SetShield(true);
+                break;
             case MoveState.LASERS:
+                SetShield(false);
+                break;
             case MoveState.HALVES:
-                shieldActive = true;
-                shieldRenderer.enabled = true;
+                SetShield(health.points < health.maxPoints * 0.5f);
                 break;
         }
     }
@@ -193,6 +249,14 @@ public class BossEnemyController : EnemyController
             moveTimer = hitDelay;
             ChangeState();
         }
+    }
+
+    void SetShield(bool active)
+    {
+        if (active != shieldActive)
+            Instantiate(shieldBreakParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+        shieldActive = active;
+        shieldRenderer.enabled = active;
     }
 
     void ChangeState()
@@ -215,9 +279,7 @@ public class BossEnemyController : EnemyController
 
         if (perfect && shieldActive)
         {
-            shieldActive = false;
-            shieldRenderer.enabled = false;
-            Instantiate(shieldBreakParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+            SetShield(false);
             audioSource.PlayOneShot(shieldBreakSound);
         }
     }
