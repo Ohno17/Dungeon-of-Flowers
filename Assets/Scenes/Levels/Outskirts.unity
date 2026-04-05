@@ -1360,7 +1360,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1384060395}
-  - component: {fileID: 1384060394}
+  - component: {fileID: 1384060396}
   m_Layer: 0
   m_Name: EnemyArenaFirst
   m_TagString: Untagged
@@ -1368,30 +1368,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1384060394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1384060393}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84c5d06c111bbcb4eab12d7f5aac0050, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutskirtsEnemyArenaFirst
-  enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
-  doorParticles: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
-  unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
-  spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
-  tilemap: {fileID: 1829663334}
-  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
-  previousDoor:
-    min: {x: 27, y: -1, z: 0}
-    max: {x: 27, y: 0, z: 0}
-  nextDoor:
-    min: {x: 44, y: -1, z: 0}
-    max: {x: 44, y: 0, z: 0}
 --- !u!4 &1384060395
 Transform:
   m_ObjectHideFlags: 0
@@ -1407,6 +1383,34 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1384060396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384060393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dc6622b1f5206b4381d9df5e043fc0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyArena
+  saveFieldName: outskirtsFirstEnemyArena
+  enemyPlacements:
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 39, y: 0, z: 0}
+  doorParticles: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
+  unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
+  spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
+  tilemap: {fileID: 1829663334}
+  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
+  respawnPoint: {x: 28, y: 0, z: 0}
+  previousDoor:
+    min: {x: 27, y: -1, z: 0}
+    max: {x: 27, y: 0, z: 0}
+  nextDoor:
+    min: {x: 44, y: -1, z: 0}
+    max: {x: 44, y: 0, z: 0}
 --- !u!1 &1468904894
 GameObject:
   m_ObjectHideFlags: 0
@@ -1622,7 +1626,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1644323211}
-  - component: {fileID: 1644323209}
+  - component: {fileID: 1644323212}
   m_Layer: 0
   m_Name: EnemyArenaSecond
   m_TagString: Untagged
@@ -1630,30 +1634,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1644323209
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1644323208}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aed18fb6df9c43f44a69a9ca556592e2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutskirtsEnemyArenaSecond
-  enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
-  doorParticles: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
-  unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
-  spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
-  tilemap: {fileID: 1829663334}
-  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
-  previousDoor:
-    min: {x: 44, y: -22, z: 0}
-    max: {x: 44, y: -20, z: 0}
-  nextDoor:
-    min: {x: 42, y: -16, z: 0}
-    max: {x: 43, y: -16, z: 0}
 --- !u!4 &1644323211
 Transform:
   m_ObjectHideFlags: 0
@@ -1669,6 +1649,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1644323212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1644323208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dc6622b1f5206b4381d9df5e043fc0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyArena
+  saveFieldName: outskirtsSecondEnemyArena
+  enemyPlacements:
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 36, y: -19, z: 0}
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 31, y: -22, z: 0}
+  doorParticles: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
+  unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
+  spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
+  tilemap: {fileID: 1829663334}
+  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
+  respawnPoint: {x: 43, y: -21, z: 0}
+  previousDoor:
+    min: {x: 44, y: -22, z: 0}
+    max: {x: 44, y: -20, z: 0}
+  nextDoor:
+    min: {x: 42, y: -16, z: 0}
+    max: {x: 43, y: -16, z: 0}
 --- !u!1 &1659809951
 GameObject:
   m_ObjectHideFlags: 0
@@ -72047,7 +72057,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1987568021}
-  - component: {fileID: 1987568020}
+  - component: {fileID: 1987568022}
   m_Layer: 0
   m_Name: EnemyArenaThird
   m_TagString: Untagged
@@ -72055,31 +72065,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1987568020
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1987568019}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8166a787ed5587941bdf251713d07ffc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OutskirtsEnemyArenaThird
-  enemyObject: {fileID: 4918329922367018912, guid: 33e077e0b965abe41ac60f3e9689e00c, type: 3}
-  weakEnemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
-  doorParticles: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
-  unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
-  spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
-  tilemap: {fileID: 1829663334}
-  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
-  previousDoor:
-    min: {x: 8, y: -70, z: 0}
-    max: {x: 8, y: -68, z: 0}
-  nextDoor:
-    min: {x: 5, y: -66, z: 0}
-    max: {x: 7, y: -66, z: 0}
 --- !u!4 &1987568021
 Transform:
   m_ObjectHideFlags: 0
@@ -72095,6 +72080,38 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1987568022
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1987568019}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dc6622b1f5206b4381d9df5e043fc0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyArena
+  saveFieldName: outskirtsThirdEnemyArena
+  enemyPlacements:
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 1, y: -69, z: 0}
+  - enemyObject: {fileID: 4918329922367018912, guid: 33e077e0b965abe41ac60f3e9689e00c, type: 3}
+    position: {x: -4, y: -70, z: 0}
+  - enemyObject: {fileID: 4918329922367018912, guid: 33e077e0b965abe41ac60f3e9689e00c, type: 3}
+    position: {x: 0, y: -73, z: 0}
+  doorParticles: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
+  unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
+  spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
+  tilemap: {fileID: 1829663334}
+  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
+  respawnPoint: {x: 7, y: -69, z: 0}
+  previousDoor:
+    min: {x: 8, y: -70, z: 0}
+    max: {x: 8, y: -68, z: 0}
+  nextDoor:
+    min: {x: 5, y: -66, z: 0}
+    max: {x: 7, y: -66, z: 0}
 --- !u!1 &2049949197
 GameObject:
   m_ObjectHideFlags: 0
@@ -72152,6 +72169,6 @@ SceneRoots:
   - {fileID: 223986934}
   - {fileID: 1384060395}
   - {fileID: 1644323211}
+  - {fileID: 1987568021}
   - {fileID: 2049949198}
   - {fileID: 1033990605}
-  - {fileID: 1987568021}

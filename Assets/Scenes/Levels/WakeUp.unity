@@ -475,17 +475,21 @@ CompositeCollider2D:
         Y: 50000000
       - X: 330000000
         Y: 40000000
-      - X: 350000000
+      - X: 340000000
         Y: 40000000
+      - X: 340000000
+        Y: 30000000
+      - X: 350000000
+        Y: 30000000
       - X: 350000000
         Y: 0
       - X: 200000000
         Y: 0
       - X: 200000000
         Y: 30000000
-      - X: 280000000
+      - X: 290000000
         Y: 30000000
-      - X: 280000000
+      - X: 290000000
         Y: 40000000
       - X: 300000000
         Y: 40000000
@@ -671,12 +675,14 @@ CompositeCollider2D:
       - {x: 37.999973, y: 5}
       - {x: 33, y: 4.999971}
       - {x: 33.00003, y: 4}
-      - {x: 35, y: 3.9999704}
+      - {x: 34, y: 3.9999704}
+      - {x: 34.00003, y: 3}
+      - {x: 35, y: 2.9999707}
       - {x: 34.999973, y: 0}
       - {x: 20, y: 0.0000294}
       - {x: 20.000029, y: 3}
-      - {x: 28, y: 3.0000293}
-      - {x: 28.000029, y: 4}
+      - {x: 29, y: 3.0000293}
+      - {x: 29.000029, y: 4}
       - {x: 30, y: 4.000029}
       - {x: 29.999971, y: 5}
       - {x: -27, y: 4.999971}
@@ -14385,13 +14391,13 @@ Tilemap:
   - first: {x: 28, y: 3, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 17
-      m_TileSpriteIndex: 15
+      m_TileIndex: 20
+      m_TileSpriteIndex: 14
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1
+      m_AllTileFlags: 2147483649
   - first: {x: 29, y: 3, z: 0}
     second:
       serializedVersion: 2
@@ -14445,13 +14451,13 @@ Tilemap:
   - first: {x: 34, y: 3, z: 0}
     second:
       serializedVersion: 2
-      m_TileIndex: 17
-      m_TileSpriteIndex: 15
+      m_TileIndex: 20
+      m_TileSpriteIndex: 14
       m_TileMatrixIndex: 0
       m_TileColorIndex: 1
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
-      m_AllTileFlags: 1
+      m_AllTileFlags: 2147483649
   - first: {x: 35, y: 3, z: 0}
     second:
       serializedVersion: 2
@@ -15308,13 +15314,13 @@ Tilemap:
     m_Data: {fileID: 11400000, guid: 530ed4bd28f662b498728114c586b593, type: 2}
   - m_RefCount: 1
     m_Data: {fileID: 11400000, guid: 055fedfead459df4ea1d8b5475f5367a, type: 2}
-  - m_RefCount: 829
+  - m_RefCount: 827
     m_Data: {fileID: 11400000, guid: d7fc7bbe836bf0e49bc6a110a474a990, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 33e624485a893924688360d2c26b8cdf, type: 2}
   - m_RefCount: 120
     m_Data: {fileID: 11400000, guid: 929866b0286857f4c96705f9a37fbd54, type: 2}
-  - m_RefCount: 10
+  - m_RefCount: 12
     m_Data: {fileID: 11400000, guid: c4ee6c1abe9a82c44bba3693334064e1, type: 2}
   - m_RefCount: 34
     m_Data: {fileID: 11400000, guid: becc6a9911456e14a957a0f87e08fc2f, type: 2}
@@ -15349,9 +15355,9 @@ Tilemap:
     m_Data: {fileID: 28464845838415293, guid: b0af258119842a347a8a4cfea91979ee, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: -1021148050150514479, guid: 4e8224e66e6ccad4faf7158caeeebf71, type: 3}
-  - m_RefCount: 10
+  - m_RefCount: 12
     m_Data: {fileID: 4269108728175869260, guid: 2e1e066c1769c5d4aa209222b3dced2a, type: 3}
-  - m_RefCount: 829
+  - m_RefCount: 827
     m_Data: {fileID: 1765212929707786273, guid: f8412899632ca0b428e446a3133ca058, type: 3}
   - m_RefCount: 34
     m_Data: {fileID: 8376296173822093088, guid: a55ef70f515999448ae50f5e022ef3c5, type: 3}
@@ -15753,6 +15759,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1542969351}
   m_CullTransparentMesh: 1
+--- !u!1 &1674145129
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1674145131}
+  - component: {fileID: 1674145130}
+  m_Layer: 0
+  m_Name: FirstArena
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1674145130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674145129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dc6622b1f5206b4381d9df5e043fc0f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyArena
+  saveFieldName: basementFirstEnemyArena
+  enemyPlacements:
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 12, y: -11, z: 0}
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 20, y: -9, z: 0}
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 20, y: -12, z: 0}
+  - enemyObject: {fileID: 6346422556530870546, guid: e2209f06eb4f7b6419653e71a164da67, type: 3}
+    position: {x: 20, y: -13, z: 0}
+  doorParticles: {fileID: 2914541120524247395, guid: add1eb0e4ae1bfa4884a5f7fd17d804a, type: 3}
+  unlockParticle: {fileID: 1158363485223490834, guid: ed935ca4c8545e043b3bff71a83fd88b, type: 3}
+  spawnParticle: {fileID: 5353877402717651694, guid: 74cc0788b6a5a2e40a0e641ed5b48d48, type: 3}
+  tilemap: {fileID: 410153082}
+  blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
+  respawnPoint: {x: 25, y: -13, z: 0}
+  previousDoor:
+    min: {x: 26, y: -14, z: 0}
+    max: {x: 26, y: -13, z: 0}
+  nextDoor:
+    min: {x: 24, y: -15, z: 0}
+    max: {x: 25, y: -15, z: 0}
+--- !u!4 &1674145131
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1674145129}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 19.93871, y: -10.44821, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &43398420643668039
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15834,3 +15906,4 @@ SceneRoots:
   - {fileID: 555515072}
   - {fileID: 43398420643668039}
   - {fileID: 383597323}
+  - {fileID: 1674145131}

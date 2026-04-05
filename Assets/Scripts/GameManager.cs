@@ -76,7 +76,12 @@ public class GameManager : MonoBehaviour
         {
             PuzzleResetEvent?.Invoke(this);
             #if UNITY_EDITOR
+            SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
+            SaveManager.currentSaveData.outskirtsSecondEnemyArena = false;
+            SaveManager.currentSaveData.outskirtsThirdEnemyArena = false;
+            SaveManager.currentSaveData.parryTutorial = false;
             SaveManager.currentSaveData.ghostBoss = false;
+            SaveManager.currentSaveData.basementFirstEnemyArena = false;
             #endif
         }
         if (inputActions.Game.Pause.WasPressedThisFrame())

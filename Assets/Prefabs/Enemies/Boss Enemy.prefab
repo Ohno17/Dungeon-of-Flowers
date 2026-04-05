@@ -350,8 +350,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 724bdb97be9a2c4429c1b30b9dcc1fb6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthController
-  maxPoints: 20
-  points: 20
+  maxPoints: 30
+  points: 30
 --- !u!114 &6944444825044030786
 MonoBehaviour:
   m_ObjectHideFlags: 0
