@@ -8243,7 +8243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   musicSource: {fileID: 519420035}
-  bossMusic: {fileID: 8300000, guid: 109cefe66d291564682c27822209643e, type: 3}
+  bossMusic: {fileID: 8300000, guid: 32bca99f3dc28ef44bbb0fd5427a3eaf, type: 3}
   volumeLerpSpeed: 0.9
   silenceDelay: 1
 --- !u!1 &1393256688

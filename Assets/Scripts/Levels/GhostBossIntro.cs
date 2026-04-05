@@ -19,7 +19,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
     [SerializeField] private Vector3IntZone nextDoor;
     private BossEnemyController realBoss;
     private bool didIntro = false;
-    
+
     void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;
@@ -94,6 +94,8 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         realBoss.health.DiedEvent -= OnEnemyDefeat;
         Destroy(realBoss.gameObject);
 
+        MusicManager.Instance.BossDied();
+
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {
             tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
@@ -106,6 +108,8 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
     void OnEnemyDefeat()
     {
         SaveManager.currentSaveData.ghostBoss = true;
+
+        MusicManager.Instance.BossDied();
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {

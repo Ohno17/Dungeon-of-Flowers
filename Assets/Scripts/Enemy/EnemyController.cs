@@ -20,7 +20,7 @@ public class EnemyController : MonoBehaviour
         health.DiedEvent += OnDied;
     }
 
-    void Start()
+    virtual public void Start()
     {
         target = GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>();
     }

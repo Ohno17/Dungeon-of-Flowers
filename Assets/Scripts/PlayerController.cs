@@ -40,6 +40,7 @@ public class PlayerController : MonoBehaviour
     private GameObject currentDeathParticle;
     private Vector3Int currentMoveDirection = Vector3Int.zero; 
     private readonly List<Coroutine> pendingHits = new();
+    private bool previouslyInsideContiguous = false;
 
     void Awake()
     {
@@ -106,6 +107,19 @@ public class PlayerController : MonoBehaviour
 
     void ChangeRoom(object sender, Vector3Int newRoomPosition)
     {
+        // Only set for the first time in a contiguous zone
+        bool currentInZone = false;
+        foreach (var contiguousZone in GameManager.floorInformation.contiguousZones)
+        {
+            if (contiguousZone.IsWithinBounds(newRoomPosition))
+            {
+                currentInZone = true;
+                break;
+            }
+        }
+        if (previouslyInsideContiguous && currentInZone) return;
+
+        previouslyInsideContiguous = currentInZone;
         mover.initalPosition = mover.gridPosition;
     }
 
@@ -130,19 +144,19 @@ public class PlayerController : MonoBehaviour
         pendingHits.Clear();
     }
 
-    public void Hit(EnemyController sender, Vector3Int direction)
+    public void Hit(EnemyController sender, Vector3Int direction, int amount = 1)
     {
-        pendingHits.Add(StartCoroutine(ProcessHit(sender, direction)));
+        pendingHits.Add(StartCoroutine(ProcessHit(sender, direction, amount)));
     }
 
-    IEnumerator ProcessHit(EnemyController sender, Vector3Int direction)
+    IEnumerator ProcessHit(EnemyController sender, Vector3Int direction, int amount)
     {
         float hitTime = Time.time;
 
         yield return halfPerfectParryTimeWait;
 
         // Handle perfect
-        bool perfect = Math.Abs(hitTime - lyre.lastUsedTime) < (perfectParryTiming / 2);
+        bool perfect = (Math.Abs(hitTime - lyre.lastUsedTime) < (perfectParryTiming / 2)) && direction == lyre.lastUsedDirection;
         if (perfect)
         {
             Instantiate(perfectParryParticles, transform.position + Vector3.back * 3, Quaternion.identity);
@@ -162,7 +176,7 @@ public class PlayerController : MonoBehaviour
         }
 
         // No parry
-        health.Damage(1);
+        health.Damage(amount);
         if (health.points != 0) Instantiate(hitParticle, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 

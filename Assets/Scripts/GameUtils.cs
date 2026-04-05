@@ -32,4 +32,12 @@ static class GameUtils
         int tileY = (roomPosition.y * ROOM_HEIGHT) + (ROOM_HEIGHT / 2);
         return new Vector3Int(tileX, tileY);
     }
+
+    // https://stackoverflow.com/questions/64420140/random-enum-value-for-a-generic-enum-type-extension-method
+    public static T GetRandomEnumValue<T>() where T : System.Enum
+    {
+        var values = System.Enum.GetValues(typeof(T));
+        var index = Random.Range(0, values.Length);
+        return (T) values.GetValue(index);
+    }
 }

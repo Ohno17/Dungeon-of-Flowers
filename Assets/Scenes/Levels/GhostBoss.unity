@@ -193,7 +193,7 @@ Transform:
   m_GameObject: {fileID: 135135752}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.5, y: -3.5, z: 0}
+  m_LocalPosition: {x: 8, y: -4, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -285,10 +285,34 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
       propertyPath: activatedPlaces.Array.size
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
       propertyPath: activatedPlaces.Array.data[0].x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: activatedPlaces.Array.data[1].x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: activatedPlaces.Array.data[2].x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: activatedPlaces.Array.data[3].x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: activatedPlaces.Array.data[3].y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: activatedPlaces.Array.data[4].x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1975110484958045680, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
+      propertyPath: activatedPlaces.Array.data[4].y
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3964503108057636849, guid: 082908fc6eea28441bb5f0e600dddfd6, type: 3}
@@ -392,7 +416,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d30967d2f7f1a70439f77f659d5f9d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
-  text: 'You Win!
+  text: 'End of demo
 
     Flowers: [flowers:all]'
   offset: {x: 3.52, y: 1.5, z: 0}
@@ -443,7 +467,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d30967d2f7f1a70439f77f659d5f9d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
-  text: To the
+  text: 'To the:
+
+    The Neon Substrata'
   offset: {x: 3.52, y: 1.5, z: 0}
   gridPosition: {x: 0, y: 0, z: 0}
   alreadyRead: 0
@@ -474,7 +500,7 @@ Transform:
   m_GameObject: {fileID: 1245186204}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -9, y: 5, z: 0}
+  m_LocalPosition: {x: -8.5, y: 5.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -502,11 +528,11 @@ MonoBehaviour:
   tilemap: {fileID: 1592187168}
   blockType: {fileID: 11400000, guid: 6e0281a1f47792c43997760ac51e7d4d, type: 2}
   previousDoor:
-    min: {x: -25, y: -1, z: 0}
-    max: {x: -25, y: 0, z: 0}
-  nextDoor:
     min: {x: 6, y: -1, z: 0}
     max: {x: 6, y: 0, z: 0}
+  nextDoor:
+    min: {x: -25, y: -1, z: 0}
+    max: {x: -25, y: 0, z: 0}
 --- !u!1 &1297369027
 GameObject:
   m_ObjectHideFlags: 0

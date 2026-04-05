@@ -1761,7 +1761,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d30967d2f7f1a70439f77f659d5f9d1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogPosition
-  text: 'Path to:
+  text: 'To the:
 
     The Neon Substrata'
   offset: {x: -3.18, y: -1.39, z: 0}

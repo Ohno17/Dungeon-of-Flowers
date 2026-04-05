@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class MusicManager : MonoBehaviour
 {
+    public static MusicManager Instance { get; private set; }
     public static float notPlayVolume = 0.3f;
 
     [SerializeField] private AudioSource musicSource;
@@ -9,6 +10,7 @@ public class MusicManager : MonoBehaviour
     [SerializeField] private float volumeLerpSpeed = 0.9f;
     [SerializeField] private float silenceDelay = 1f;
 
+    private static bool overridePause = false;
     private static float currentVolume = 0f;
     private static float targetVolume = 1f;
     private static float lastCalledShouldNotPlayTime = 0f;
@@ -19,6 +21,15 @@ public class MusicManager : MonoBehaviour
 
     void Start()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        Instance = this;
+
+        notPlayVolume = 0.3f;
+
         GameManager.ChangeLevelEvent += OnLevelChanged;
 
         bossMusic.LoadAudioData();
@@ -56,9 +67,7 @@ public class MusicManager : MonoBehaviour
 
     void Update()
     {
-        if (floorMusic == null) return;
-
-        if (GameManager.state == GameManager.GameState.PAUSE)
+        if (GameManager.state == GameManager.GameState.PAUSE || overridePause)
         {
             musicSource.Pause();
             return;
@@ -73,27 +82,46 @@ public class MusicManager : MonoBehaviour
             targetVolume = 1;
             if (shouldResetMusic)
             {
-                musicSource.clip = floorMusic;
-                musicSource.Play();
                 shouldResetMusic = false;
                 bossMusicActivated = false;
+                musicSource.loop = true;
+                musicSource.clip = floorMusic;
+                musicSource.Play();
             }
         }
-        
-        if (bossMusicActivated && (Time.time - lastCalledShouldPlayBossTime > silenceDelay))
+
+        if (bossMusicActivated)
         {
-            bossMusicActivated = false;
-            shouldResetMusic = true;
-            ShouldNotPlay();
+            if (Time.time - lastCalledShouldPlayBossTime > silenceDelay)
+            {
+                bossMusicActivated = false;
+                shouldResetMusic = true;
+                ShouldNotPlay();
+            }
+
+            if (musicSource.time >= 96.875f)
+            {
+                musicSource.time = 21.935f;
+            }
         }
+    }
+
+    public void BossDied()
+    {
+        bossMusicActivated = false;
+        shouldResetMusic = true;
+        musicSource.time = 96.875f;
+        musicSource.loop = false;
     }
 
     public static void ShouldNotPlay()
     {
+        if (Instance.bossMusicActivated) return;
+
         targetVolume = notPlayVolume;
         lastCalledShouldNotPlayTime = Time.time;
     }
-
+    
     public void ShouldPlayBossMusic()
     {
         lastCalledShouldPlayBossTime = Time.time;
