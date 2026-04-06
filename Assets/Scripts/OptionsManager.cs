@@ -1,4 +1,3 @@
-using System.Collections;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -8,9 +7,9 @@ public class OptionsManager : MonoBehaviour
     public static OptionsData currentOptionsData = new();
     [System.Serializable] public class OptionsData
     {
-        public float masterVolume = 0.8f;
+        public float masterVolume = 1f;
         public float musicVolume = 0.8f;
-        public float fxVolume = 0.8f;
+        public float fxVolume = 0.6f;
         public bool pauseOnUnfocus = true;
         public string actionOverrides = "";
     }

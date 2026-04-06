@@ -55,12 +55,12 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
             Vector3 speakerPosition = fakeBoss.transform.position + Vector3.back * 3;
             DialogBubbleController dialogBubbleController = DialogBubbleController.Instance;
 
-            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "Thinking about it for a while, I regret waking you up. <sprite=0>");
+            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "I've realized that I regret waking you up. <sprite=0>");
             while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
             dialogBubbleController.Hide();
             yield return delay;
 
-            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "It's time to go back to sleep, old friend. <sprite=0>");
+            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "Forgive me for this; it's for your own sake. <sprite=0>");
             while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
             dialogBubbleController.Hide();
             yield return delay;
@@ -76,6 +76,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         realBoss = Instantiate(realBossObject, transform.position, Quaternion.identity).GetComponent<BossEnemyController>();
         realBoss.health.DiedEvent += OnEnemyDefeat;
         realBoss.canMove = false;
+        BossHealthDisplay.AttachHealth(realBoss.health);
         yield return spawnDelay;
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
@@ -94,6 +95,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         realBoss.health.DiedEvent -= OnEnemyDefeat;
         Destroy(realBoss.gameObject);
 
+        BossHealthDisplay.GoAway();
         MusicManager.Instance.BossDied();
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
@@ -111,6 +113,8 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
 
         MusicManager.Instance.BossDied();
 
+        // TODO: ENd momologue
+
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {
             tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
@@ -126,6 +130,39 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
 
         realBoss.health.DiedEvent -= OnEnemyDefeat;
         PlayerController.DiedEvent -= OnPlayerDefeat;
+
+        StartCoroutine(AfterScene());
+    }
+
+    IEnumerator AfterScene()
+    {
+        GameManager.inputActions.Player.Disable();
+        GameManager.inputActions.UI.Enable();
+
+        Instantiate(spawnParticle, fakeBoss.transform.position + Vector3.back * 3, Quaternion.identity);
+        yield return spawnDelay;
+
+        Vector3 fakeBossPosition = fakeBoss.transform.position;
+        fakeBossPosition.z = Camera.main.transform.position.z;
+        CameraController.SetOverride(fakeBossPosition, 4);
+        fakeBoss.SetActive(true);
+
+        yield return spawnDelay;
+
+        Vector3 speakerPosition = fakeBoss.transform.position + Vector3.back * 3;
+        DialogBubbleController dialogBubbleController = DialogBubbleController.Instance;
+
+        dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.up * 2, "When I come back again, it will be the last time. <sprite=0>");
+        while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
+        dialogBubbleController.Hide();
+        yield return delay;
+
+        fakeBoss.SetActive(false);
+        Instantiate(vanishParticle, fakeBoss.transform.position + Vector3.back * 3, Quaternion.identity);
+        CameraController.ClearOverride();
+
+        GameManager.inputActions.Player.Enable();
+        GameManager.inputActions.UI.Disable();
     }
 
 }

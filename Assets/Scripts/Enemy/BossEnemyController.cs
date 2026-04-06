@@ -102,7 +102,7 @@ public class BossEnemyController : EnemyController
             }
 
             // Make sure not doing one attack for long
-            if (Time.time - timeLastState > 10f)
+            if (Time.time - timeLastState > 10f && state != MoveState.LASERS)
             {
                 ChangeState();
             }
