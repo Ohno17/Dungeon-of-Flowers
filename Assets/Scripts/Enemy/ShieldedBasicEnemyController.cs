@@ -49,9 +49,18 @@ public class ShieldedBasicEnemyController : EnemyController
         }
     }
 
-    public override void Hit()
+    public override void Hit(bool breaksShields)
     {
-        if (!shieldActive) base.Hit();
+        if (breaksShields) SetShield(false);
+        if (!shieldActive) base.Hit(breaksShields);
+    }
+
+    void SetShield(bool active)
+    {
+        if (active != shieldActive)
+            Instantiate(shieldBreakParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+        shieldActive = active;
+        shieldRenderer.enabled = active;
     }
 
     override public void Parry(bool perfect)
@@ -59,11 +68,9 @@ public class ShieldedBasicEnemyController : EnemyController
         moveTimer = perfect ? -0.5f : 0;
         base.Parry(perfect);
 
-        if (perfect)
+        if (perfect && shieldActive)
         {
-            shieldActive = false;
-            shieldRenderer.enabled = false;
-            Instantiate(shieldBreakParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+            SetShield(false);
             audioSource.PlayOneShot(shieldBreakSound);
         }
     }

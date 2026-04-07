@@ -26,9 +26,11 @@ public class LyreController : MonoBehaviour, ITool
     
     private static readonly int MAX_SEQUENCE_LENGTH = 10;
     [SerializeField] private float noteHoldSeconds = 0.1f;
+    [SerializeField] private List<int> blastSpell;
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private AudioSource source;
     [SerializeField] private DirectionalNotesDisplay directional;
+    [SerializeField] private AudioClip blastAudioClip;
     [SerializeField] private AudioClip parryAudioClip;
     [SerializeField] private AudioClip perfectParryAudioClip;
     private static readonly Dictionary<Vector3Int, int> lookupTable = new()
@@ -42,6 +44,7 @@ public class LyreController : MonoBehaviour, ITool
         { Vector3Int.up, 6 },
         { Vector3Int.right + Vector3Int.up, 7 }
     };
+    [SerializeField] private GameObject blastEffect;
     [SerializeField] private GameObject openDoorEffect;
     private List<int> lastPlayed = new();
     private Vector3Int currentDirection;
@@ -131,6 +134,14 @@ public class LyreController : MonoBehaviour, ITool
 
         Vector3Int roomPosition = GameUtils.TileRoomPosition(GameManager.currentTilemap.layoutGrid.WorldToCell(gameObject.transform.position));
 
+        if (SaveManager.currentSaveData.blastSpellUnlocked)
+        {
+            if (blastSpell.SequenceEqual(lastPlayed.Skip(lastPlayed.Count - blastSpell.Count)))
+            {
+                UseBlast();
+            }
+        }
+
         foreach (GameObject noteTileSequenceObject in GameObject.FindGameObjectsWithTag(GameUtils.NOTE_TAG))
         {
             NoteTileSequence sequence = noteTileSequenceObject.GetComponent<NoteTileSequence>();
@@ -165,6 +176,19 @@ public class LyreController : MonoBehaviour, ITool
                     Instantiate(openDoorEffect, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(pos) + Vector3.back * 3, Quaternion.identity);
                 }
             }
+        }
+    }
+
+    void UseBlast()
+    {
+        Instantiate(blastEffect, transform.position + Vector3.back * 3, Quaternion.identity);
+        source.PlayOneShot(blastAudioClip);
+
+        Collider2D[] collisions = Physics2D.OverlapCircleAll(transform.position, 2.5f, ~0);
+        foreach (Collider2D collision in collisions)
+        {
+            if (!collision.gameObject.TryGetComponent<EnemyController>(out var enemy)) continue;
+            enemy.Hit(true);
         }
     }
 

@@ -69,8 +69,6 @@ public class BossEnemyController : EnemyController
     {
         if (GameManager.state == GameManager.GameState.PAUSE) return;
 
-        MusicManager.Instance.ShouldPlayBossMusic();
-
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01((Time.time - lastShoot) / 0.25f));
 
         blast.SetActive(blasting);
@@ -102,7 +100,7 @@ public class BossEnemyController : EnemyController
             }
 
             // Make sure not doing one attack for long
-            if (Time.time - timeLastState > 10f && state != MoveState.LASERS)
+            if (Time.time - timeLastState > (state == MoveState.LASERS ? 20f : 10f))
             {
                 ChangeState();
             }
@@ -308,7 +306,6 @@ public class BossEnemyController : EnemyController
 
             if (lasersShot < 2 && moveTimer >= 0.2f)
             {
-                lasersShot++;
                 moveTimer = 0;
                 LaserStartCharge();
                 return;
@@ -316,7 +313,6 @@ public class BossEnemyController : EnemyController
 
             if (lasersShot == 2 && moveTimer >= 0.2f)
             {
-                lasersShot++;
                 moveTimer = 0f;
 
                 // potentially skip 3rd blast
@@ -328,7 +324,6 @@ public class BossEnemyController : EnemyController
 
             if (lasersShot >= 3 && moveTimer >= 0.2f)
             {
-                lasersShot = 4;
                 moveTimer = 0;
                 LaserStartCharge();
                 return;
@@ -345,6 +340,8 @@ public class BossEnemyController : EnemyController
 
     void LaserShoot()
     {
+        lasersShot++;
+
         Vector3Int direction = new(System.Math.Sign(target.mover.gridPosition.x - mover.gridPosition.x), 0, 0);
         RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);
         if (hit.collider == null) return;
@@ -362,8 +359,11 @@ public class BossEnemyController : EnemyController
         lineRenderer.positionCount = points.Length;
         lineRenderer.SetPositions(points);
 
-        Attack();
-        target.Hit(this, -direction);
+        if (hit.transform.gameObject.CompareTag(GameUtils.PLAYER_TAG))
+        {
+            Attack();
+            target.Hit(this, -direction);
+        }
     }
 
     void InitalizeState()
@@ -392,11 +392,13 @@ public class BossEnemyController : EnemyController
         }
     }
 
-    public override void Hit()
+    public override void Hit(bool breaksShields)
     {
-        if (!shieldActive) 
+        if (breaksShields) SetShield(false);
+
+        if (!shieldActive)
         {
-            base.Hit();
+            base.Hit(breaksShields);
 
             if (state == MoveState.LASERS) return;
 

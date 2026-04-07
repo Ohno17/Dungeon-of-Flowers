@@ -43,6 +43,7 @@ public class SaveManager : MonoBehaviour
         public bool firewandUpgraded = false;
         public bool speedbootsUnlocked = false;
         public bool lyreUnlocked = false;
+        public bool blastSpellUnlocked = false;
 
         public bool wakeUpCutscene = false;
         public bool outskirtsFirstEnemyArena = false;
@@ -50,7 +51,9 @@ public class SaveManager : MonoBehaviour
         public bool outskirtsThirdEnemyArena = false;
         public bool parryTutorial = false;
         public bool basementFirstEnemyArena = false;
+        public bool basementSecondEnemyArena = false;
         public bool ghostBoss = false;
+        public bool lampreyBoss = false;
 
 
         public string level = GameUtils.FIRST_LEVEL_SCENE;

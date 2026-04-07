@@ -18,16 +18,30 @@ MonoBehaviour:
     zone:
       min: {x: 30, y: 5, z: 0}
       max: {x: 32, y: 6, z: 0}
+  - scene: LampreyBoss
+    zone:
+      min: {x: 63, y: -2, z: 0}
+      max: {x: 65, y: 1, z: 0}
   spawns:
   - previous: 
     point: {x: -23, y: 0, z: 0}
   - previous: EntrancePuzzle
     point: {x: 31, y: 4, z: 0}
+  - previous: LampreyBoss
+    point: {x: 61, y: 0, z: 0}
   triggers:
   - gameObjectName: FirstArena
     zone:
-      min: {x: 23, y: -14, z: 0}
-      max: {x: 24, y: -7, z: 0}
+      min: {x: 36, y: -3, z: 0}
+      max: {x: 43, y: -2, z: 0}
+  - gameObjectName: BlastSpell
+    zone:
+      min: {x: 40, y: -10, z: 0}
+      max: {x: 43, y: -8, z: 0}
+  - gameObjectName: SecondArena
+    zone:
+      min: {x: 35, y: -21, z: 0}
+      max: {x: 38, y: -19, z: 0}
   contiguousZones:
   - min: {x: -1, y: 0, z: 0}
     max: {x: 0, y: 0, z: 0}

@@ -25,7 +25,7 @@ public class EnemyController : MonoBehaviour
         target = GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>();
     }
 
-    virtual public void Hit()
+    virtual public void Hit(bool breaksShields)
     {
         health.Damage(SaveManager.currentSaveData.firewandUpgraded ? 2 : 1);
         if (health.points <= 0) Instantiate(deathParticles, transform.position + Vector3.back * 3, Quaternion.identity);

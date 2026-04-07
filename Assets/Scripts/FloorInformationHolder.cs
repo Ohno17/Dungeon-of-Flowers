@@ -53,7 +53,7 @@ public class FloorInformationHolder : MonoBehaviour
 
         if (floorInformation.contiguousZones != null)
         {
-            Gizmos.color = Color.orange;
+            Gizmos.color = Color.green;
             foreach (var contiguousZone in floorInformation.contiguousZones)
             {
                 contiguousZone.DrawGizmoRoom();

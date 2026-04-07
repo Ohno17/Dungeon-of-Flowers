@@ -6,18 +6,19 @@ public class MusicManager : MonoBehaviour
     public static float notPlayVolume = 0.3f;
 
     [SerializeField] private AudioSource musicSource;
-    [SerializeField] private AudioClip bossMusic;
     [SerializeField] private float volumeLerpSpeed = 0.9f;
     [SerializeField] private float silenceDelay = 1f;
 
-    private static bool overridePause = false;
-    private static float currentVolume = 0f;
-    private static float targetVolume = 1f;
-    private static float lastCalledShouldNotPlayTime = 0f;
-    private static float lastCalledShouldPlayBossTime = 0f;
+    private float currentVolume = 0f;
+    private float targetVolume = 1f;
+    private float lastCalledShouldNotPlayTime = 0f;
+    private float lastBossDiedTime = -1f;
+    private float bossCurrOutroDuration = 0f;
     private bool shouldResetMusic = false;
     private bool bossMusicActivated = false;
     private AudioClip floorMusic;
+    private int loopEndSamples;
+    private int loopStartSamples;
 
     void Start()
     {
@@ -31,8 +32,6 @@ public class MusicManager : MonoBehaviour
         notPlayVolume = 0.3f;
 
         GameManager.ChangeLevelEvent += OnLevelChanged;
-
-        bossMusic.LoadAudioData();
         
         if (GameManager.floorInformation != null)
         {
@@ -67,7 +66,7 @@ public class MusicManager : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.state == GameManager.GameState.PAUSE || overridePause)
+        if (GameManager.state == GameManager.GameState.PAUSE)
         {
             musicSource.Pause();
             return;
@@ -90,46 +89,49 @@ public class MusicManager : MonoBehaviour
             }
         }
 
-        if (bossMusicActivated)
+        if (lastBossDiedTime >= 0f && Time.time - lastBossDiedTime > bossCurrOutroDuration)
         {
-            if (Time.time - lastCalledShouldPlayBossTime > silenceDelay)
-            {
-                bossMusicActivated = false;
-                shouldResetMusic = true;
-                ShouldNotPlay();
-            }
-
-            if (musicSource.time >= 96.875f)
-            {
-                musicSource.time = 21.935f;
-            }
+            lastBossDiedTime = -1f;
+            shouldResetMusic = true;
         }
+
+        if (bossMusicActivated && musicSource.timeSamples > loopEndSamples)
+        {
+            musicSource.timeSamples = loopStartSamples;
+        }
+    }
+
+    public void BossAlive(AudioClip music, float loopStartTime, float loopEndTime)
+    {
+        if (bossMusicActivated) return;
+
+        currentVolume = 0f;
+        targetVolume = 1f;
+        musicSource.volume = currentVolume;
+        musicSource.clip = music;
+        musicSource.Play();
+        bossMusicActivated = true;
+        loopStartSamples = (int)(loopStartTime * music.frequency);
+        loopEndSamples = (int)(loopEndTime * music.frequency);
     }
 
     public void BossDied()
     {
+        if (!bossMusicActivated) return;
+
         bossMusicActivated = false;
-        shouldResetMusic = true;
-        musicSource.time = 96.875f;
+        lastBossDiedTime = Time.time;
+        targetVolume = 1f;
+        musicSource.timeSamples = loopEndSamples;
         musicSource.loop = false;
+        bossCurrOutroDuration = (musicSource.clip.samples - loopEndSamples) / (float)musicSource.clip.frequency;
     }
 
     public static void ShouldNotPlay()
     {
         if (Instance.bossMusicActivated) return;
 
-        targetVolume = notPlayVolume;
-        lastCalledShouldNotPlayTime = Time.time;
-    }
-    
-    public void ShouldPlayBossMusic()
-    {
-        lastCalledShouldPlayBossTime = Time.time;
-        if (bossMusicActivated) return;
-
-        currentVolume = 0f;
-        musicSource.clip = bossMusic;
-        musicSource.Play();
-        bossMusicActivated = true;
+        Instance.targetVolume = notPlayVolume;
+        Instance.lastCalledShouldNotPlayTime = Time.time;
     }
 }

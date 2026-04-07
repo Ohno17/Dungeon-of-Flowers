@@ -7,6 +7,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
     private static readonly WaitForSeconds delay = new(0.3f);
     private static readonly WaitForSeconds spawnDelay = new(3.5f);
 
+    [SerializeField] private AudioClip music;
     [SerializeField] private GameObject realBossObject;
     [SerializeField] private GameObject fakeBoss;
     [SerializeField] private GameObject vanishParticle;
@@ -19,6 +20,16 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
     [SerializeField] private Vector3IntZone nextDoor;
     private BossEnemyController realBoss;
     private bool didIntro = false;
+
+    void Start()
+    {
+        music.LoadAudioData();
+    }
+
+    void OnDestroy()
+    {
+        music.UnloadAudioData();
+    }
 
     void OnDrawGizmos()
     {
@@ -77,6 +88,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         realBoss.health.DiedEvent += OnEnemyDefeat;
         realBoss.canMove = false;
         BossHealthDisplay.AttachHealth(realBoss.health);
+        MusicManager.Instance.BossAlive(music, 21.935f, 96.875f);
         yield return spawnDelay;
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
@@ -112,8 +124,6 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         SaveManager.currentSaveData.ghostBoss = true;
 
         MusicManager.Instance.BossDied();
-
-        // TODO: ENd momologue
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {

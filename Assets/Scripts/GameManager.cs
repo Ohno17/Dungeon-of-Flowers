@@ -82,6 +82,8 @@ public class GameManager : MonoBehaviour
             SaveManager.currentSaveData.parryTutorial = false;
             SaveManager.currentSaveData.ghostBoss = false;
             SaveManager.currentSaveData.basementFirstEnemyArena = false;
+            SaveManager.currentSaveData.basementSecondEnemyArena = false;
+            SaveManager.currentSaveData.lampreyBoss = false;
             #endif
         }
         if (inputActions.Game.Pause.WasPressedThisFrame())
