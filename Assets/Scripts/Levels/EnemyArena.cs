@@ -7,15 +7,15 @@ using UnityEngine.Tilemaps;
 
 public class EnemyArena : MonoBehaviour, ITriggerable
 {
-    private static readonly WaitForSeconds spawnDelay = new(3.5f);
-
     [SerializeField] private string saveFieldName;
+    [SerializeField] private bool shouldSetResettable = true;
     [SerializeField] private List<EnemyPlacement> enemyPlacements = new();
     [System.Serializable] private class EnemyPlacement
     {
         public GameObject enemyObject;
         public Vector3Int position;
     }
+    [SerializeField] private float spawnDelayTime = 3.5f;
     [SerializeField] private GameObject doorParticles;
     [SerializeField] private GameObject unlockParticle;
     [SerializeField] private GameObject spawnParticle;
@@ -24,12 +24,14 @@ public class EnemyArena : MonoBehaviour, ITriggerable
     [SerializeField] private Vector3Int respawnPoint;
     [SerializeField] private Vector3IntZone previousDoor;
     [SerializeField] private Vector3IntZone nextDoor;
+    private WaitForSeconds spawnDelay;
     private readonly List<EnemyController> enemies = new();
     private FieldInfo saveField;
     private int defeated = 0;
 
     void Start()
     {
+        spawnDelay = new(spawnDelayTime);
         saveField = typeof(SaveManager.FileData).GetField(saveFieldName, BindingFlags.Instance | BindingFlags.Public);
     }
 
@@ -72,6 +74,7 @@ public class EnemyArena : MonoBehaviour, ITriggerable
         GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().mover.initalPosition = respawnPoint; // make sure player not stuck in door
 
         GameManager.inputActions.Player.Disable();
+        if (shouldSetResettable) PlayerController.canReset = false;
 
         foreach (EnemyPlacement enemyPlacement in enemyPlacements)
         {
@@ -115,6 +118,7 @@ public class EnemyArena : MonoBehaviour, ITriggerable
         }
 
         PlayerController.DiedEvent -= OnPlayerDefeat;
+        if (shouldSetResettable) PlayerController.canReset = true;
     }
 
     void OnEnemyDefeat()
@@ -142,6 +146,7 @@ public class EnemyArena : MonoBehaviour, ITriggerable
             enemy.health.DiedEvent -= OnEnemyDefeat;
         }
         PlayerController.DiedEvent -= OnPlayerDefeat;
+        if (shouldSetResettable) PlayerController.canReset = true;
     }
 
 }

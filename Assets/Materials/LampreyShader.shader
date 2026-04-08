@@ -10,8 +10,10 @@ Shader "Custom/LampreyShader"
     }
     SubShader
     {
-        Tags { "RenderType"="Transparent" }
+        Tags { "RenderType"="Transparent""Queue"="Transparent" }
         LOD 100
+        ZWrite Off
+        Blend SrcAlpha OneMinusSrcAlpha
 
         Pass
         {
@@ -52,11 +54,9 @@ Shader "Custom/LampreyShader"
             {
                 float wave = sin(i.uv.x * _UndulateFrequency * 3.14159 * 2 + _Time.y * _UndulateSpeed) * _UndulateAmount;
                 
-                float taper = 1.0;
-                if (i.uv.x >= 0.8)
-                {
-                    taper = max(0.01, (1.0 - i.uv.x) / 0.2);
-                }
+                float t = saturate((i.uv.x - 0.8) / 0.2);
+                float taper = lerp(1.0, 0.01, smoothstep(0, 1, t));
+                float alpha = lerp(0.01, 1.0, saturate(i.uv.x / 0.1));
 
                 float taperedY = 0.5 + (i.uv.y - 0.5) / taper + wave;
 
@@ -64,7 +64,7 @@ Shader "Custom/LampreyShader"
 
                 float2 uv = float2(taperedY, frac(i.uv.x * _TilesPerUnit));
                 
-                fixed4 col = tex2D(_MainTex, uv);
+                fixed4 col = fixed4(tex2D(_MainTex, uv).rgb, alpha);
                 return col;
             }
             ENDCG

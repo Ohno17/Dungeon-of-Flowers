@@ -43,6 +43,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         if (SaveManager.currentSaveData.ghostBoss) yield break;
         if (realBoss != null) yield break;
 
+        PlayerController.canReset = false;
         PlayerController.DiedEvent += OnPlayerDefeat;
         GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().mover.initalPosition.x = previousDoor.min.x + 1; // make sure player not stuck in door
 
@@ -108,7 +109,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         Destroy(realBoss.gameObject);
 
         BossHealthDisplay.GoAway();
-        MusicManager.Instance.BossDied();
+        MusicManager.Instance.BossPass();
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {
@@ -117,6 +118,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         }
 
         PlayerController.DiedEvent -= OnPlayerDefeat;
+        PlayerController.canReset = true;
     }
 
     void OnEnemyDefeat()
@@ -140,6 +142,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
 
         realBoss.health.DiedEvent -= OnEnemyDefeat;
         PlayerController.DiedEvent -= OnPlayerDefeat;
+        PlayerController.canReset = true;
 
         StartCoroutine(AfterScene());
     }

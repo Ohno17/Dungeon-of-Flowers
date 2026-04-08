@@ -72,7 +72,7 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (inputActions.Player.Reset.WasPressedThisFrame())
+        if (inputActions.Player.Reset.WasPressedThisFrame() && PlayerController.canReset)
         {
             PuzzleResetEvent?.Invoke(this);
             #if UNITY_EDITOR
@@ -84,6 +84,8 @@ public class GameManager : MonoBehaviour
             SaveManager.currentSaveData.basementFirstEnemyArena = false;
             SaveManager.currentSaveData.basementSecondEnemyArena = false;
             SaveManager.currentSaveData.lampreyBoss = false;
+            SaveManager.currentSaveData.lampreyBossArena = false;
+            SaveManager.currentSaveData.lampreyBossArenaLong = false;
             #endif
         }
         if (inputActions.Game.Pause.WasPressedThisFrame())

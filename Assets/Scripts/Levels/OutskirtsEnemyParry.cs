@@ -28,6 +28,7 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
         if (SaveManager.currentSaveData.parryTutorial) yield break;
         if (enemy != null) yield break;
 
+        PlayerController.canReset = false;
         PlayerController.DiedEvent += OnPlayerDefeat;
         GameObject.FindGameObjectWithTag(GameUtils.PLAYER_TAG).GetComponent<PlayerController>().mover.initalPosition.x = previousDoor.min.x - 1; // make sure player not stuck in door
 
@@ -66,6 +67,7 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
         }
 
         PlayerController.DiedEvent -= OnPlayerDefeat;
+        PlayerController.canReset = true;
     }
 
     void OnEnemyDefeat()
@@ -89,6 +91,7 @@ public class OutskirtsEnemyParry : MonoBehaviour, ITriggerable
 
         enemy.health.DiedEvent -= OnEnemyDefeat;
         PlayerController.DiedEvent -= OnPlayerDefeat;
+        PlayerController.canReset = true;
     }
 
 }

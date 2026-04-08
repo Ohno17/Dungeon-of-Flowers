@@ -30,8 +30,12 @@ Material:
     m_Ints: []
     m_Floats:
     - _ScrollSpeed: 2.9
+    - _TaperStart: 0.91
     - _TextureRepeat: 1.2
-    - _TilesPerUnit: 4.12
+    - _TilesPerUnit: 5
+    - _UndulateAmount: 0.03
+    - _UndulateFrequency: 1.8
+    - _UndulateSpeed: 1.99
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

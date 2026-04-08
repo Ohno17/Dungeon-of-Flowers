@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -16,6 +15,7 @@ public class PlayerController : MonoBehaviour
 
     public static int moveDistance = 1;
     public static bool canMove = true;
+    public static bool canReset = true;
     public float parryTiming = 0.5f;
     public float perfectParryTiming = 0.25f;
     public float holdDelay = 0.5f;
@@ -131,6 +131,7 @@ public class PlayerController : MonoBehaviour
 
     void ChangeTilemap(string oldLevel)
     {
+        canReset = true;
         Vector3Int spawnPos = GameManager.floorInformation.GetSceneChangeSpawnPosition(oldLevel);
         Teleport(spawnPos);
         mover.initalPosition = spawnPos;
@@ -177,7 +178,7 @@ public class PlayerController : MonoBehaviour
 
         // No parry
         health.Damage(amount);
-        if (health.points != 0) Instantiate(hitParticle, transform.position + Vector3.back * 3, Quaternion.identity);
+        if (health.points > 0) Instantiate(hitParticle, transform.position + Vector3.back * 3, Quaternion.identity);
     }
 
     void FinishHitParry(EnemyController sender, Vector3Int direction, bool perfect)
@@ -218,6 +219,7 @@ public class PlayerController : MonoBehaviour
         mover.ResetPosition();
         health.SetPoints(health.maxPoints);
         DiedEvent?.Invoke();
+        AfterMoveEvent?.Invoke(this, mover.gridPosition);
         TransitionController.SetTarget(TransitionController.CLEAR);
     }
 

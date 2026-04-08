@@ -127,6 +127,17 @@ public class MusicManager : MonoBehaviour
         bossCurrOutroDuration = (musicSource.clip.samples - loopEndSamples) / (float)musicSource.clip.frequency;
     }
 
+    public void BossPass()
+    {
+        if (!bossMusicActivated) return;
+
+        shouldResetMusic = false;
+        bossMusicActivated = false;
+        musicSource.loop = true;
+        musicSource.clip = floorMusic;
+        musicSource.Play();
+    }
+
     public static void ShouldNotPlay()
     {
         if (Instance.bossMusicActivated) return;

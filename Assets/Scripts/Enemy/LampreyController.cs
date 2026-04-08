@@ -1,9 +1,41 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LampreyController : EnemyController
 {
-    private float moveTimer = 0f;
-    private Vector3Int lastMoveBack = Vector3Int.zero;
+    [SerializeField] private List<TargetPoint> points;
+    [System.Serializable] public class TargetPoint
+    {
+        public Vector3 point;
+        public float speed;
+    }
+    [SerializeField] private Collider2D collide;
+    [SerializeField] private LineRenderer lineBody;
+    [SerializeField] private float bodyPointsLerpStrength = 1.7f;
+    [SerializeField] private float bodyPointsDistanceRequired = 0.3f;
+    private bool hitPlayer = false;
+    private Collider2D targetCollide;
+    private readonly Vector3[] bodyPoints = new Vector3[20];
+    private int currentPointIndex = 0;
+    private float currentSpeed = 0;
+
+    public override void Start()
+    {
+        base.Start();
+        targetCollide = target.GetComponent<Collider2D>();
+        currentSpeed = points[0].speed;
+        
+        for (int i = 0; i < bodyPoints.Length; i++)
+        {
+            bodyPoints[i] = transform.position;
+        }
+    }
+
+    public void SetPoints(List<TargetPoint> points)
+    {
+        this.points = points;
+        currentSpeed = points[0].speed;
+    }
 
     void Update()
     {
@@ -11,52 +43,48 @@ public class LampreyController : EnemyController
         
         if (canMove)
         {
-            moveTimer += Time.deltaTime;
-            if (moveTimer >= 1)
+            transform.SetPositionAndRotation(
+                Vector3.MoveTowards(transform.position, points[currentPointIndex].point, currentSpeed * Time.deltaTime),
+                Quaternion.Slerp(transform.rotation, Quaternion.Euler(new(0, 0, 90 + Mathf.Rad2Deg * Mathf.Atan2(points[currentPointIndex].point.y - transform.position.y, points[currentPointIndex].point.x - transform.position.x))), 0.8f * Time.deltaTime)
+            );
+
+            float targetSpeed = points[currentPointIndex].speed;
+            float distance = Vector3.Distance(target.gameObject.transform.position, transform.position);
+            targetSpeed += Mathf.Sin(Time.time * 2) * 1.5f;
+            targetSpeed += (distance * distance - (10 * 10)) / 120;
+            currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed, 0.85f * Time.deltaTime);
+
+            if (distance < 7f)
             {
-                moveTimer = 0;
-
-                Vector3Int direction = Sign(target.mover.gridPosition - mover.gridPosition);
-                if (target.mover.gridPosition == mover.gridPosition || (Random.value > 0.75 && erraticMovement))
-                {
-                    direction = new Vector3Int(
-                        Random.Range(-1, 2), 
-                        Random.Range(-1, 2), 
-                        0
-                    );
-                }
-
-                mover.Move(direction);
-
-                if (target.mover.gridPosition == mover.gridPosition)
-                {
-                    lastMoveBack = -direction;
-                    Attack();
-                    target.Hit(this, lastMoveBack); // hit takes the direction FROM player TO this enemy
-                }
+                CameraController.Screenshake(0.5f);
             }
 
-            if (lastMoveBack != Vector3Int.zero && moveTimer >= 0.1)
+            if (transform.position == points[currentPointIndex].point)
             {
-                moveTimer = 0;
-                mover.Move(lastMoveBack);
-                lastMoveBack = Vector3Int.zero;
+                currentPointIndex++;
+                if (currentPointIndex >= points.Count)
+                {
+                    health.Damage(999); // die at the end of the path
+                }
             }
         }
+
+        bodyPoints[0] = transform.position;
+        for (int i = 1; i < bodyPoints.Length; i++)
+        {
+            bodyPoints[i] = Vector2.Lerp(bodyPoints[i], Vector2.Lerp(bodyPoints[i], bodyPoints[i - 1], bodyPointsDistanceRequired), bodyPointsLerpStrength * Time.deltaTime);
+        }
+
+        lineBody.positionCount = bodyPoints.Length;
+        lineBody.SetPositions(bodyPoints);
     }
 
-    override public void Parry(bool perfect)
+    void FixedUpdate()
     {
-        moveTimer = perfect ? -0.5f : 0;
-        base.Parry(perfect);
-    }
-
-    Vector3Int Sign(Vector3Int vector)
-    {
-        return new Vector3Int(
-            vector.x == 0 ? 0 : (vector.x > 0 ? 1 : -1),
-            vector.y == 0 ? 0 : (vector.y > 0 ? 1 : -1),
-            vector.z == 0 ? 0 : (vector.z > 0 ? 1 : -1)
-        );
+        if (!hitPlayer && targetCollide.IsTouching(collide))
+        {
+            target.Hit(this, Vector3Int.zero, 999); // unparriable death
+            hitPlayer = true;
+        }
     }
 }
