@@ -14,6 +14,8 @@ public class OptionsMenuManager : MonoBehaviour
     [SerializeField] private GameObject selectedAfterClose;
     [Header("Game")]
     [SerializeField] private Toggle pauseWhenUnfocused;
+    [SerializeField] private Slider screenshakeSlider;
+    [SerializeField] private TMP_Text screenshakePercent;
     [Header("Audio")]
     [SerializeField] private AudioMixer audioMixer;
     [SerializeField] private Slider masterSlider;
@@ -35,6 +37,9 @@ public class OptionsMenuManager : MonoBehaviour
     {
         // ensure all elements are in sync with options
         pauseWhenUnfocused.isOn = OptionsManager.currentOptionsData.pauseOnUnfocus;
+
+        screenshakeSlider.value = OptionsManager.currentOptionsData.screenshakeCoefficient;
+        screenshakePercent.text = Math.Round(OptionsManager.currentOptionsData.screenshakeCoefficient * 100) + "%";
 
         masterSlider.value = OptionsManager.currentOptionsData.masterVolume;
         masterPercent.text = Math.Round(OptionsManager.currentOptionsData.masterVolume * 100) + "%";
@@ -63,6 +68,12 @@ public class OptionsMenuManager : MonoBehaviour
         previousGroup.interactable = true;
         previousGroup.blocksRaycasts = true;
         EventSystem.current.SetSelectedGameObject(selectedAfterClose);
+    }
+
+    public void HandleScreenshake(float value)
+    {
+        OptionsManager.currentOptionsData.screenshakeCoefficient = value;
+        screenshakePercent.text = Math.Round(OptionsManager.currentOptionsData.screenshakeCoefficient * 100) + "%";
     }
 
     public void HandlePauseOnUnfocus(bool value)

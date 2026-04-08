@@ -214,6 +214,7 @@ public class BossEnemyController : EnemyController
                 shape.scale = new(halfZone.zone.GetWidth(), halfZone.zone.GetHeight(), 1);
                 effect.Play();
                 audioSource.PlayOneShot(zoneAttackSound);
+                CameraController.Screenshake(4f);
                 
                 moveTimer = 0;
                 halvesDone++;

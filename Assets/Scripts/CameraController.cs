@@ -5,6 +5,9 @@ public class CameraController : MonoBehaviour
     public static bool overrideMode = false;
     public static Vector3 overridePosition = Vector3.zero;
     public static float overrideZoom = 0;
+    
+    private static float screenshakeAmount = 0f;
+    [SerializeField] private float screenshakeLerpSpeed = 5f;
 
     [SerializeField] private GridMover mover;
     [SerializeField] private GridMover target;
@@ -24,14 +27,22 @@ public class CameraController : MonoBehaviour
     void Update()
     {
         mover.enabled = !insideZoomZone && !overrideMode;
+        
+        // Lerp screenshake to zero
+        screenshakeAmount = Mathf.Lerp(screenshakeAmount, 0f, screenshakeLerpSpeed * Time.deltaTime);
+        
         if (overrideMode)
         {
             Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, overrideZoom, Time.deltaTime * 5);
-            Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, overridePosition, Time.deltaTime * 5);
+            Vector3 shakeOffset = Vector3.right * Random.Range(-screenshakeAmount, screenshakeAmount);
+            Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, overridePosition + shakeOffset, Time.deltaTime * 5);
             return;
         }
         Camera.main.orthographicSize = Mathf.Lerp(Camera.main.orthographicSize, insideZoomZone ? halfHeightTarget : 5, Time.deltaTime * 5);
-        if (insideZoomZone) Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position, positionTarget, Time.deltaTime * 5);
+        
+        Vector3 targetPos = insideZoomZone ? positionTarget : mover.transform.position;
+        Vector3 shakeOffsetNormal = Vector3.right * Random.Range(-screenshakeAmount, screenshakeAmount);
+        Camera.main.transform.position = Vector3.Lerp(Camera.main.transform.position - mover.worldOffset, targetPos + shakeOffsetNormal, Time.deltaTime * 5) + mover.worldOffset;
     }
 
     void OnDestroy()
@@ -109,5 +120,10 @@ public class CameraController : MonoBehaviour
     public static void ClearOverride()
     {
         overrideMode = false;
+    }
+
+    public static void Screenshake(float amount)
+    {
+        screenshakeAmount = amount * OptionsManager.currentOptionsData.screenshakeCoefficient;
     }
 }

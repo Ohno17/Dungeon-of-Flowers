@@ -11,6 +11,7 @@ public class OptionsManager : MonoBehaviour
         public float musicVolume = 0.8f;
         public float fxVolume = 0.6f;
         public bool pauseOnUnfocus = true;
+        public float screenshakeCoefficient = 1f;
         public string actionOverrides = "";
     }
     [SerializeField] private AudioMixer audioMixer;
