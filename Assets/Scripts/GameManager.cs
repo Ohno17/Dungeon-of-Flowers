@@ -100,7 +100,7 @@ public class GameManager : MonoBehaviour
             else
             {
                 state = GameState.GAME;
-                Time.timeScale = 1; // TODO: Using pause while dying/cutscene can interrupt delay and re-enable player map, fix later
+                Time.timeScale = 1;
                 pauseMenu.ClosePauseMenu();
             }
             ChangeGameStateEvent?.Invoke(oldState);
