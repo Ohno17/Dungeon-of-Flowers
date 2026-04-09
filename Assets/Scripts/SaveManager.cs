@@ -149,6 +149,7 @@ public class SaveManager : MonoBehaviour
                 currentSum += floor.flowers;
                 maxSum += floor.maxFlowers;
             }
+            maxSum = 41; // TODO: Count in floors not visited yet too
             return currentSum.ToString() + "/" + maxSum.ToString();
         }
 

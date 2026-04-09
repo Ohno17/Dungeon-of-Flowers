@@ -75,18 +75,18 @@ public class GameManager : MonoBehaviour
         if (inputActions.Player.Reset.WasPressedThisFrame() && PlayerController.canReset)
         {
             PuzzleResetEvent?.Invoke(this);
-            #if UNITY_EDITOR
-            SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
-            SaveManager.currentSaveData.outskirtsSecondEnemyArena = false;
-            SaveManager.currentSaveData.outskirtsThirdEnemyArena = false;
-            SaveManager.currentSaveData.parryTutorial = false;
-            SaveManager.currentSaveData.ghostBoss = false;
-            SaveManager.currentSaveData.basementFirstEnemyArena = false;
-            SaveManager.currentSaveData.basementSecondEnemyArena = false;
-            SaveManager.currentSaveData.lampreyBoss = false;
-            SaveManager.currentSaveData.lampreyBossArena = false;
-            SaveManager.currentSaveData.lampreyBossArenaLong = false;
-            #endif
+            // #if UNITY_EDITOR
+            // SaveManager.currentSaveData.outskirtsFirstEnemyArena = false;
+            // SaveManager.currentSaveData.outskirtsSecondEnemyArena = false;
+            // SaveManager.currentSaveData.outskirtsThirdEnemyArena = false;
+            // SaveManager.currentSaveData.parryTutorial = false;
+            // SaveManager.currentSaveData.ghostBoss = false;
+            // SaveManager.currentSaveData.basementFirstEnemyArena = false;
+            // SaveManager.currentSaveData.basementSecondEnemyArena = false;
+            // SaveManager.currentSaveData.lampreyBoss = false;
+            // SaveManager.currentSaveData.lampreyBossArena = false;
+            // SaveManager.currentSaveData.lampreyBossArenaLong = false;
+            // #endif
         }
         if (inputActions.Game.Pause.WasPressedThisFrame())
         {
