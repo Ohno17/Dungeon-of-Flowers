@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class LampreyController : EnemyController
 {
+    public delegate void ReachedEndHandler();
+    public event ReachedEndHandler ReachedEndEvent;
+
     [SerializeField] private List<TargetPoint> points;
     [System.Serializable] public class TargetPoint
     {
@@ -14,8 +17,9 @@ public class LampreyController : EnemyController
     [SerializeField] private float bodyPointsLerpStrength = 1.7f;
     [SerializeField] private float bodyPointsDistanceRequired = 0.3f;
     private bool hitPlayer = false;
+    private bool death = false;
     private Collider2D targetCollide;
-    private readonly Vector3[] bodyPoints = new Vector3[20];
+    private readonly Vector3[] bodyPoints = new Vector3[35];
     private int currentPointIndex = 0;
     private float currentSpeed = 0;
 
@@ -40,6 +44,21 @@ public class LampreyController : EnemyController
     void Update()
     {
         if (GameManager.state == GameManager.GameState.PAUSE) return;
+        if (!GameManager.inputActions.Player.enabled) return; // during enemy arena spawns
+
+        if (death)
+        {
+            for (int i = 1; i < bodyPoints.Length; i++)
+            {
+                bodyPoints[i] = Vector2.Lerp(bodyPoints[i], Vector2.Lerp(bodyPoints[i], bodyPoints[i - 1], bodyPointsDistanceRequired), bodyPointsLerpStrength * Time.deltaTime);
+            }
+            lineBody.positionCount = bodyPoints.Length;
+            lineBody.SetPositions(bodyPoints);
+
+            if (Vector3.Distance(transform.position, bodyPoints[^1]) < 30f)
+                health.Damage(999); // die at the end of the path, and when contracted enough
+            return;
+        }
         
         if (canMove)
         {
@@ -64,7 +83,9 @@ public class LampreyController : EnemyController
                 currentPointIndex++;
                 if (currentPointIndex >= points.Count)
                 {
-                    health.Damage(999); // die at the end of the path
+                    ReachedEndEvent?.Invoke();
+                    death = true;
+                    return;
                 }
             }
         }

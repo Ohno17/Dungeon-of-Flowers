@@ -84,7 +84,7 @@ public class LampreyIntro : MonoBehaviour, ITriggerable
             audioSource.PlayOneShot(shakeSound);
         }
         else MusicManager.Instance.BossAlive(music, 5.6f, 107f);
-        
+
         yield return shakeDelay;
         CameraController.Screenshake(9f);
         audioSource.PlayOneShot(shakeSound);
@@ -93,7 +93,7 @@ public class LampreyIntro : MonoBehaviour, ITriggerable
         // instantiate lamprey, add OnEnemyDefeat events to it
         lamprey = Instantiate(lampreyObject, transform.position, Quaternion.identity).GetComponent<LampreyController>();
         lamprey.SetPoints(points);
-        lamprey.health.DiedEvent += OnEnemyDefeat;
+        lamprey.ReachedEndEvent += ReachedEnd;
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {
@@ -110,9 +110,28 @@ public class LampreyIntro : MonoBehaviour, ITriggerable
         GameManager.inputActions.UI.Disable();
     }
 
+    void ReachedEnd()
+    {
+        SaveManager.currentSaveData.lampreyBoss = true;
+
+        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
+        {
+            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+            Instantiate(doorParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
+        }
+        foreach (Vector3Int tilePosition in nextDoor.GetPositions()) // Finally save the next door as open
+        {
+            SaveManager.currentSaveData.SetOverrideTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
+        }
+
+        lamprey.ReachedEndEvent -= ReachedEnd;
+        PlayerController.DiedEvent -= OnPlayerDefeat;
+        PlayerController.canReset = true;
+    }
+
     void OnPlayerDefeat()
     {
-        lamprey.health.DiedEvent -= OnEnemyDefeat;
+        lamprey.ReachedEndEvent -= ReachedEnd;
         Destroy(lamprey.gameObject);
 
         MusicManager.Instance.BossPass();
@@ -128,27 +147,6 @@ public class LampreyIntro : MonoBehaviour, ITriggerable
             Instantiate(doorParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
         }
 
-        PlayerController.DiedEvent -= OnPlayerDefeat;
-        PlayerController.canReset = true;
-    }
-
-    void OnEnemyDefeat()
-    {
-        SaveManager.currentSaveData.lampreyBoss = true;
-
-        MusicManager.Instance.BossDied();
-
-        foreach (Vector3Int tilePosition in previousDoor.GetPositions())
-        {
-            tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
-            Instantiate(doorParticle, GameManager.currentTilemap.layoutGrid.GetCellCenterWorld(tilePosition) + Vector3.back * 3, Quaternion.identity);
-        }
-        foreach (Vector3Int tilePosition in nextDoor.GetPositions()) // Finally save the next door as open
-        {
-            SaveManager.currentSaveData.SetOverrideTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);
-        }
-
-        lamprey.health.DiedEvent -= OnEnemyDefeat;
         PlayerController.DiedEvent -= OnPlayerDefeat;
         PlayerController.canReset = true;
     }
