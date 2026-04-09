@@ -114,6 +114,8 @@ public class LampreyIntro : MonoBehaviour, ITriggerable
     {
         SaveManager.currentSaveData.lampreyBoss = true;
 
+        MusicManager.Instance.BossDied();
+
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())
         {
             tilemap.SetTile(tilePosition, GameManager.floorInformation.tileInformation.blankType);

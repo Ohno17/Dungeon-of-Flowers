@@ -84,6 +84,7 @@ public class LampreyController : EnemyController
                 if (currentPointIndex >= points.Count)
                 {
                     ReachedEndEvent?.Invoke();
+                    bodyPointsLerpStrength *= 2;
                     death = true;
                     return;
                 }

@@ -185,7 +185,7 @@ public class PlayerController : MonoBehaviour
     {
         lyre.lastUsedTime = -1;
         Instantiate(parryParticles, transform.position + Vector3.back * 3, Quaternion.Euler(Mathf.Rad2Deg * Mathf.Atan2(lyre.lastUsedDirection.x, lyre.lastUsedDirection.y) - 90, 90, 90));
-        sender.Parry(perfect);
+        if (sender != null) sender.Parry(perfect);
         lyre.Parry(perfect, lyre.lastUsedDirection);
     }
 
