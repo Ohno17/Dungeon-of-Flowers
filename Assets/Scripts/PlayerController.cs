@@ -273,8 +273,8 @@ public class PlayerController : MonoBehaviour
 
             if (pushable.mover.gridPosition == newPosition)
             {
-                if (pushable.TryMove(direction)) break;
-                else return false;
+                // can't break early here, may skip over a pushable which is blocking another pushable
+                if (!pushable.TryMove(direction)) return false;
             }
         }
         

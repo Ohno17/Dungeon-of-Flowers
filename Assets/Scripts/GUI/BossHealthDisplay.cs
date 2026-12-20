@@ -1,4 +1,4 @@
-using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,6 +9,7 @@ public class BossHealthDisplay : MonoBehaviour
 
     [SerializeField] private float damageEffectMultiplier = 4f;
     [SerializeField] private RectTransform rect;
+    [SerializeField] private TMP_Text bossNameText;
     [SerializeField] private Image healthBar;
     private static HealthController health;
     private static BossHealthDisplay instance;
@@ -76,9 +77,10 @@ public class BossHealthDisplay : MonoBehaviour
         lastDamageTime = Time.time;
     }
 
-    public static void AttachHealth(HealthController health)
+    public static void AttachHealth(string name, HealthController health)
     {
         BossHealthDisplay.health = health;
+        instance.bossNameText.text = name;
         health.DamagedEvent += Damaged;
         health.DiedEvent += Died;
     }

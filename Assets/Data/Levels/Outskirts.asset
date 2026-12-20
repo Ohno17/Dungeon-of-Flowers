@@ -48,7 +48,7 @@ MonoBehaviour:
       max: {x: 23, y: -68, z: 0}
   - gameObjectName: EnemyArenaThird
     zone:
-      min: {x: 4, y: -74, z: 0}
+      min: {x: 3, y: -74, z: 0}
       max: {x: 4, y: -68, z: 0}
   contiguousZones:
   - min: {x: -2, y: 0, z: 0}

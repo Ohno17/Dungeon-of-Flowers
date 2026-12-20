@@ -22,6 +22,7 @@ public class BossEnemyController : EnemyController
     [SerializeField] private AudioClip laserShootSound;
     [SerializeField] private AudioClip laserChargeSound;
     [SerializeField] private LineRenderer lineRenderer;
+    [SerializeField] private GameObject wand;
     [SerializeField] private GameObject chargeParticle;
     [SerializeField] private AudioClip zoneDangerSound;
     [SerializeField] private AudioClip zoneAttackSound;
@@ -72,6 +73,7 @@ public class BossEnemyController : EnemyController
         lineRenderer.material.SetFloat("_Alpha", 1 - Mathf.Clamp01((Time.time - lastShoot) / 0.25f));
 
         blast.SetActive(blasting);
+        wand.SetActive(state == MoveState.LASERS);
         if (blasting)
         {
             float progress = (Time.time - startBlastTime) / blastSpeed;

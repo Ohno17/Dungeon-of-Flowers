@@ -67,12 +67,12 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
             Vector3 speakerPosition = fakeBoss.transform.position + Vector3.back * 3;
             DialogBubbleController dialogBubbleController = DialogBubbleController.Instance;
 
-            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "I've realized that I regret waking you up. <sprite=0>");
+            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "hi <sprite=0>");
             while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
             dialogBubbleController.Hide();
             yield return delay;
 
-            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "Forgive me for this; it's for your own sake. <sprite=0>");
+            dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.down * 2, "I seriously can't allow you to go any further!!!! <sprite=0>");
             while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
             dialogBubbleController.Hide();
             yield return delay;
@@ -88,7 +88,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         realBoss = Instantiate(realBossObject, transform.position, Quaternion.identity).GetComponent<BossEnemyController>();
         realBoss.health.DiedEvent += OnEnemyDefeat;
         realBoss.canMove = false;
-        BossHealthDisplay.AttachHealth(realBoss.health);
+        BossHealthDisplay.AttachHealth("Evil Ghost", realBoss.health);
         MusicManager.Instance.BossAlive(music, 21.935f, 96.875f);
         yield return spawnDelay;
 
@@ -165,7 +165,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         Vector3 speakerPosition = fakeBoss.transform.position + Vector3.back * 3;
         DialogBubbleController dialogBubbleController = DialogBubbleController.Instance;
 
-        dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.up * 2, "When I come back again, it will be the last time. <sprite=0>");
+        dialogBubbleController.AtPosition(speakerPosition, speakerPosition + Vector3.left * 3 + Vector3.up * 2, "I can't believe this... <sprite=0>");
         while (!GameManager.inputActions.UI.Submit.WasReleasedThisFrame() || (GameManager.state == GameManager.GameState.PAUSE)) yield return null;
         dialogBubbleController.Hide();
         yield return delay;

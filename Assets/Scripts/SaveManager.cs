@@ -56,6 +56,7 @@ public class SaveManager : MonoBehaviour
         public bool lampreyBoss = false;
         public bool lampreyBossArena = false;
         public bool lampreyBossArenaLong = false;
+        public bool midBoss = false;
 
         public string level = GameUtils.FIRST_LEVEL_SCENE;
         public float playTime = 0;
