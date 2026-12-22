@@ -7,6 +7,26 @@ using UnityEngine.Tilemaps;
     public Vector3Int min;
     public Vector3Int max;
 
+    public Vector3IntZone()
+    {
+        min = Vector3Int.zero;
+        max = Vector3Int.zero;
+    }
+
+    public Vector3IntZone(Vector3Int a, Vector3Int b)
+    {
+        min = new Vector3Int(
+            Mathf.Min(a.x, b.x),
+            Mathf.Min(a.y, b.y),
+            Mathf.Min(a.z, b.z)
+        );
+        max = new Vector3Int(
+            Mathf.Max(a.x, b.x),
+            Mathf.Max(a.y, b.y),
+            Mathf.Max(a.z, b.z)
+        );
+    }
+
     public int GetWidth()
     {
         return max.x - min.x + 1;

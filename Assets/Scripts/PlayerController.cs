@@ -262,21 +262,16 @@ public class PlayerController : MonoBehaviour
             if (!SpeedbootsController.CanSkip(tile)) return false;
         }
 
+        PushableController boxAtNewPosition = null;
         foreach (GameObject gameObject in GameObject.FindGameObjectsWithTag(GameUtils.PUSHABLE_TAG))
         {
             PushableController pushable = gameObject.GetComponent<PushableController>();
 
-            if (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER)
-            {
-                if (pushable.mover.gridPosition == skippedPosition) return false;
-            }
-
-            if (pushable.mover.gridPosition == newPosition)
-            {
-                // can't break early here, may skip over a pushable which is blocking another pushable
-                if (!pushable.TryMove(direction)) return false;
-            }
+            if (direction.magnitude == SpeedbootsController.SPEEDY_MULTIPLIER &&
+                pushable.mover.gridPosition == skippedPosition) return false;
+            if (pushable.mover.gridPosition == newPosition) boxAtNewPosition = pushable;
         }
+        if (boxAtNewPosition != null && !boxAtNewPosition.TryMove(direction)) return false;
         
         mover.Move(direction);
         AfterMoveEvent?.Invoke(this, newPosition);

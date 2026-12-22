@@ -15,16 +15,19 @@ EditorBuildSettings:
     path: Assets/Scenes/Levels/WakeUp.unity
     guid: 175a6cae60eae3244ac9a90048ba8e08
   - enabled: 1
-    path: Assets/Scenes/Levels/EntrancePuzzle.unity
+    path: Assets/Scenes/Levels/Old/EntrancePuzzle.unity
     guid: 4c2a0813888162c459e56cd9d4a7f725
   - enabled: 1
-    path: Assets/Scenes/Levels/Outskirts.unity
+    path: Assets/Scenes/Levels/Old/Outskirts.unity
     guid: 0746c72c6f36af34a8a98118ea6c726a
   - enabled: 1
-    path: Assets/Scenes/Levels/GhostBoss.unity
+    path: Assets/Scenes/Levels/Old/GhostBoss.unity
     guid: 29484e8102fc30c4d908b74bab63a2aa
   - enabled: 1
-    path: Assets/Scenes/Levels/LampreyBoss.unity
+    path: Assets/Scenes/Levels/Old/MidBoss.unity
+    guid: fb0e3eab93c61e047b5264186d606e7d
+  - enabled: 1
+    path: Assets/Scenes/Levels/Old/LampreyBoss.unity
     guid: 08adde6a3a0f01740b3eb89b15ef70f4
   m_configObjects:
     com.unity.input.settings: {fileID: 11400000, guid: f2de6db64f791d14c8845415524b11b7, type: 2}

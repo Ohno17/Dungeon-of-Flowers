@@ -4,17 +4,12 @@ using UnityEngine;
 
 public class MidBossEnemyControlller : EnemyController
 {
-    private static readonly WaitForSeconds zoneDamageDelay = new(0.125f);
+    private static readonly WaitForSeconds zoneDamageDelay = new(0.05f);
     private static readonly WaitForSeconds delay = new(0.2f);
     
     [Header("Values")]
     [SerializeField] private float hitDelay = -0.5f;
-    [SerializeField] private List<Zone> zones;
-    [System.Serializable] private class Zone
-    {
-        public Vector3IntZone zone;
-        public Vector3Int target;
-    }
+    [SerializeField] private Vector3Int arenaTopLeft;
     
     [Header("References")]
     [SerializeField] private AudioClip zoneDangerSound;
@@ -27,6 +22,7 @@ public class MidBossEnemyControlller : EnemyController
     [SerializeField] private AudioClip shieldBreakSound;
     private float timeLastState = -1;
     private int zonesDone = 0;
+    private bool zoneWarned = false;
     private float moveTimer = 0f;
     private Vector3Int lastMoveBack = Vector3Int.zero;
     private bool shieldActive = false;
@@ -104,59 +100,53 @@ public class MidBossEnemyControlller : EnemyController
 
     void MoveZones()
     {
-        // if (moveTimer >= 0.5f && impendingHalf == -1)
-        // {
-        //     do
-        //     {
-        //         impendingHalf = Random.Range(0, health.points > health.maxPoints * 0.5f ? 2 : halvesZones.Count);
-        //     }
-        //     while (lastHalf == impendingHalf);
-        //     lastHalf = impendingHalf;
+        Vector3Int offset = new(zonesDone % 2 == 0 ? 0 : 2, 0);
 
-        //     moveTimer = 0f;
-            
-        //     DangerZoneController effect = Instantiate(zoneDangerEffect, Vector3.zero, Quaternion.identity).GetComponent<DangerZoneController>();
-        //     effect.SetData(halvesZones[impendingHalf].zone, 0.5f);
-        //     audioSource.PlayOneShot(zoneDangerSound);
-        // }
+        if (moveTimer >= 0.5f && !zoneWarned)
+        {
+            zoneWarned = true;
+            moveTimer = 0f;
+            for (int i = 0; i < 6; i++)
+            {
+                DangerZoneController effect = Instantiate(zoneDangerEffect, Vector3.zero, Quaternion.identity).GetComponent<DangerZoneController>();
+                effect.SetData(new(offset + arenaTopLeft + new Vector3Int(4 * i, 0), offset + arenaTopLeft + new Vector3Int(4 * i + 1, -10)), 0.5f);
+                audioSource.PlayOneShot(zoneDangerSound);
+            }
+        }
         
-        // if (impendingHalf != -1)
-        // {
-        //     if (moveTimer >= 0.5f)
-        //     {
-        //         HalfZone halfZone = halvesZones[impendingHalf];
-        //         StartCoroutine(CheckZoneDamage(halfZone));
+        if (zoneWarned)
+        {
+            if (moveTimer >= 0.5f)
+            {
+                for (int i = 0; i < 6; i++)
+                {
+                    Vector3IntZone zone = new(offset + arenaTopLeft + new Vector3Int(4 * i, 0), offset + arenaTopLeft + new Vector3Int(4 * i + 1, -10));
+                    StartCoroutine(CheckZoneDamage(zone));
 
-        //         ParticleSystem effect = Instantiate(zoneAttackEffect, halfZone.zone.GetWorldCenterPoint(GameManager.currentTilemap) + Vector3.back * 3, Quaternion.identity).GetComponent<ParticleSystem>();
-        //         ParticleSystem.ShapeModule shape = effect.shape;
-        //         shape.scale = new(halfZone.zone.GetWidth(), halfZone.zone.GetHeight(), 1);
-        //         effect.Play();
-        //         audioSource.PlayOneShot(zoneAttackSound);
-        //         CameraController.Screenshake(4f);
+                    ParticleSystem effect = Instantiate(zoneAttackEffect, zone.GetWorldCenterPoint(GameManager.currentTilemap) + Vector3.back * 3, Quaternion.identity).GetComponent<ParticleSystem>();
+                    ParticleSystem.ShapeModule shape = effect.shape;
+                    shape.scale = new(zone.GetWidth(), zone.GetHeight(), 1);
+                    effect.Play();
+                }
+                audioSource.PlayOneShot(zoneAttackSound);
+                CameraController.Screenshake(4f);
                 
-        //         moveTimer = 0;
-        //         zonesDone++;
-        //         impendingHalf = -1;
-        //     }
-
-        //     // only first phase - boss moves to opposing side to attack
-        //     if (health.points > health.maxPoints * 0.5f && moveTimer >= 0.45f && halvesZones[impendingHalf].target != mover.gridPosition)
-        //     {
-        //         mover.Move(Sign(halvesZones[impendingHalf].target - mover.gridPosition));
-        //         moveTimer = 0.4f;
-        //     }
-        // }
+                moveTimer = 0;
+                zonesDone++;
+                zoneWarned = false;
+            }
+        }
 
         if (zonesDone > (health.points > health.maxPoints * 0.5f ? 5 : 8))
             ChangeState();
     }
 
-    IEnumerator CheckZoneDamage(Zone halfZone)
+    IEnumerator CheckZoneDamage(Vector3IntZone zone)
     {
         yield return zoneDamageDelay;
 
         Attack();
-        foreach (Vector3Int pos in halfZone.zone.GetPositions())
+        foreach (Vector3Int pos in zone.GetPositions())
         {
             if (target.mover.gridPosition == pos)
                 target.Hit(this, Vector3Int.zero);
@@ -166,7 +156,18 @@ public class MidBossEnemyControlller : EnemyController
     void InitalizeState()
     {
         lastMoveBack = Vector3Int.zero;
+        zoneWarned = false;
         zonesDone = 0;
+
+        switch (state)
+        {
+            case MoveState.CHASE:
+                SetShield(false);
+                break;
+            case MoveState.ZONES:
+                SetShield(true);
+                break;
+        }
     }
 
     public override void Hit(bool breaksShields)
@@ -177,6 +178,8 @@ public class MidBossEnemyControlller : EnemyController
         {
             base.Hit(breaksShields);
             moveTimer = hitDelay;
+
+            ChangeState();
         }
     }
 

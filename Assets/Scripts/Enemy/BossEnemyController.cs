@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BossEnemyController : EnemyController
 {
-    private static readonly WaitForSeconds halveDelay = new(0.125f);
+    private static readonly WaitForSeconds halveDelay = new(0.05f);
     private static readonly WaitForSeconds delay = new(0.2f);
     
     [Header("Values")]

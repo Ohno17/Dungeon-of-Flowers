@@ -89,7 +89,7 @@ public class GhostBossIntro : MonoBehaviour, ITriggerable
         realBoss.health.DiedEvent += OnEnemyDefeat;
         realBoss.canMove = false;
         BossHealthDisplay.AttachHealth("Evil Ghost", realBoss.health);
-        MusicManager.Instance.BossAlive(music, 21.935f, 96.875f);
+        MusicManager.Instance.BossAlive(music, 146.142f, 246.214f);
         yield return spawnDelay;
 
         foreach (Vector3Int tilePosition in previousDoor.GetPositions())

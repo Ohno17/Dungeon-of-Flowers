@@ -103,7 +103,6 @@ GameObject:
   - component: {fileID: 7199289862935826211}
   - component: {fileID: 6044131957845495877}
   - component: {fileID: 3387406426196252987}
-  - component: {fileID: 4155282061626630725}
   - component: {fileID: 2592791642790472641}
   - component: {fileID: 6944444825044030786}
   - component: {fileID: 1665658454731867147}
@@ -212,73 +211,11 @@ MonoBehaviour:
   deathParticles: {fileID: 7517947468553283185, guid: 0a7eff890cc23624b89f6285bf2873f9, type: 3}
   hitParticles: {fileID: 4397281359733160498, guid: 76d2140684c258340b8001668242465c, type: 3}
   hitDelay: -0.5
-  zones: []
-  zoneDangerSound: {fileID: 8300000, guid: 5b82a68370c61d945a9da2670db255a0, type: 3}
-  zoneAttackSound: {fileID: 8300000, guid: 4f90c3bb1e238fc42925bcbb222b6ca0, type: 3}
-  zoneDangerEffect: {fileID: 0}
-  zoneAttackEffect: {fileID: 0}
-  shieldRenderer: {fileID: 0}
-  shieldBreakParticle: {fileID: 0}
-  teleportParticle: {fileID: 0}
-  shieldBreakSound: {fileID: 8300000, guid: 7268dffabcbafd949863cff30747ab8e, type: 3}
---- !u!114 &4155282061626630725
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8372349701839062043}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 32439ef49ffd9b74cbbe94b6a8136c47, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossEnemyController
-  canMove: 1
-  erraticMovement: 1
-  health: {fileID: 2592791642790472641}
-  mover: {fileID: 6944444825044030786}
-  audioSource: {fileID: 276489305801321010}
-  target: {fileID: 0}
-  deathParticles: {fileID: 7517947468553283185, guid: 0a7eff890cc23624b89f6285bf2873f9, type: 3}
-  hitParticles: {fileID: 4397281359733160498, guid: 76d2140684c258340b8001668242465c, type: 3}
-  hitDelay: -0.5
-  blastSpeed: 0.75
-  laserZone:
-    zone:
-      min: {x: -20, y: -2, z: 0}
-      max: {x: 1, y: 11, z: 0}
-    target: {x: 0, y: 0, z: 0}
-  halvesZones:
-  - zone:
-      min: {x: -24, y: -2, z: 0}
-      max: {x: 5, y: 4, z: 0}
-    target: {x: -10, y: 7, z: 0}
-  - zone:
-      min: {x: -24, y: 5, z: 0}
-      max: {x: 5, y: 11, z: 0}
-    target: {x: -10, y: 0, z: 0}
-  - zone:
-      min: {x: -24, y: -2, z: 0}
-      max: {x: -10, y: 11, z: 0}
-    target: {x: 0, y: 5, z: 0}
-  - zone:
-      min: {x: -9, y: -2, z: 0}
-      max: {x: 5, y: 11, z: 0}
-    target: {x: -14, y: 5, z: 0}
-  laserShootSound: {fileID: 8300000, guid: 27a3ff2bb1f3f9940870a7f500cae27d, type: 3}
-  laserChargeSound: {fileID: 8300000, guid: eacac356502b5b14caf30022fb36272b, type: 3}
-  lineRenderer: {fileID: 0}
-  wand: {fileID: 0}
-  chargeParticle: {fileID: 4244701269080148666, guid: a5ab2a1a5689b29468c30960c01b8e39, type: 3}
+  arenaTopLeft: {x: 27, y: 4, z: 0}
   zoneDangerSound: {fileID: 8300000, guid: 5b82a68370c61d945a9da2670db255a0, type: 3}
   zoneAttackSound: {fileID: 8300000, guid: 4f90c3bb1e238fc42925bcbb222b6ca0, type: 3}
   zoneDangerEffect: {fileID: 2576844854747097423, guid: 68d573f5e123bdb4f9b267947affaeb3, type: 3}
-  zoneAttackEffect: {fileID: 1881413049789880813, guid: 95ffd548f5060a240ad9704dc3ad56fb, type: 3}
-  blastAttackSound: {fileID: 8300000, guid: 27a3ff2bb1f3f9940870a7f500cae27d, type: 3}
-  blastChargeSound: {fileID: 8300000, guid: e10fef0bb54cfc64f84be4e2f3b0283d, type: 3}
-  blast: {fileID: 0}
-  blastRenderer: {fileID: 0}
-  blastParticle: {fileID: 5304418012751018863, guid: be4b1720c25630147842661f40f9afb4, type: 3}
+  zoneAttackEffect: {fileID: 1881413049789880813, guid: a0b3f9a00dc8b2a47b0103379a5a67dc, type: 3}
   shieldRenderer: {fileID: 2730033158011628620}
   shieldBreakParticle: {fileID: 1712110026128930655, guid: 78a9bb49d5ccbd240bb494f3d12a0c45, type: 3}
   teleportParticle: {fileID: 7517947468553283185, guid: 0a7eff890cc23624b89f6285bf2873f9, type: 3}

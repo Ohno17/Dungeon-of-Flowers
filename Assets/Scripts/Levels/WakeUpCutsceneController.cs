@@ -20,6 +20,7 @@ public class WakeUpCutsceneController : MonoBehaviour, ITriggerable
 
         ghostMover = ghost.GetComponent<GridMover>();
         blindImage.color = Color.white;
+        blindImage.gameObject.SetActive(true);
 
         StartCoroutine(Trigger());
     }

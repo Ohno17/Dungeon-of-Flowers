@@ -519,7 +519,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ee5886cfc8cf7b41b6fec1d1184d084, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GhostBossIntro
-  music: {fileID: 8300000, guid: 6019d30a3b93642438253fed37330d47, type: 3}
+  music: {fileID: 8300000, guid: 0a0e9368342751248971cc43d4b3e0dc, type: 3}
   realBossObject: {fileID: 8372349701839062043, guid: f8af72a237a5a3248a97387f576a21eb, type: 3}
   fakeBoss: {fileID: 135135752}
   vanishParticle: {fileID: 7517947468553283185, guid: 0a7eff890cc23624b89f6285bf2873f9, type: 3}

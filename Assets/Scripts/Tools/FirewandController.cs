@@ -17,6 +17,7 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private LineRenderer lineRenderer;
     [SerializeField] private ParticleSystem chargeParticle;
+    [SerializeField] private ParticleSystem completeChargeParticle;
     [SerializeField] private float lineRendererFadeCoefficient = 2f;
     [SerializeField] private float chargeTimeNeeded = 0.5f;
     [SerializeField] private Tile meltedType;
@@ -27,11 +28,13 @@ public class FirewandController : MonoBehaviour, ITool
     [SerializeField] private GameObject upgradedMeltingParticleEffect;
     [SerializeField] private GameObject hitParticleEffect;
     [SerializeField] private AudioClip shootAudioClip;
+    [SerializeField] private AudioClip finishedChargeAudioClip;
     [SerializeField] private AudioSource audioSource;
     private ParticleSystem.EmissionModule emission;
     private Vector3Int lastDirection = Vector3Int.zero;
     private float lastUsedTime = 0;
     private float chargeTime = 0;
+    private bool justCompletedCharge = false;
 
     void Start()
     {
@@ -51,15 +54,29 @@ public class FirewandController : MonoBehaviour, ITool
         if (!currentlyActive)
         {
             if (chargeParticle.isPlaying) chargeParticle.Stop();
+            if (completeChargeParticle.isPlaying) completeChargeParticle.Stop();
             chargeTime = 0;
             lastDirection = Vector3Int.zero;
+            justCompletedCharge = false;
             return;
         }
         if (!chargeParticle.isPlaying) chargeParticle.Play();
 
         if (Time.time - lastUsedTime > 0.5) chargeTime += Time.deltaTime;
         emission.rateOverTime = new ParticleSystem.MinMaxCurve(10 + 60 * Mathf.Min(chargeTime / 2, 1));
-        if (chargeTime < chargeTimeNeeded) return;
+        if (chargeTime < chargeTimeNeeded)
+        {
+            justCompletedCharge = false;
+            return;
+        }
+
+        if (!justCompletedCharge)
+        {
+            completeChargeParticle.Play();
+            audioSource.pitch = Random.Range(0.8f, 1.2f);
+            audioSource.PlayOneShot(finishedChargeAudioClip);
+            justCompletedCharge = true;
+        }
 
         // below skipped if not active
         Vector3Int controlDirection = Vector3Int.FloorToInt(GameManager.inputActions.Player.Directional.ReadValue<Vector2>());
@@ -76,6 +93,7 @@ public class FirewandController : MonoBehaviour, ITool
         {
             Use(controlDirection);
             chargeTime = 0;
+            justCompletedCharge = false;
         }
         
         lastDirection = controlDirection;
@@ -86,7 +104,6 @@ public class FirewandController : MonoBehaviour, ITool
         RaycastHit2D hit = Physics2D.Raycast(gameObject.transform.position, (Vector3) direction);
         if (hit.collider == null) return;
 
-        audioSource.pitch = Random.Range(0.8f, 1.2f);
         audioSource.PlayOneShot(shootAudioClip);
         
         lastUsedTime = Time.time;

@@ -18,7 +18,7 @@ public class MidBossIntro : MonoBehaviour, ITriggerable
     [SerializeField] private Tile blockType;
     [SerializeField] private Vector3IntZone previousDoor;
     [SerializeField] private Vector3IntZone nextDoor;
-    private BossEnemyController realBoss;
+    private MidBossEnemyControlller realBoss;
     private bool didIntro = false;
 
     void Start()
@@ -40,6 +40,7 @@ public class MidBossIntro : MonoBehaviour, ITriggerable
 
     public IEnumerator Trigger()
     {
+
         if (SaveManager.currentSaveData.midBoss) yield break;
         if (realBoss != null) yield break;
 
@@ -84,7 +85,7 @@ public class MidBossIntro : MonoBehaviour, ITriggerable
 
         Instantiate(spawnParticle, transform.position + Vector3.back * 3, Quaternion.identity);
         yield return spawnDelay;
-        realBoss = Instantiate(realBossObject, transform.position, Quaternion.identity).GetComponent<BossEnemyController>();
+        realBoss = Instantiate(realBossObject, transform.position, Quaternion.identity).GetComponent<MidBossEnemyControlller>();
         realBoss.health.DiedEvent += OnEnemyDefeat;
         realBoss.canMove = false;
         BossHealthDisplay.AttachHealth("Evil Ghost 2", realBoss.health);
