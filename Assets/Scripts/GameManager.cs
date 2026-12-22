@@ -80,6 +80,7 @@ public class GameManager : MonoBehaviour
             // SaveManager.currentSaveData.outskirtsSecondEnemyArena = false;
             // SaveManager.currentSaveData.outskirtsThirdEnemyArena = false;
             // SaveManager.currentSaveData.parryTutorial = false;
+            // SaveManager.currentSaveData.midBoss = false;
             // SaveManager.currentSaveData.ghostBoss = false;
             // SaveManager.currentSaveData.basementFirstEnemyArena = false;
             // SaveManager.currentSaveData.basementSecondEnemyArena = false;

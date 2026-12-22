@@ -61,10 +61,6 @@ public class LampreyIntro : MonoBehaviour, ITriggerable
 
     public IEnumerator Trigger()
     {
-        SaveManager.currentSaveData.lampreyBoss = false; // REMOVE THIS REMOVE THIS REMOVE THIS
-        SaveManager.currentSaveData.lampreyBossArena = false;
-        SaveManager.currentSaveData.lampreyBossArenaLong = false;
-
         if (SaveManager.currentSaveData.lampreyBoss) yield break;
         if (lamprey != null) yield break;
 
