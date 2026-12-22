@@ -36,7 +36,7 @@ Material:
     - _EdgeGlow: 0.41
     - _EdgeWidth: 0.033
     - _NoiseScale: 3.44
-    - _Percentage: 0.8888889
+    - _Percentage: 0.06666667
     m_Colors:
     - _BarColor: {r: 1, g: 0, b: 0.94919777, a: 1}
   m_BuildTextureStacks: []
