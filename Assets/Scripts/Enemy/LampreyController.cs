@@ -70,10 +70,13 @@ public class LampreyController : EnemyController
             float targetSpeed = points[currentPointIndex].speed;
             float distance = Vector3.Distance(target.gameObject.transform.position, transform.position);
             targetSpeed += Mathf.Sin(Time.time * 2) * 1.5f;
+            targetSpeed += Mathf.Min((distance * distance - 100) / 120, 5f);
             currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed, 0.85f * Time.deltaTime);
 
-            if (Vector3.SqrMagnitude(target.gameObject.transform.position - transform.position) < 49f) // 7 squared
+            if (distance < 7f)
+            {
                 CameraController.Screenshake(0.5f);
+            }
 
             if (transform.position == points[currentPointIndex].point)
             {
